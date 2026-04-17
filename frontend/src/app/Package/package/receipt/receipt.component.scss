@@ -1,0 +1,63 @@
+.section-wrapper {
+  margin-top: 30px;
+}
+
+.form-section {
+  background-color: #f8f9fa;
+  padding: 15px;
+  border-radius: 5px;
+  margin-bottom: 15px;
+  font-size: 18px;
+  color: #343a40;
+  text-align: left;
+}
+
+.card {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 5px;
+}
+
+.list-group-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.badge {
+  font-size: 14px;
+}
+
+.datesection {
+  display: flex;
+  justify-content: flex-end;
+  gap: 5px;
+}
+
+.action-icons a {
+  margin-left: 10px;
+}
+
+.fa-edit,
+.fa-trash {
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.text-error {
+  color: red;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.btn-info {
+  padding: 8px 15px;
+  font-size: 16px;
+  border-radius: 4px;
+}
+
+.download-btn {
+  margin-left: 0;
+  margin-bottom: 15px;
+}

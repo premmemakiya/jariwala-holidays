@@ -1,0 +1,218 @@
+<section>
+  <div class="row text-left">
+    <div class="col-md-6">
+      <div class="content-header">{{ "Add Tour Itinerary" | translate }}</div>
+    </div>
+    <div class="col-md-6">
+      <div class="content-header">
+        <a
+          [routerLink]="['/tour/list']"
+          class="btn btn-outline-secondary btn-custom-size-128 mr-1 pull-right margin-bottom-0"
+          ><span
+            ><!-- <i class="fa fa-times"></i> -->
+            {{ "Cancel" | translate }}</span
+          ></a
+        >
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="row text-left">
+    <div class="col-sm-12">
+      <div class="card">
+        <div class="card-content">
+          <div class="card-body" *ngIf="loggedUser">
+            <form
+              [formGroup]="addTouriternaryForm"
+              (ngSubmit)="addTouriternary()"
+            >
+              <h4 class="form-section">
+                <i class="ft-home"></i> {{ "Tour Itinerary Info" | translate }}
+              </h4>
+              <div formArrayName="touriternary">
+                <div
+                  *ngFor="
+                    let m of addTouriternaryForm.get('touriternary')[
+                      'controls'
+                    ];
+                    let i = index
+                  "
+                  [formGroupName]="i"
+                >
+                  <div
+                    class="row"
+                    style="
+                      border: 1px solid #cfcf;
+                      padding: 10px;
+                      margin: 20px 0;
+                    "
+                  >
+                    <div class="col-md-12">
+                      <a
+                        (click)="removeActivity(i)"
+                        class="removebtn btn btn-outline-secondary btn-custom-size-128 mr-1 pull-right margin-bottom-0"
+                        ><span> {{ "Remove" | translate }}</span></a
+                      >
+                    </div>
+                    <div class="col-md-4">
+                      <div class="form-group">
+                        <label>Day No*</label>
+                        <input
+                          type="text"
+                          formControlName="day_no"
+                          class="form-control"
+                          placeholder="Day No"
+                          min="0"
+                          oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                          [ngClass]="{
+                            'is-invalid': submitted && f.day_no.errors
+                          }"
+                        />
+                        <div *ngIf="submitted && f.day_no.errors">
+                          <span
+                            class="text-error"
+                            *ngIf="f.day_no.errors.required"
+                            >Day No is required</span
+                          >
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-4">
+                      <div class="form-group">
+                        <label>Place*</label>
+                        <ng-select
+                          [items]="cityData"
+                          bindLabel="city"
+                          bindValue="city"
+                          placeholder="Select City"
+                          formControlName="tour_place"
+                          [ngClass]="{
+                            'is-invalid': submitted && f.tour_place.errors
+                          }"
+                        >
+                        </ng-select>
+
+                        <div *ngIf="submitted && f.tour_place.errors">
+                          <span
+                            class="text-error"
+                            *ngIf="f.tour_place.errors.required"
+                            >Tour Place is required</span
+                          >
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-4">
+                      <div class="form-group">
+                        <label>Itinerary*</label>
+                        <input
+                          type="text"
+                          formControlName="iternary"
+                          class="form-control"
+                          placeholder="Itinerary"
+                          [ngClass]="{
+                            'is-invalid': submitted && f.iternary.errors
+                          }"
+                        />
+                        <div *ngIf="submitted && f.iternary.errors">
+                          <span
+                            class="text-error"
+                            *ngIf="f.iternary.errors.required"
+                            >Itinerary is required</span
+                          >
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-4">
+                      <div class="form-group">
+                        <label>Night Halt*</label>
+                        <input
+                          type="text"
+                          formControlName="night_hold"
+                          class="form-control"
+                          placeholder="Night Halt"
+                          min="0"
+                          oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                          [ngClass]="{
+                            'is-invalid': submitted && f.night_hold.errors
+                          }"
+                        />
+                        <div *ngIf="submitted && f.night_hold.errors">
+                          <span
+                            class="text-error"
+                            *ngIf="f.night_hold.errors.required"
+                            >Night Hold is required</span
+                          >
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-4">
+                      <div class="form-group">
+                        <label>Index No*</label>
+                        <input
+                          type="text"
+                          formControlName="index_no"
+                          class="form-control"
+                          placeholder="Index No"
+                          min="0"
+                          oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                          [ngClass]="{
+                            'is-invalid': submitted && f.index_no.errors
+                          }"
+                        />
+                        <div *ngIf="submitted && f.index_no.errors">
+                          <span
+                            class="text-error"
+                            *ngIf="f.index_no.errors.required"
+                            >Index No is required</span
+                          >
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-12">
+                  <button
+                    class="btn btn-info btn-raised btn-custom-size-160 mr-1 pull-right margin-bottom-0"
+                    (click)="addNewActivity()"
+                    type="button"
+                  >
+                    Add
+                  </button>
+                </div>
+              </div>
+              <div class="row text-left">
+                <div class="col-sm-12">
+                  <p style="font-weight: bold; margin-top: 20px">
+                    Note : Required fields are specified with an asterisk (*)
+                  </p>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-12 text-center">
+                  <a
+                    [routerLink]="['/tour/list']"
+                    class="btn btn-outline-secondary btn-custom-size-128"
+                    ><span
+                      ><!-- <i class="fa fa-times"></i> -->
+                      {{ "Cancel" | translate }}</span
+                    ></a
+                  >
+                  <button
+                    type="submit"
+                    class="btn btn-info btn-raised btn-custom-size-128 margin-left-10"
+                  >
+                    {{ "Save" | translate }}
+                  </button>
+                </div>
+              </div>
+              <div class="clearfix"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

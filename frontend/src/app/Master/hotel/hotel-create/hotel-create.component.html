@@ -1,0 +1,269 @@
+<section>
+  <div class="row text-left">
+    <div class="col-md-6">
+      <div class="content-header">{{ "Add Hotel" | translate }}</div>
+    </div>
+    <div class="col-md-6">
+      <div class="content-header">
+        <a
+          [routerLink]="['/hotel/list']"
+          class="btn btn-outline-secondary btn-custom-size-128 mr-1 pull-right margin-bottom-0"
+          ><span
+            ><!-- <i class="fa fa-times"></i> -->
+            {{ "Cancel" | translate }}</span
+          ></a
+        >
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="row text-left">
+    <div class="col-sm-12">
+      <div class="card">
+        <div class="card-content">
+          <div class="card-body" *ngIf="loggedUser">
+            <form [formGroup]="addHotelForm" (ngSubmit)="addHotel()">
+              <h4 class="form-section">
+                <i class="ft-home"></i> {{ "Hotel Info" | translate }}
+              </h4>
+
+              <div class="row">
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Hotel category*</label>
+                    <ng-select
+                      [items]="hotelCategoryData"
+                      bindLabel="name"
+                      bindValue="name"
+                      placeholder="Select Hotel Category"
+                      formControlName="hotel_category"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.hotel_category.errors
+                      }"
+                    >
+                    </ng-select>
+                    <div *ngIf="submitted && f.hotel_category.errors">
+                      <span
+                        class="text-error"
+                        *ngIf="f.hotel_category.errors.required"
+                        >Hotel Category is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Hotel Name*</label>
+                    <input
+                      type="text"
+                      formControlName="hotel_name"
+                      class="form-control"
+                      placeholder="Hotel Name"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.hotel_name.errors
+                      }"
+                    />
+                    <div *ngIf="submitted && f.hotel_name.errors">
+                      <span
+                        class="text-error"
+                        *ngIf="f.hotel_name.errors.required"
+                        >Hotel name is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label>Address*</label>
+                    <input
+                      type="text"
+                      formControlName="address"
+                      class="form-control"
+                      placeholder="Address"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.address.errors
+                      }"
+                    />
+                    <div *ngIf="submitted && f.address.errors">
+                      <span class="text-error" *ngIf="f.address.errors.required"
+                        >Address is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Pincode</label>
+                    <input
+                      type="text"
+                      formControlName="pincode"
+                      class="form-control"
+                      placeholder="Pincode"
+                    />
+                  </div>
+                </div>
+
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>City Name*</label>
+                    <ng-select
+                      [items]="cityData"
+                      bindLabel="city"
+                      bindValue="id"
+                      placeholder="Select City"
+                      formControlName="city_id"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.city_id.errors
+                      }"
+                    >
+                    </ng-select>
+                    <div *ngIf="submitted && f.city_id.errors">
+                      <span class="text-error" *ngIf="f.city_id.errors.required"
+                        >City is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Email</label>
+                    <input
+                      type="text"
+                      formControlName="email"
+                      class="form-control"
+                      placeholder="Email"
+                      [ngClass]="{ 'is-invalid': submitted && f.email.errors }"
+                    />
+                    <div *ngIf="submitted && f.email.errors">
+                      <span class="text-error" *ngIf="f.email.errors.email"
+                        >Email must be a valid email address</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Contact person 1</label>
+                    <input
+                      type="text"
+                      formControlName="contact_person_1"
+                      class="form-control"
+                      placeholder="Contact person"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Mobile</label>
+                    <input
+                      type="text"
+                      formControlName="mobile_1"
+                      class="form-control"
+                      placeholder="Mobile"
+                      mask="0000000000"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.mobile_1.errors
+                      }"
+                    />
+                    <div *ngIf="submitted && f.mobile_1.errors">
+                      <span
+                        class="text-error"
+                        *ngIf="f.mobile_1.errors.minlength"
+                        >Mobile is too short (10 digit required)</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Phone</label>
+                    <input
+                      type="text"
+                      formControlName="phone"
+                      class="form-control"
+                      placeholder="Phone"
+                      mask="0000000000"
+                      [ngClass]="{ 'is-invalid': submitted && f.phone.errors }"
+                    />
+                    <div *ngIf="submitted && f.phone.errors">
+                      <span class="text-error" *ngIf="f.phone.errors.minlength"
+                        >Phone is too short (10 digit required)</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>Kitchen Rate/PerDay</label>
+                    <input
+                      type="text"
+                      formControlName="kitchen_rate"
+                      class="form-control"
+                      placeholder="Kitchen Rate"
+                      min="0"
+                      oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>Season Rate</label>
+                    <input
+                      type="text"
+                      formControlName="season_rate"
+                      class="form-control"
+                      placeholder="Season Rate"
+                      min="0"
+                      oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>Off Season Rate</label>
+                    <input
+                      type="text"
+                      formControlName="off_season_rate"
+                      class="form-control"
+                      placeholder=" Off Season Rate"
+                      min="0"
+                      oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div class="row text-left">
+                <div class="col-sm-12">
+                  <p style="font-weight: bold; margin-top: 20px">
+                    Note : Required fields are specified with an asterisk (*)
+                  </p>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-12 text-center">
+                  <a
+                    [routerLink]="['/hotel/list']"
+                    class="btn btn-outline-secondary btn-custom-size-128"
+                    ><span
+                      ><!-- <i class="fa fa-times"></i> -->
+                      {{ "Cancel" | translate }}</span
+                    ></a
+                  >
+                  <button
+                    type="submit"
+                    class="btn btn-info btn-raised btn-custom-size-128 margin-left-10"
+                  >
+                    {{ "Save" | translate }}
+                  </button>
+                </div>
+              </div>
+              <div class="clearfix"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

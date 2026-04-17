@@ -1,0 +1,282 @@
+<section>
+  <div class="row text-left">
+    <div class="col-md-6">
+      <div class="content-header">{{ "Edit Package" | translate }}</div>
+    </div>
+    <div class="col-md-6">
+      <div class="content-header">
+        <a
+          [routerLink]="['/package/list']"
+          class="btn btn-outline-secondary btn-custom-size-128 mr-1 pull-right margin-bottom-0"
+          ><span
+            ><!-- <i class="fa fa-times"></i> -->
+            {{ "Cancel" | translate }}</span
+          ></a
+        >
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="row text-left">
+    <div class="col-sm-12">
+      <div class="card">
+        <div class="card-content">
+          <div class="card-body" *ngIf="loggedUser">
+            <form
+              [formGroup]="editPackageForm"
+              (ngSubmit)="updatePackage()"
+              enctype="multipart/form-data"
+            >
+              <h4 class="form-section">
+                <i class="ft-home"></i> {{ "Package Info" | translate }}
+              </h4>
+
+              <div class="row">
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Package Type*</label>
+                    <ng-select
+                      [items]="packageTypeData"
+                      bindLabel="name"
+                      bindValue="name"
+                      placeholder="Select Package Type"
+                      formControlName="package_type"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.package_type.errors
+                      }"
+                    >
+                    </ng-select>
+                    <div *ngIf="submitted && f.package_type.errors">
+                      <span
+                        class="text-error"
+                        *ngIf="f.package_type.errors.required"
+                        >Package Type is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Destination Type*</label>
+                    <ng-select
+                      [items]="DestinationTypeData"
+                      bindLabel="name"
+                      bindValue="name"
+                      placeholder="Select Destination Type"
+                      formControlName="destination_type"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.package_type.errors
+                      }"
+                    >
+                    </ng-select>
+                    <div *ngIf="submitted && f.package_type.errors">
+                      <span
+                        class="text-error"
+                        *ngIf="f.package_type.errors.required"
+                        >Destination Type is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Package Code*</label>
+                    <input
+                      type="text"
+                      formControlName="package_code"
+                      class="form-control"
+                      placeholder="Package Code"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.package_code.errors
+                      }"
+                    />
+                    <div *ngIf="submitted && f.package_code.errors">
+                      <span
+                        class="text-error"
+                        *ngIf="f.package_code.errors.required"
+                        >Package Code is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Package Name*</label>
+                    <input
+                      type="text"
+                      formControlName="package_name"
+                      class="form-control"
+                      placeholder="Package Name"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.package_name.errors
+                      }"
+                    />
+                    <div *ngIf="submitted && f.package_name.errors">
+                      <span
+                        class="text-error"
+                        *ngIf="f.package_name.errors.required"
+                        >Package Name is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label>Package Detail</label>
+                    <textarea
+                      type="text"
+                      formControlName="package_detail"
+                      class="form-control"
+                      cols="2"
+                      placeholder="Package Detail"
+                    ></textarea>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label>Package Terms and Conditions</label>
+                    <ng-select
+                      [items]="terms_details"
+                      bindLabel="term_name"
+                      bindValue="id"
+                      placeholder="Select Package Terms and Conditions"
+                      formControlName="package_terms"
+                    >
+                    </ng-select>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>Page Title</label>
+                    <input
+                      type="text"
+                      formControlName="page_title"
+                      class="form-control"
+                      placeholder="Page Title"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>Meta Keyword</label>
+                    <input
+                      type="text"
+                      formControlName="meta_keyword"
+                      class="form-control"
+                      placeholder="Meta Keyword"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>Meta Description</label>
+                    <input
+                      type="text"
+                      formControlName="meta_description"
+                      class="form-control"
+                      placeholder="Meta Description"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-12">
+                  <div class="form-group">
+                    <label>Included</label>
+                    <quill-editor
+                      formControlName="included"
+                      #editor
+                      [style]="{ height: '100px' }"
+                    ></quill-editor>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-12">
+                  <div class="form-group">
+                    <label>Not Included</label>
+                    <quill-editor
+                      formControlName="not_included"
+                      #editor
+                      [style]="{ height: '100px' }"
+                    ></quill-editor>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Select Image(Gujrati)</label>
+                    <input
+                      type="file"
+                      formControlName="image_gujrati"
+                      class="form-control"
+                      placeholder="Select Image(Gujrati)"
+                      (change)="fileChangeGujrati($event)"
+                      accept=".jpg, .jpeg, .png"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Select Image(English)</label>
+                    <input
+                      type="file"
+                      formControlName="image_english"
+                      class="form-control"
+                      placeholder="Select Image(English)"
+                      (change)="fileChangeEnglish($event)"
+                      accept=".jpg, .jpeg, .png"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-6 checkDiv">
+                  <div class="form-group cBox">
+                    <label>Is Active?</label>
+                    <input
+                      type="checkbox"
+                      formControlName="is_active"
+                      class="form-control"
+                      [checked]="editPackageForm.get('is_active').value === 1"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div class="row text-left">
+                <div class="col-sm-12">
+                  <p style="font-weight: bold; margin-top: 20px">
+                    Note : Required fields are specified with an asterisk (*)
+                  </p>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-12 text-center">
+                  <a
+                    [routerLink]="['/package/list']"
+                    class="btn btn-outline-secondary btn-custom-size-128"
+                    ><span
+                      ><!-- <i class="fa fa-times"></i> -->
+                      {{ "Cancel" | translate }}</span
+                    ></a
+                  >
+                  <button
+                    type="submit"
+                    class="btn btn-info btn-raised btn-custom-size-128 margin-left-10"
+                  >
+                    {{ "Update" | translate }}
+                  </button>
+                </div>
+              </div>
+              <div class="clearfix"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

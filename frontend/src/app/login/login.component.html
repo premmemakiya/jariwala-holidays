@@ -1,0 +1,87 @@
+<div class="auth-wrapper">
+  <div class="auth-layout">
+
+    <!-- Header -->
+    <div class="brand-header">
+      <h1 class="brand-title">
+        Jariwala <span>Travel Portal</span>
+      </h1>
+      <p class="brand-tagline">Enterprise Resource Planning</p>
+    </div>
+
+    <!-- Card -->
+    <div class="auth-card">
+
+      <h2 class="auth-title">Welcome back</h2>
+      <p class="auth-subtitle">
+        Please enter your credentials to access your concierge dashboard.
+      </p>
+
+      <form [formGroup]="loginForm" (ngSubmit)="login()">
+
+        <!-- Username -->
+        <div class="form-group">
+          <label class="form-label">Username or Email</label>
+          <div class="input-wrapper">
+            <i class="icon ft-user"></i>
+            <input
+              type="text"
+              formControlName="username"
+              class="form-input"
+              placeholder="e.g. alex.jariwala@travel.com"
+            />
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <div class="password-row">
+            <label class="form-label">Password</label>
+            <a [routerLink]="['/forgot-password']" class="forgot-link">
+              Forgot Password?
+            </a>
+          </div>
+
+          <div class="input-wrapper">
+            <i class="icon ft-lock"></i>
+            <input
+              type="password"
+              formControlName="password"
+              class="form-input"
+              placeholder="••••••••"
+            />
+          </div>
+        </div>
+
+        <!-- Button -->
+        <button type="submit" class="btn-login">
+          Login to Portal
+        </button>
+
+      </form>
+
+      <!-- Footer -->
+      <div class="card-footer">
+        Don’t have an account?
+        <span>Contact Administrator</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Side Card -->
+  <div class="side-decoration">
+    <div class="status-card">
+      <div class="status-header">
+        <div class="status-icon">✈</div>
+        <div>
+          <p class="status-label">REAL-TIME STATUS</p>
+          <p class="status-title">Portal Systems Operational</p>
+        </div>
+      </div>
+      <p class="status-desc">
+        Experience the new Jariwala Travel ERP designed for modern agents and concierge services.
+      </p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,115 @@
+<section>
+  <div class="row text-left">
+    <div class="col-md-6">
+      <div class="content-header">{{ "Package Details" | translate }}</div>
+    </div>
+    <div class="col-md-6">
+      <div class="content-header">
+        <a
+          [routerLink]="['/package/list']"
+          class="btn btn-outline-secondary btn-custom-size-128 mr-1 pull-right margin-bottom-0"
+          ><span
+            ><i class="fa fa-arrow-left"></i> {{ "Go Back" | translate }}</span
+          ></a
+        >
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="row text-left">
+    <div class="col-sm-12">
+      <div class="card">
+        <div class="card-content">
+          <div class="card-body" *ngIf="loggedUser && packageDetail">
+            <form>
+              <h4 class="form-section">
+                <i class="ft-home"></i> {{ "Package Info" | translate }}
+              </h4>
+
+              <div class="row">
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Package Type: </strong>
+                    {{ packageDetail.package_type }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Package Code: </strong>
+                    {{ packageDetail.package_code }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Package Code: </strong>
+                    {{ packageDetail.package_name }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Package Detail: </strong>
+                    {{ packageDetail.package_detail }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Page Title: </strong>
+                    {{ packageDetail.page_title }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Meta Keyword: </strong
+                    >{{ packageDetail.meta_keyword }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Meta Description: </strong
+                    >{{ packageDetail.meta_description }}
+                  </div>
+                </div>
+              </div>
+              <h4 class="form-section" *ngIf="termDetails">
+                <i class="ft-info"></i>
+                {{ "Package Terms & Conditions" | translate }}
+              </h4>
+              <div class="row" *ngIf="termDetails">
+                <div class="col-md-12">
+                  <div class="form-group">
+                    <div [innerHTML]="termDetails.terms_details"></div>
+                  </div>
+                </div>
+              </div>
+              <h4 class="form-section">
+                <i class="ft-check-circle"></i>
+                {{ "Package Inclusions" | translate }}
+              </h4>
+
+              <div class="row">
+                <div class="col-md-12">
+                  <div class="form-group">
+                    <div [innerHTML]="packageDetail.included"></div>
+                  </div>
+                </div>
+              </div>
+              <h4 class="form-section">
+                <i class="ft-x-circle"></i>
+                {{ "Package Exclusions" | translate }}
+              </h4>
+
+              <div class="row">
+                <div class="col-md-12">
+                  <div class="form-group">
+                    <div [innerHTML]="packageDetail.not_included"></div>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,143 @@
+<div class="section-1">
+  <div class="row">
+    <!-- Tour Dropdown -->
+    <div class="col-md-5">
+      <ng-select
+        [items]="TourData"
+        bindValue="tour_id"
+        placeholder="Select Tour"
+        (change)="onTourSelectionChange($event)"
+      >
+        <ng-template ng-label-tmp let-item="item">
+          [ {{ item.tour_number }} ] - {{ item.tour_name }}
+        </ng-template>
+        <ng-template ng-option-tmp let-item="item">
+          [ {{ item.tour_number }} ] - {{ item.tour_name }}
+        </ng-template>
+      </ng-select>
+    </div>
+
+    <!-- Date Dropdown -->
+    <div class="col-md-5" *ngIf="tourDatesList.length > 0">
+      <ng-select
+        [items]="tourDatesList"
+        bindLabel="formattedDate"
+        bindValue="id"
+        placeholder="Select Date"
+        (change)="onTourDateSelectionChange($event)"
+      >
+      </ng-select>
+    </div>
+  </div>
+</div>
+<section>
+  <div class="row text-left">
+    <div class="col-sm-12">
+      <div class="card">
+        <div class="card-content">
+          <div class="card-body" *ngIf="tourDetail">
+            <form>
+              <h4 class="form-section">
+                <i class="ft-home"></i> {{ "Tour Info" | translate }}
+              </h4>
+              <div class="row">
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>File Number : </strong>
+                    {{ tourDetail.tour_details.file_number }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Tour No : </strong>
+                    {{ tourDetail.tour_details.tour_number }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Boarding Place : </strong>
+                    {{ deptPlace }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Tour Name : </strong>
+                    {{ tourDetail.tour_details.tour_name }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Days : </strong>
+                    {{ tourDetail.tour_details.tour_days }}
+                  </div>
+                </div>
+              </div>
+            </form>
+            <div class="card mt-2" *ngIf="seatChartList.length > 0">
+              <div class="">
+                <h4>Passenger Details</h4>
+
+                <table class="table table-bordered">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Seat No</th>
+                      <th>Passenger Name</th>
+                      <th>Contact No</th>
+                      <th>Pickup Place</th>
+                      <th>Total Seats</th>
+                      <th>Rooms</th>
+                      <th>Extra Beds</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr *ngFor="let booking of seatChartList; let i = index">
+                      <td>{{ i + 1 }}</td>
+
+                      <td>{{ booking.seat_no }}</td>
+
+                      <td>{{ booking.booking_person_name }}</td>
+
+                      <td>
+                        {{ booking.booking_person_mno }}
+                        <span *ngIf="booking.booking_person_mno_2">
+                          , {{ booking.booking_person_mno_2 }}
+                        </span>
+                      </td>
+                      <td>{{ booking.boarding_place }}</td>
+
+                      <td>{{ getSeatCount(booking.seat_no) }}</td>
+
+                      <td>{{ booking.total_room || 0 }}</td>
+
+                      <td>{{ booking.total_extra_bed || 0 }}</td>
+                    </tr>
+                  </tbody>
+
+                  <!-- TOTAL -->
+                  <tfoot>
+                    <tr>
+                      <th colspan="6" class="text-right">Total</th>
+                      <th>{{ totalRooms }}</th>
+                      <th>{{ totalExtraBeds }}</th>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<button
+  *ngIf="tourDetail"
+  type="submit"
+  class="btn btn-info btn-raised margin-left-5 font-weight-bold"
+  (click)="generateExcelReport()"
+>
+  {{ "Export To Excel" | translate }}
+</button>

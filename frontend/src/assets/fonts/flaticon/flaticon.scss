@@ -1,0 +1,237 @@
+$flaticon-font: "flaticon";
+
+@font-face {
+    font-family: $flaticon-font;
+    src: url("./flaticon.ttf?31a7434f56d1f08d65bed59eb6ab192e") format("truetype"),
+url("./flaticon.woff?31a7434f56d1f08d65bed59eb6ab192e") format("woff"),
+url("./flaticon.woff2?31a7434f56d1f08d65bed59eb6ab192e") format("woff2"),
+url("./flaticon.eot?31a7434f56d1f08d65bed59eb6ab192e#iefix") format("embedded-opentype"),
+url("./flaticon.svg?31a7434f56d1f08d65bed59eb6ab192e#flaticon") format("svg");
+}
+
+i[class^="flaticon-"]:before, i[class*=" flaticon-"]:before {
+    font-family: flaticon !important;
+    font-style: normal;
+    font-weight: normal !important;
+    font-variant: normal;
+    text-transform: none;
+    line-height: 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+$flaticon-map: (
+    "newspaper": "\f101",
+    "newspaper-1": "\f102",
+    "newspaper-2": "\f103",
+    "newspaper-3": "\f104",
+    "newspaper-4": "\f105",
+    "newspaper-5": "\f106",
+    "newspaper-6": "\f107",
+    "tv": "\f108",
+    "tv-1": "\f109",
+    "news-paper": "\f10a",
+    "news-report": "\f10b",
+    "online": "\f10c",
+    "online-1": "\f10d",
+    "news": "\f10e",
+    "social-media": "\f10f",
+    "social-media-1": "\f110",
+    "content": "\f111",
+    "smartphone": "\f112",
+    "twitter": "\f113",
+    "advertising": "\f114",
+    "social-networks": "\f115",
+    "social-media-2": "\f116",
+    "social-media-3": "\f117",
+    "analyze": "\f118",
+    "bar-chart": "\f119",
+    "line-chart": "\f11a",
+    "faq": "\f11b",
+    "faq-1": "\f11c",
+    "question": "\f11d",
+    "faq-2": "\f11e",
+    "faq-3": "\f11f",
+    "support": "\f120",
+    "technical-support": "\f121",
+    "social-care": "\f122",
+    "feedback": "\f123",
+    "feed": "\f124",
+    "feedback-1": "\f125",
+    "government": "\f126",
+    "government-1": "\f127",
+    "task": "\f128",
+    "search": "\f129",
+    "keyword": "\f12a",
+    "training": "\f12b",
+    "teaching": "\f12c",
+    "settings": "\f12d",
+    "location": "\f12e",
+    "area-with-pins": "\f12f",
+    "colombia": "\f130",
+    "search-1": "\f131",
+    "www": "\f132",
+    "report": "\f133",
+    "analytics": "\f134",
+    "help": "\f135",
+);
+
+.flaticon-newspaper:before {
+    content: map-get($flaticon-map, "newspaper");
+}
+.flaticon-newspaper-1:before {
+    content: map-get($flaticon-map, "newspaper-1");
+}
+.flaticon-newspaper-2:before {
+    content: map-get($flaticon-map, "newspaper-2");
+}
+.flaticon-newspaper-3:before {
+    content: map-get($flaticon-map, "newspaper-3");
+}
+.flaticon-newspaper-4:before {
+    content: map-get($flaticon-map, "newspaper-4");
+}
+.flaticon-newspaper-5:before {
+    content: map-get($flaticon-map, "newspaper-5");
+}
+.flaticon-newspaper-6:before {
+    content: map-get($flaticon-map, "newspaper-6");
+}
+.flaticon-tv:before {
+    content: map-get($flaticon-map, "tv");
+}
+.flaticon-tv-1:before {
+    content: map-get($flaticon-map, "tv-1");
+}
+.flaticon-news-paper:before {
+    content: map-get($flaticon-map, "news-paper");
+}
+.flaticon-news-report:before {
+    content: map-get($flaticon-map, "news-report");
+}
+.flaticon-online:before {
+    content: map-get($flaticon-map, "online");
+}
+.flaticon-online-1:before {
+    content: map-get($flaticon-map, "online-1");
+}
+.flaticon-news:before {
+    content: map-get($flaticon-map, "news");
+}
+.flaticon-social-media:before {
+    content: map-get($flaticon-map, "social-media");
+}
+.flaticon-social-media-1:before {
+    content: map-get($flaticon-map, "social-media-1");
+}
+.flaticon-content:before {
+    content: map-get($flaticon-map, "content");
+}
+.flaticon-smartphone:before {
+    content: map-get($flaticon-map, "smartphone");
+}
+.flaticon-twitter:before {
+    content: map-get($flaticon-map, "twitter");
+}
+.flaticon-advertising:before {
+    content: map-get($flaticon-map, "advertising");
+}
+.flaticon-social-networks:before {
+    content: map-get($flaticon-map, "social-networks");
+}
+.flaticon-social-media-2:before {
+    content: map-get($flaticon-map, "social-media-2");
+}
+.flaticon-social-media-3:before {
+    content: map-get($flaticon-map, "social-media-3");
+}
+.flaticon-analyze:before {
+    content: map-get($flaticon-map, "analyze");
+}
+.flaticon-bar-chart:before {
+    content: map-get($flaticon-map, "bar-chart");
+}
+.flaticon-line-chart:before {
+    content: map-get($flaticon-map, "line-chart");
+}
+.flaticon-faq:before {
+    content: map-get($flaticon-map, "faq");
+}
+.flaticon-faq-1:before {
+    content: map-get($flaticon-map, "faq-1");
+}
+.flaticon-question:before {
+    content: map-get($flaticon-map, "question");
+}
+.flaticon-faq-2:before {
+    content: map-get($flaticon-map, "faq-2");
+}
+.flaticon-faq-3:before {
+    content: map-get($flaticon-map, "faq-3");
+}
+.flaticon-support:before {
+    content: map-get($flaticon-map, "support");
+}
+.flaticon-technical-support:before {
+    content: map-get($flaticon-map, "technical-support");
+}
+.flaticon-social-care:before {
+    content: map-get($flaticon-map, "social-care");
+}
+.flaticon-feedback:before {
+    content: map-get($flaticon-map, "feedback");
+}
+.flaticon-feed:before {
+    content: map-get($flaticon-map, "feed");
+}
+.flaticon-feedback-1:before {
+    content: map-get($flaticon-map, "feedback-1");
+}
+.flaticon-government:before {
+    content: map-get($flaticon-map, "government");
+}
+.flaticon-government-1:before {
+    content: map-get($flaticon-map, "government-1");
+}
+.flaticon-task:before {
+    content: map-get($flaticon-map, "task");
+}
+.flaticon-search:before {
+    content: map-get($flaticon-map, "search");
+}
+.flaticon-keyword:before {
+    content: map-get($flaticon-map, "keyword");
+}
+.flaticon-training:before {
+    content: map-get($flaticon-map, "training");
+}
+.flaticon-teaching:before {
+    content: map-get($flaticon-map, "teaching");
+}
+.flaticon-settings:before {
+    content: map-get($flaticon-map, "settings");
+}
+.flaticon-location:before {
+    content: map-get($flaticon-map, "location");
+}
+.flaticon-area-with-pins:before {
+    content: map-get($flaticon-map, "area-with-pins");
+}
+.flaticon-colombia:before {
+    content: map-get($flaticon-map, "colombia");
+}
+.flaticon-search-1:before {
+    content: map-get($flaticon-map, "search-1");
+}
+.flaticon-www:before {
+    content: map-get($flaticon-map, "www");
+}
+.flaticon-report:before {
+    content: map-get($flaticon-map, "report");
+}
+.flaticon-analytics:before {
+    content: map-get($flaticon-map, "analytics");
+}
+.flaticon-help:before {
+    content: map-get($flaticon-map, "help");
+}

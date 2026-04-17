@@ -1,0 +1,94 @@
+<section class="ListSec">
+  <div class="row text-left">
+    <div class="col-6">
+      <div class="content-header">{{ "Tour Type" | translate }}</div>
+    </div>
+    <div _ngcontent-cwf-c264="" class="col-md-6">
+      <div _ngcontent-cwf-c264="" class="content-header">
+        <a
+          _ngcontent-cwf-c264=""
+          class="addBtn btn btn-info btn-raised btn-custom-size-160 mr-1 pull-right margin-bottom-0"
+          ng-reflect-router-link="/tourtype/create"
+          href="/tourtype/create"
+          ><span _ngcontent-cwf-c264=""
+            ><i _ngcontent-cwf-c264="" class="fa fa-plus"></i> Add Tour
+            Type</span
+          ></a
+        >
+      </div>
+    </div>
+  </div>
+</section>
+<section class="ListSec">
+  <div class="row text-left">
+    <div class="col-sm-12">
+      <div class="card">
+        <div class="card-content">
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <input
+                    type="text"
+                    name="search"
+                    class="form-control"
+                    placeholder="Search"
+                    [(ngModel)]="searchItem"
+                    (input)="changedSerchItem()"
+                    autocomplete="off"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table
+                class="table table-striped"
+                datatable
+                [dtOptions]="dtOptions"
+                *ngIf="showTable"
+              >
+                <thead>
+                  <tr>
+                    <th>{{ "Tour Type" | translate }}</th>
+                    <th class="actionTh">{{ "Actions" | translate }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let type of tourtypes">
+                    <td>{{ type.name }}</td>
+                    <td class="actionTd">
+                      <a
+                        *ngIf="
+                          loggedUser &&
+                          loggedUser.permission.indexOf('tourtype-edit') != -1
+                        "
+                        [routerLink]="['/tourtype/edit/', type.id]"
+                        placement="left"
+                        ngbTooltip="{{ 'Edit' }}"
+                        ><span><i class="fa fa-edit"></i></span
+                      ></a>
+
+                      <a
+                        *ngIf="
+                          loggedUser &&
+                          loggedUser.permission.indexOf('tourtype-delete') != -1
+                        "
+                        class="padding-left-10"
+                        (click)="deleteTourType(type.id)"
+                        href="javascript:void(0)"
+                        placement="left"
+                        ngbTooltip="{{ 'Delete' }}"
+                        ><span><i class="fa fa-trash"></i></span
+                      ></a>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

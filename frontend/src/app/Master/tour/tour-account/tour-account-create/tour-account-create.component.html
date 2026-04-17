@@ -1,0 +1,233 @@
+<section>
+  <div class="row text-left">
+    <div class="col-md-6">
+      <div class="content-header">{{ "Add Tour Account" | translate }}</div>
+    </div>
+    <div class="col-md-6">
+      <div class="content-header">
+        <a
+          [routerLink]="['/tour/booking/', tourdatesDetails.tour_id]"
+          class="btn btn-outline-secondary btn-custom-size-128 mr-1 pull-right margin-bottom-0"
+          ><span
+            ><!-- <i class="fa fa-times"></i> -->
+            {{ "Cancel" | translate }}</span
+          ></a
+        >
+      </div>
+    </div>
+  </div>
+  <div class="text-left">
+    <div>
+      <strong>Tour Name: </strong>
+      {{ TourData.tour_name }}
+    </div>
+  </div>
+</section>
+<section>
+  <div class="row text-left">
+    <div class="col-sm-12">
+      <div class="card">
+        <div class="card-content">
+          <div class="card-body" *ngIf="loggedUser">
+            <form
+              [formGroup]="addTouraccountForm"
+              (ngSubmit)="addTourAccount()"
+            >
+              <h4 class="form-section">
+                <i class="ft-home"></i> {{ "Tour Account Info" | translate }}
+              </h4>
+
+              <div class="row">
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Date</label>
+                    <input
+                      type="date"
+                      formControlName="date"
+                      class="form-control"
+                      placeholder="Date"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.date.errors
+                      }"
+                    />
+                    <div *ngIf="submitted && f.date.errors">
+                      <span class="text-error" *ngIf="f.date.errors.required"
+                        >Date is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Select Transaction Type</label>
+                    <ng-select
+                      [items]="transactionTypeData"
+                      bindLabel="transaction_name"
+                      bindValue="transaction_name"
+                      placeholder="Select Transaction Type"
+                      formControlName="transaction_type"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.transaction_type.errors
+                      }"
+                    >
+                    </ng-select>
+                    <div *ngIf="submitted && f.transaction_type.errors">
+                      <span
+                        class="text-error"
+                        *ngIf="f.transaction_type.errors.required"
+                        >Transaction Type is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Amount</label>
+                    <input
+                      type="text"
+                      formControlName="amount"
+                      class="form-control"
+                      placeholder="Amount"
+                      min="0"
+                      oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.amount.errors
+                      }"
+                    />
+                    <div *ngIf="submitted && f.amount.errors">
+                      <span class="text-error" *ngIf="f.amount.errors.required"
+                        >Amount is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Remark</label>
+                    <input
+                      type="text"
+                      formControlName="remark"
+                      class="form-control"
+                      placeholder="Remark"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.remark.errors
+                      }"
+                    />
+                    <div *ngIf="submitted && f.remark.errors">
+                      <span class="text-error" *ngIf="f.remark.errors.required"
+                        >Remark is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-12 text-center">
+                  <a
+                    [routerLink]="['/tour/booking/', tourdatesDetails.tour_id]"
+                    class="btn btn-outline-secondary btn-custom-size-128"
+                    ><span
+                      ><!-- <i class="fa fa-times"></i> -->
+                      {{ "Cancel" | translate }}</span
+                    ></a
+                  >
+                  <button
+                    type="submit"
+                    class="btn btn-info btn-raised btn-custom-size-128 margin-left-10"
+                  >
+                    {{ "Save" | translate }}
+                  </button>
+                </div>
+              </div>
+              <div class="clearfix"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="row text-left">
+    <div class="col-sm-12">
+      <div class="card">
+        <div class="card-content">
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-4">
+                <div class="form-group">
+                  <input
+                    type="text"
+                    name="search"
+                    class="form-control"
+                    placeholder="Search"
+                    [(ngModel)]="searchItem"
+                    (input)="changedSearchItem()"
+                    autocomplete="off"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table
+                class="table table-striped"
+                datatable
+                [dtOptions]="dtOptions"
+                *ngIf="showTable"
+              >
+                <thead>
+                  <tr>
+                    <th>{{ "Dates" | translate }}</th>
+                    <th>{{ "Transaction-Type" | translate }}</th>
+                    <!-- <th>{{ "Amount" | translate }}</th> -->
+                    <th>{{ "Credit" | translate }}</th>
+                    <th>{{ "Debit" | translate }}</th>
+                    <th>{{ "Remark" | translate }}</th>
+                    <th>{{ "Action" | translate }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let touraccount of touraccount">
+                    <td>{{ touraccount.date | date : "dd-MM-yyyy" }}</td>
+                    <td>{{ touraccount.transaction_type }}</td>
+                    <!-- <td>{{ touraccount.amount }}</td> -->
+                    <td>{{ touraccount.creditAmount || "-" }}</td>
+                    <td>{{ touraccount.debitAmount || "-" }}</td>
+                    <td>{{ touraccount.remark }}</td>
+                    <td class="col-md-3">
+                      <a
+                        *ngIf="
+                          loggedUser &&
+                          loggedUser.permission.indexOf('tour_account') != -1
+                        "
+                        (click)="editTourAccount(touraccount.id)"
+                        placement="left"
+                        ngbTooltip="{{ 'Edit' | translate }}"
+                        ><span><i class="fa fa-edit"></i></span
+                      ></a>
+
+                      <a
+                        *ngIf="
+                          loggedUser &&
+                          loggedUser.permission.indexOf('tour_account') != -1
+                        "
+                        class="padding-left-10"
+                        (click)="deleteTourAccount(touraccount.id)"
+                        href="javascript:void(0)"
+                        placement="left"
+                        ngbTooltip="{{ 'Delete' | translate }}"
+                        ><span><i class="fa fa-trash"></i></span
+                      ></a>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

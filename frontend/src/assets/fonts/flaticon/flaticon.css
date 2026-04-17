@@ -1,0 +1,191 @@
+@font-face {
+    font-family: "flaticon";
+    src: url("./flaticon.ttf?31a7434f56d1f08d65bed59eb6ab192e") format("truetype"),
+url("./flaticon.woff?31a7434f56d1f08d65bed59eb6ab192e") format("woff"),
+url("./flaticon.woff2?31a7434f56d1f08d65bed59eb6ab192e") format("woff2"),
+url("./flaticon.eot?31a7434f56d1f08d65bed59eb6ab192e#iefix") format("embedded-opentype"),
+url("./flaticon.svg?31a7434f56d1f08d65bed59eb6ab192e#flaticon") format("svg");
+}
+
+i[class^="flaticon-"]:before, i[class*=" flaticon-"]:before {
+    font-family: flaticon !important;
+    font-style: normal;
+    font-weight: normal !important;
+    font-variant: normal;
+    text-transform: none;
+    line-height: 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.flaticon-newspaper:before {
+    content: "\f101";
+}
+.flaticon-newspaper-1:before {
+    content: "\f102";
+}
+.flaticon-newspaper-2:before {
+    content: "\f103";
+}
+.flaticon-newspaper-2-nav:before {
+    content: "\f103";
+    font-size: 13px !important;
+}
+.flaticon-newspaper-3:before {
+    content: "\f104";
+}
+.flaticon-newspaper-4:before {
+    content: "\f105";
+}
+.flaticon-newspaper-5:before {
+    content: "\f106";
+}
+.flaticon-newspaper-6:before {
+    content: "\f107";
+}
+.flaticon-tv:before {
+    content: "\f108";
+}
+.flaticon-tv-1:before {
+    content: "\f109";
+}
+.flaticon-news-paper:before {
+    content: "\f10a";
+}
+.flaticon-news-paper-nav:before {
+    content: "\f10a";
+    font-size: 13px !important;
+}
+.flaticon-news-report:before {
+    content: "\f10b";
+}
+.flaticon-online:before {
+    content: "\f10c";
+}
+.flaticon-online-1:before {
+    content: "\f10d";
+}
+.flaticon-news:before {
+    content: "\f10e";
+}
+.flaticon-social-media:before {
+    content: "\f10f";
+}
+.flaticon-social-media-1:before {
+    content: "\f110";
+}
+.flaticon-content:before {
+    content: "\f111";
+}
+.flaticon-smartphone:before {
+    content: "\f112";
+}
+.flaticon-twitter:before {
+    content: "\f113";
+}
+.flaticon-advertising:before {
+    content: "\f114";
+}
+.flaticon-social-networks:before {
+    content: "\f115";
+}
+.flaticon-social-media-2:before {
+    content: "\f116";
+}
+.flaticon-social-media-3:before {
+    content: "\f117";
+}
+.flaticon-analyze:before {
+    content: "\f118";
+}
+.flaticon-bar-chart:before {
+    content: "\f119";
+}
+.flaticon-line-chart:before {
+    content: "\f11a";
+}
+.flaticon-faq:before {
+    content: "\f11b";
+}
+.flaticon-faq-1:before {
+    content: "\f11c";
+}
+.flaticon-question:before {
+    content: "\f11d";
+}
+.flaticon-faq-2:before {
+    content: "\f11e";
+}
+.flaticon-faq-3:before {
+    content: "\f11f";
+}
+.flaticon-support:before {
+    content: "\f120";
+}
+.flaticon-support-nav:before {
+    content: "\f120";
+    font-size: 13px !important;
+}
+.flaticon-technical-support:before {
+    content: "\f121";
+}
+.flaticon-social-care:before {
+    content: "\f122";
+}
+.flaticon-feedback:before {
+    content: "\f123";
+}
+.flaticon-feed:before {
+    content: "\f124";
+}
+.flaticon-feedback-1:before {
+    content: "\f125";
+}
+.flaticon-government:before {
+    content: "\f126";
+}
+.flaticon-government-1:before {
+    content: "\f127";
+}
+.flaticon-task:before {
+    content: "\f128";
+}
+.flaticon-search:before {
+    content: "\f129";
+}
+.flaticon-keyword:before {
+    content: "\f12a";
+}
+.flaticon-training:before {
+    content: "\f12b";
+}
+.flaticon-teaching:before {
+    content: "\f12c";
+}
+.flaticon-settings:before {
+    content: "\f12d";
+}
+.flaticon-location:before {
+    content: "\f12e";
+}
+.flaticon-area-with-pins:before {
+    content: "\f12f";
+}
+.flaticon-colombia:before {
+    content: "\f130";
+}
+.flaticon-search-1:before {
+    content: "\f131";
+}
+.flaticon-www:before {
+    content: "\f132";
+}
+.flaticon-report:before {
+    content: "\f133";
+}
+.flaticon-analytics:before {
+    content: "\f134";
+}
+.flaticon-help:before {
+    content: "\f135";
+}

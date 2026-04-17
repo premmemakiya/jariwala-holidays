@@ -1,0 +1,199 @@
+<section>
+  <div class="row text-left">
+    <div class="col-6">
+      <div class="content-header">{{ "Tour" | translate }}</div>
+    </div>
+    <div class="col-md-6">
+      <div class="content-header">
+        <a
+          *ngIf="
+            loggedUser &&
+            loggedUser.permission.indexOf('tourManagement-create') != -1
+          "
+          [routerLink]="['/tour/create']"
+          class="btn btn-info btn-raised btn-custom-size-160 mr-1 pull-right margin-bottom-0"
+          ><span
+            ><i class="fa fa-plus"></i> {{ "Add Tour" | translate }}</span
+          ></a
+        >
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="row text-left">
+    <div class="col-sm-12">
+      <div class="card">
+        <div class="card-content">
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-4">
+                <div class="form-group">
+                  <input
+                    type="text"
+                    name="search"
+                    class="form-control"
+                    placeholder="Search"
+                    [(ngModel)]="searchItem"
+                    (input)="changedSearchItem()"
+                    autocomplete="off"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table
+                class="table table-striped"
+                datatable
+                [dtOptions]="dtOptions"
+                *ngIf="showTable"
+              >
+                <thead>
+                  <tr>
+                    <th>{{ "Tour No" | translate }}</th>
+                    <th>{{ "Tour Name" | translate }}</th>
+                    <!-- <th>{{ "Tour Date" | translate }}</th> -->
+                    <th>{{ "Action" | translate }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let tour of tourmanagement">
+                    <td>{{ tour.tour_number }}</td>
+                    <td>{{ tour.tour_name }}</td>
+                    <!-- <td>{{ tour. | date : "dd-MM-yyyy" }}</td> -->
+                    <td>
+                      <a
+                        [routerLink]="['/tour/view/', tour.tour_id]"
+                        placement="left"
+                        ngbTooltip="{{ 'View Detail' | translate }}"
+                        ><span><i class="fa fa-eye"></i></span
+                      ></a>
+                      <a
+                        *ngIf="
+                          loggedUser &&
+                          loggedUser.permission.indexOf(
+                            'tourManagement-edit'
+                          ) != -1
+                        "
+                        [routerLink]="['/tour/edit/', tour.tour_id]"
+                        placement="left"
+                        ngbTooltip="{{ 'Edit' | translate }}"
+                        ><span><i class="fa fa-edit"></i></span
+                      ></a>
+
+                      <a
+                        *ngIf="
+                          loggedUser &&
+                          loggedUser.permission.indexOf(
+                            'tourManagement-delete'
+                          ) != -1
+                        "
+                        class="padding-left-10"
+                        (click)="deleteTour(tour.tour_id)"
+                        href="javascript:void(0)"
+                        placement="left"
+                        ngbTooltip="{{ 'Delete' | translate }}"
+                        ><span><i class="fa fa-trash"></i></span
+                      ></a>
+                      <a
+                        *ngIf="
+                          loggedUser &&
+                          loggedUser.permission.indexOf('tour_route') != -1
+                        "
+                        [routerLink]="['/tour-route/create', tour.tour_id]"
+                        class="padding-left-10"
+                        placement="left"
+                        ngbTooltip="{{ 'Add Tour Route' | translate }}"
+                      >
+                        <span> | {{ "Tour Route" | translate }}</span>
+                      </a>
+                      <a
+                        *ngIf="
+                          loggedUser &&
+                          loggedUser.permission.indexOf('route_program') != -1
+                        "
+                        [routerLink]="['/route-program/view', tour.tour_id]"
+                        class="padding-left-10"
+                        placement="left"
+                        ngbTooltip="{{ 'Route Program' | translate }}"
+                      >
+                        <span> | {{ "RP" | translate }}</span>
+                      </a>
+                      <a
+                        *ngIf="
+                          loggedUser &&
+                          loggedUser.permission.indexOf('hbtm') != -1
+                        "
+                        [routerLink]="['/tour/hbtm', tour.tour_id]"
+                        class="padding-left-10"
+                        placement="left"
+                        ngbTooltip="{{
+                          'Hotel Booking Confirmation for the Tour Manager'
+                            | translate
+                        }}"
+                      >
+                        <span> | {{ "HBTM" | translate }}</span>
+                      </a>
+                      <a
+                        *ngIf="
+                          loggedUser &&
+                          loggedUser.permission.indexOf('tour_itinerary') != -1
+                        "
+                        [routerLink]="['/tour/itinerary', tour.tour_id]"
+                        class="padding-left-10"
+                        placement="left"
+                        ngbTooltip="{{ 'Add Itinerary' | translate }}"
+                      >
+                        <span> | {{ "Itinerary" | translate }}</span>
+                      </a>
+                      <a
+                        *ngIf="
+                          loggedUser &&
+                          loggedUser.permission.indexOf('tour_dates') != -1
+                        "
+                        [routerLink]="['/tour/dates', tour.tour_id]"
+                        class="padding-left-10"
+                        placement="left"
+                        ngbTooltip="{{ 'Add Dates' | translate }}"
+                      >
+                        <span> | {{ "Dates" | translate }}</span>
+                      </a>
+
+                      <a
+                        *ngIf="
+                          loggedUser &&
+                          loggedUser.permission.indexOf('tour_rates') != -1
+                        "
+                        [routerLink]="['/tour/rates', tour.tour_id]"
+                        class="padding-left-10"
+                        placement="left"
+                        ngbTooltip="{{ 'Add Rates' | translate }}"
+                      >
+                        <span> | {{ "Rates" | translate }}</span>
+                      </a>
+
+                      <a
+                        *ngIf="
+                          loggedUser &&
+                          loggedUser.permission.indexOf('get-booking') != -1 &&
+                          tour.status === 'Open'
+                        "
+                        [routerLink]="['/tour/booking', tour.tour_id]"
+                        class="padding-left-10"
+                        placement="left"
+                        ngbTooltip="{{ 'Get Booking' | translate }}"
+                      >
+                        <span> | {{ "Booking" | translate }}</span>
+                      </a>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

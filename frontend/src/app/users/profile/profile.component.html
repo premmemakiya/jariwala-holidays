@@ -1,0 +1,132 @@
+<!-- Basic form layout section start -->
+<section *ngIf="loggedUser && profileData">
+  <div class="row text-left match-height">
+    <div class="col-md-12">
+      <div class="card">
+        <div class="card-header pb-2">
+          <div class="row">
+            <div class="col-md-6">
+              <h4 class="card-title">{{ "Profile" | translate }}</h4>
+            </div>
+            <div class="col-md-6">
+              <a
+                [routerLink]="['/user/profile/edit']"
+                class="btn btn-info btn-raised btn-custom-size-128 pull-right"
+                >{{ "Edit Profile" | translate }}</a
+              >
+            </div>
+          </div>
+        </div>
+        <div class="card-content">
+          <div class="px-3">
+            <form class="form">
+              <h4 class="form-section">
+                <i class="ft-user"></i> {{ "Personal Info" | translate }}
+              </h4>
+
+              <div class="row">
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>Name:</label> {{ profileData.first_name }}
+                    {{ profileData.last_name }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>Email:</label> {{ profileData.email }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>Username:</label> {{ profileData.username }}
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>Role:</label> {{ profileData.role }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>Phone:</label> {{ profileData.phone }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>Receipt Key:</label> {{ profileData.receipt_key }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>Status:</label>
+                    <p
+                      class="badge badge-success"
+                      *ngIf="profileData.is_active == '1'"
+                    >
+                      Active
+                    </p>
+                    <p
+                      class="badge badge-danger"
+                      *ngIf="profileData.is_active == '0'"
+                    >
+                      Inactive
+                    </p>
+                  </div>
+                </div>
+                <div class="col-md-4" *ngIf="profileData.logo">
+                  <div class="form-group">
+                    <label>Logo:</label>
+                    <br />
+                    <img
+                      [src]="apiUrl + profileData.logo.replace('\\', '/')"
+                      alt="User Logo"
+                      style="
+                        max-width: 150px;
+                        border: 1px solid #ddd;
+                        padding: 5px;
+                      "
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <h4 class="form-section">
+                <i class="ft-file-text"></i> {{ "Address Info" | translate }}
+              </h4>
+
+              <div class="row">
+                <div class="col-md-12">
+                  <div class="form-group">
+                    <label>Address:</label> {{ profileData.address }}
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>City:</label> {{ profileData.city }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>State:</label> {{ profileData.state }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>Zip:</label> {{ profileData.zip }}
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- // Basic form layout section end -->

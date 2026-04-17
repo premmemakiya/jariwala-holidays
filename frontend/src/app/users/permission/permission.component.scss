@@ -1,0 +1,32 @@
+.permissions-container {
+  max-height: 500px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  padding: 10px;
+}
+
+.accordion .card {
+  border: none;
+  box-shadow: none;
+}
+
+.accordion .card-header {
+  background: #f8f9fa;
+  border-bottom: 1px solid #ddd;
+}
+
+.accordion .btn-link {
+  text-decoration: none;
+  color: #007bff;
+  font-weight: bold;
+}
+
+.d-flex.align-items-center {
+  padding: 8px 0;
+}
+
+.btn {
+  min-width: 160px;
+  height: 40px;
+}

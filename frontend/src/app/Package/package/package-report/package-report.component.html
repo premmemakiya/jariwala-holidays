@@ -1,0 +1,128 @@
+<div class="section-1">
+  <div class="col-md-7">
+    <div class="form-group1">
+      <ng-select
+        [items]="packageData"
+        bindValue="package_id"
+        placeholder="Select Package"
+        (change)="getPassenger($event)"
+      >
+        <ng-template ng-label-tmp let-item="item">
+          [ {{ item.package_code }} ] - [ {{ item.package_type }} ] -
+          {{ item.package_name }}
+        </ng-template>
+        <ng-template ng-option-tmp let-item="item">
+          [ {{ item.package_code }} ] - [ {{ item.package_type }} ] -
+          {{ item.package_name }}
+        </ng-template>
+      </ng-select>
+    </div>
+  </div>
+</div>
+<section *ngIf="passengerList">
+  <div class="mainrow text-left">
+    <div class="col-md-6">
+      <div class="content-header">{{ "Package Report" | translate }}</div>
+    </div>
+  </div>
+</section>
+<section *ngIf="passengerList">
+  <div class="mainrow text-left">
+    <div class="col-sm-12">
+      <div class="card">
+        <div class="card-content">
+          <div class="card-body">
+            <div class="row col-sm-12">
+              <div class="col-sm-6">
+                <div>
+                  <strong>Package Code: </strong>
+                  {{ packageDetails.package_code }}
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div>
+                  <strong>Package Name: </strong>
+                  {{ packageDetails.package_name }}
+                </div>
+              </div>
+            </div>
+
+            <div class="row my-3">
+              <div class="col-md-6">
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Search Person Name ..."
+                  [(ngModel)]="searchText"
+                  (input)="filterDetails()"
+                />
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table
+                class="table table-striped text-center"
+                datatable
+                [dtOptions]="dtOptions"
+                *ngIf="passengerList"
+              >
+                <thead>
+                  <tr>
+                    <th>{{ "Booking Handle by" | translate }}</th>
+                    <th>{{ "Customer Name" | translate }}</th>
+                    <th>{{ "Mobile No" | translate }}</th>
+                    <th>{{ "Booked Date" | translate }}</th>
+                    <th>{{ "Package Date" | translate }}</th>
+                    <th>{{ "Booked Seats" | translate }}</th>
+                    <th>{{ "Grand Total" | translate }}</th>
+                    <th>{{ "Advance Amount" | translate }}</th>
+                    <th>{{ "Balance Amount" | translate }}</th>
+                    <th>{{ "Action" | translate }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let passenger of passengerList">
+                    <td>{{ passenger.handledByName }}</td>
+                    <td>{{ passenger.customer_name }}</td>
+                    <td>{{ passenger.mobile_no }}</td>
+                    <td>{{ passenger.booking_date | date : "dd-MM-yyyy" }}</td>
+                    <td>{{ passenger.package_date | date : "dd-MM-yyyy" }}</td>
+                    <td>
+                      {{
+                        (+passenger.couple_seat || 0) +
+                          (+passenger.extraadult_seat || 0)
+                      }}
+                      Adults, {{ +passenger.extrachild_seat || 0 }} Children
+                    </td>
+                    <td>{{ passenger.grand_total || 0 }}</td>
+                    <td>{{ passenger.advance_amount || 0 }}</td>
+                    <td>{{ passenger.balance_amount || 0 }}</td>
+                    <td>
+                      <a
+                        *ngIf="
+                          loggedUser &&
+                          loggedUser.permission.indexOf(
+                            'package-receipt-management'
+                          ) != -1
+                        "
+                        [routerLink]="[
+                          '/package/receipt',
+                          passenger.package_booking_id
+                        ]"
+                        class="padding-left-10"
+                        placement="left"
+                        ngbTooltip="{{ 'Receipt' | translate }}"
+                      >
+                        <span> {{ "Receipt" | translate }}</span>
+                      </a>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

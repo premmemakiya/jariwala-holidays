@@ -1,0 +1,117 @@
+<section class="ListSec">
+  <div class="row text-left">
+    <div class="col-6">
+      <div class="content-header">{{ "Tour Manager" | translate }}</div>
+    </div>
+    <div _ngcontent-cwf-c264="" class="col-md-6">
+      <div _ngcontent-cwf-c264="" class="content-header">
+        <a
+          _ngcontent-cwf-c264=""
+          class="btn btn-info btn-raised btn-custom-size-200 mr-1 pull-right margin-bottom-0"
+          ng-reflect-router-link="/tour-manager/create"
+          href="/tour-manager/create"
+          ><span _ngcontent-cwf-c264=""
+            ><i _ngcontent-cwf-c264="" class="fa fa-plus"></i> Add Tour
+            Manager</span
+          ></a
+        >
+      </div>
+    </div>
+  </div>
+</section>
+<section class="ListSec">
+  <div class="row text-left">
+    <div class="col-sm-12">
+      <div class="card">
+        <div class="card-content">
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <input
+                    type="text"
+                    name="search"
+                    class="form-control"
+                    placeholder="Search"
+                    [(ngModel)]="searchItem"
+                    (input)="changedSearchItem()"
+                    autocomplete="off"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table
+                class="table table-striped"
+                datatable
+                [dtOptions]="dtOptions"
+                *ngIf="showTable"
+              >
+                <thead>
+                  <tr>
+                    <th>{{ "Name" | translate }}</th>
+                    <th>{{ "Contact No" | translate }}</th>
+                    <th>{{ "Status" | translate }}</th>
+                    <th class="actionTh">{{ "Actions" | translate }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let tourmanager of tourmanager">
+                    <td>{{ tourmanager.name }}</td>
+                    <td>{{ tourmanager.contact_number }}</td>
+                    <td>
+                      <div class="custom-control custom-switch">
+                        <input
+                          type="checkbox"
+                          (change)="changeStatus($event, tourmanager)"
+                          [checked]="tourmanager.is_active"
+                          class="custom-control-input"
+                          id="master-{{ tourmanager.id }}"
+                        />
+                        <label
+                          class="custom-control-label"
+                          for="master-{{ tourmanager.id }}"
+                        >
+                          {{ tourmanager.is_active ? "Active" : "Unactive" }}
+                        </label>
+                      </div>
+                    </td>
+                    <td class="actionTd">
+                      <a
+                        *ngIf="
+                          loggedUser &&
+                          loggedUser.permission.indexOf('tour_manager-edit') !=
+                            -1
+                        "
+                        [routerLink]="['/tour-manager/edit/', tourmanager.id]"
+                        placement="left"
+                        ngbTooltip="{{ 'Edit' }}"
+                        ><span><i class="fa fa-edit"></i></span
+                      ></a>
+
+                      <a
+                        *ngIf="
+                          loggedUser &&
+                          loggedUser.permission.indexOf(
+                            'tour_manager-delete'
+                          ) != -1
+                        "
+                        class="padding-left-10"
+                        (click)="deleteTourmanager(tourmanager.id)"
+                        href="javascript:void(0)"
+                        placement="left"
+                        ngbTooltip="{{ 'Delete' }}"
+                        ><span><i class="fa fa-trash"></i></span
+                      ></a>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

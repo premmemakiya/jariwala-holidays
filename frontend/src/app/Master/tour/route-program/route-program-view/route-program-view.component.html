@@ -1,0 +1,88 @@
+<section>
+  <div class="mainrow text-left">
+    <div class="col-md-4">
+      <div class="content-header">{{ "Route Program" | translate }}</div>
+    </div>
+    <div class="col-md-4">
+      <div class="content-header">
+        <a
+          [routerLink]="['/tour/list']"
+          class="btn btn-outline-secondary btn-custom-size-128 mr-1 pull-right margin-bottom-0"
+          ><span
+            ><i class="fa fa-arrow-left"></i> {{ "Cancel" | translate }}</span
+          ></a
+        >
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="mainrow text-left">
+    <div class="col-sm-8">
+      <div class="card">
+        <div class="card-content">
+          <div class="card-body">
+            <div class="row">
+              <div class="col-sm-6">
+                <div>
+                  <strong>Tour No: </strong>
+                  {{ tourDetail.tour_number }}
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div>
+                  <strong>Tour Name: </strong>
+                  {{ tourDetail.tour_name }}
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-sm-6">
+                <div>
+                  <strong>Days: </strong>
+                  {{ tourDetail.tour_days }}
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div>
+                  <strong>Date: </strong>
+                  {{ tour_route[0].date | date : "dd-MM-yyyy" }} To
+                  {{
+                    tour_route[tour_route.length - 1].date | date : "dd-MM-yyyy"
+                  }}
+                </div>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table
+                class="table table-striped"
+                datatable
+                [dtOptions]="dtOptions"
+                *ngIf="showTable"
+              >
+                <thead>
+                  <tr>
+                    <th>{{ "No" | translate }}</th>
+                    <th>{{ "Date" | translate }}</th>
+                    <th>{{ "Route Program" | translate }}</th>
+                    <th>{{ "Night-Halt" | translate }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let tour_route of tour_route; let i = index">
+                    <td>{{ i + 1 }}</td>
+                    <td>
+                      {{ tour_route.date | date : "dd-MM-yyyy" }}
+                    </td>
+                    <td>{{ tour_route.route_name }}</td>
+                    <td>{{ tour_route.place }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,185 @@
+<section>
+  <div class="row text-left">
+    <div class="col-6">
+      <div class="content-header">{{ "Users" | translate }}</div>
+    </div>
+    <div class="col-md-6">
+      <div class="content-header">
+        <a
+          *ngIf="
+            loggedUser && loggedUser.permission.indexOf('user-create') != -1
+          "
+          [routerLink]="['/user/create']"
+          class="btn btn-info btn-raised btn-custom-size-160 mr-1 pull-right margin-bottom-0"
+          ><span
+            ><i class="fa fa-plus"></i> {{ "Add User" | translate }}</span
+          ></a
+        >
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="row text-left">
+    <div class="col-sm-12">
+      <div class="card">
+        <div class="card-content">
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-4">
+                <div class="form-group">
+                  <input
+                    type="text"
+                    name="search"
+                    class="form-control"
+                    placeholder="Search"
+                    [(ngModel)]="searchItem"
+                    (input)="changedSerchItem()"
+                    autocomplete="off"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table
+                class="table table-striped"
+                datatable
+                [dtOptions]="dtOptions"
+                *ngIf="showTable"
+              >
+                <thead>
+                  <tr>
+                    <th>{{ "First Name" | translate }}</th>
+                    <th>{{ "Last Name" | translate }}</th>
+                    <th>{{ "Email" | translate }}</th>
+                    <th>{{ "Phone" | translate }}</th>
+                    <th>{{ "Action" | translate }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let user of users">
+                    <td>{{ user.first_name }}</td>
+                    <td>{{ user.last_name }}</td>
+                    <td>{{ user.email }}</td>
+                    <td>{{ user.phone }}</td>
+                    <td>
+                      <a
+                        [routerLink]="['/user/view/', user.id]"
+                        placement="left"
+                        ngbTooltip="{{ 'View Detail' | translate }}"
+                        ><span><i class="fa fa-eye"></i></span
+                      ></a>
+
+                      <a
+                        *ngIf="
+                          loggedUser &&
+                          loggedUser.permission.indexOf('user-edit') != -1
+                        "
+                        [routerLink]="['/user/edit/', user.id]"
+                        placement="left"
+                        ngbTooltip="{{ 'Edit' | translate }}"
+                        ><span><i class="fa fa-edit"></i></span
+                      ></a>
+
+                      <a
+                        *ngIf="
+                          loggedUser &&
+                          loggedUser.permission.indexOf('user-delete') != -1
+                        "
+                        class="padding-left-10"
+                        (click)="deleteUser(user.id)"
+                        href="javascript:void(0)"
+                        placement="left"
+                        ngbTooltip="{{ 'Delete' | translate }}"
+                        ><span><i class="fa fa-trash"></i></span
+                      ></a>
+
+                      <!-- <a *ngIf="loggedUser && loggedUser.permission.indexOf('change-password') != -1" (click)="openChangePasswordModal(changePasswordModal, user.id)" placement="left" ngbTooltip="{{'Change Password' | translate}}"><span><i class="fa fa-key"  [ngStyle]="{'color': '#de0000', 'font-size': '20px'}"></i></span></a> -->
+
+                      <a
+                        *ngIf="
+                          loggedUser &&
+                          loggedUser.permission.indexOf('user-impersonate') !=
+                            -1 &&
+                          user.id != loggedUser.id
+                        "
+                        class="padding-left-10"
+                        placement="left"
+                        ngbTooltip="{{ 'Impersonate' | translate }}"
+                        (click)="impersonate(user.id)"
+                        ><span
+                          ><i
+                            class="fa fa-user"
+                            [ngStyle]="{
+                              color: 'limegreen',
+                              'font-size': '20px'
+                            }"
+                          ></i></span
+                      ></a>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #changePasswordModal let-c="close" let-d="dismiss">
+    <div class="modal-header">
+      <h4 class="modal-title">Enter New Password</h4>
+      <button
+        type="button"
+        class="close"
+        aria-label="Close"
+        (click)="d('Cross click')"
+      >
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+    <div class="modal-body">
+      <form [formGroup]="changePasswordForm" (ngSubmit)="changePassword()">
+        <div class="row">
+          <div class="col-md-12">
+            <div class="form-group">
+              <label>Password</label>
+              <input
+                type="password"
+                formControlName="password"
+                class="form-control"
+                placeholder="Password"
+                [ngClass]="{ 'is-invalid': submitted && f.password.errors }"
+              />
+              <div *ngIf="submitted && f.password.errors">
+                <span class="text-error" *ngIf="f.password.errors.required"
+                  >Password is required</span
+                >
+                <span class="text-error" *ngIf="f.password.errors.minlength"
+                  >Password is too short (minimum 6 characters required)</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-12 text-center">
+            <button type="submit" class="btn btn-primary btn-raised">
+              Save
+            </button>
+            <a
+              (click)="d('Close click')"
+              title="Close"
+              class="btn btn-danger btn-raised margin-left-10"
+              >Cancel</a
+            >
+          </div>
+        </div>
+        <div class="clearfix"></div>
+      </form>
+    </div>
+  </ng-template>
+</section>

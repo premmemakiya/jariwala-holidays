@@ -1,0 +1,118 @@
+<section>
+  <div class="mainrow text-left">
+    <div class="col-md-6">
+      <div class="content-header">{{ "Tour Dates" | translate }}</div>
+    </div>
+    <div class="col-md-6">
+      <div class="content-header">
+        <a
+          [routerLink]="['/tour/list']"
+          class="btn btn-outline-secondary btn-custom-size-128 mr-1 pull-right margin-bottom-0"
+          ><span
+            ><i class="fa fa-arrow-left"></i> {{ "Cancel" | translate }}</span
+          ></a
+        >
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="mainrow text-left">
+    <div class="col-md-12">
+      <div class="card">
+        <div class="card-content">
+          <div class="card-body">
+            <div class="row">
+              <div class="col-sm-6">
+                <div>
+                  <strong>Tour No: </strong>
+                  {{ tourDetail.tour_number }}
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div>
+                  <strong>Tour Name: </strong>
+                  {{ tourDetail.tour_name }}
+                </div>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table
+                class="table table-striped"
+                datatable
+                [dtOptions]="dtOptions"
+                *ngIf="showTable"
+              >
+                <thead>
+                  <tr>
+                    <th>{{ "Sr No" | translate }}</th>
+                    <th>{{ "Tour Type" | translate }}</th>
+                    <th>{{ "Ac/Non Ac" | translate }}</th>
+                    <th>{{ "Date" | translate }}</th>
+                    <th>{{ "Bus Capacity" | translate }}</th>
+                    <th>{{ "Booked Seat" | translate }}</th>
+                    <th>{{ "Available Seat" | translate }}</th>
+                    <th *ngIf="tourDetail.status === 'Open'">
+                      {{ "Action" | translate }}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let datelist of datelist; let i = index">
+                    <td>{{ i + 1 }}</td>
+                    <td>{{ datelist.tour_type }}</td>
+                    <td>{{ datelist.ac_nonac }}</td>
+                    <td>{{ datelist.dates | date: "dd-MM-yyyy" }}</td>
+                    <td>{{ datelist.seat_no }}</td>
+                    <td>{{ datelist.booked_seats }}</td>
+                    <td>{{ datelist.available_seats }}</td>
+                    <td *ngIf="tourDetail.status === 'Open'">
+                      <a
+                        *ngIf="
+                          loggedUser &&
+                          loggedUser.permission.indexOf('seat_chart') != -1
+                        "
+                        [routerLink]="['/tour/seat-chart', datelist.id]"
+                        class="padding-left-10"
+                        placement="left"
+                        ngbTooltip="{{ 'Seat Chart' | translate }}"
+                      >
+                        <span> {{ "Seat Chart" | translate }}</span>
+                      </a>
+                      <a
+                        *ngIf="
+                          loggedUser &&
+                          loggedUser.permission.indexOf(
+                            'tour-passenger-list'
+                          ) != -1
+                        "
+                        [routerLink]="['/tour/passenger-list', datelist.id]"
+                        class="padding-left-10"
+                        placement="left"
+                        ngbTooltip="{{ 'Passenger List' | translate }}"
+                      >
+                        <span> | {{ "PL" | translate }}</span>
+                      </a>
+                      <a
+                        *ngIf="
+                          loggedUser &&
+                          loggedUser.permission.indexOf('tour_account') != -1
+                        "
+                        [routerLink]="['/tour-account/create', datelist.id]"
+                        class="padding-left-10"
+                        placement="left"
+                        ngbTooltip="{{ 'Account' | translate }}"
+                      >
+                        <span> | {{ "Account" | translate }}</span>
+                      </a>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

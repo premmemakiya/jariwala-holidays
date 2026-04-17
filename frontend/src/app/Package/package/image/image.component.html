@@ -1,0 +1,53 @@
+<section
+  _ngcontent-rvc-c374=""
+  id="basic-hidden-label-form-layouts"
+  class="mainBox"
+>
+  <div _ngcontent-rvc-c374="" class="row match-height">
+    <div _ngcontent-rvc-c374="" class="col-lg-6 col-12 formBox">
+      <div _ngcontent-rvc-c374="" class="card">
+        <div _ngcontent-rvc-c374="" class="card-header">
+          <h4 _ngcontent-rvc-c374="" class="card-title">Add Package Image</h4>
+        </div>
+        <div _ngcontent-rvc-c374="" class="card-content">
+          <div _ngcontent-rvc-c374="" class="card-body">
+            <form
+              [formGroup]="addPackageimageForm"
+              (ngSubmit)="addPackageimage()"
+            >
+              <div class="form-group row">
+                <label>Package Image</label>
+                <div class="inputDiv">
+                  <input
+                    type="file"
+                    formControlName="image"
+                    class="form-control"
+                    placeholder="Package Image"
+                    (change)="filechange($event)"
+                    [ngClass]="{ 'is-invalid': submitted && f.image.errors }"
+                  />
+                </div>
+                <div *ngIf="submitted && f.image.errors">
+                  <span class="text-error" *ngIf="f.image.errors.required"
+                    >Package Image is required</span
+                  >
+                </div>
+              </div>
+              <a
+                [routerLink]="['/package/list']"
+                class="btn btn-outline-secondary btn-custom-size-128"
+                ><span>{{ "Cancel" }}</span></a
+              >
+              <button
+                type="submit"
+                class="btn btn-info btn-raised btn-custom-size-128 margin-left-10"
+              >
+                {{ "Save" }}
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

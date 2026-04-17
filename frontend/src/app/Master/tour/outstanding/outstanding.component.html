@@ -1,0 +1,126 @@
+<div class="section-1 m-3">
+  <div class="row">
+    <!-- Tour Dropdown -->
+    <div class="col-md-5">
+      <div class="form-group1">
+        <ng-select
+          [items]="TourData"
+          bindValue="tour_id"
+          placeholder="Select Tour"
+          (change)="onTourSelectionChange($event)"
+        >
+          <ng-template ng-label-tmp let-item="item">
+            [ {{ item.tour_number }} ] - {{ item.tour_name }}
+          </ng-template>
+          <ng-template ng-option-tmp let-item="item">
+            [ {{ item.tour_number }} ] - {{ item.tour_name }}
+          </ng-template>
+        </ng-select>
+      </div>
+    </div>
+
+    <!-- Tour Dates Dropdown (shows only after tour selection) -->
+    <div class="col-md-5" *ngIf="tourDatesList.length > 0">
+      <div class="form-group1">
+        <ng-select
+          [items]="tourDatesList"
+          bindLabel="formattedDate"
+          bindValue="id"
+          placeholder="Select Date"
+          (change)="onTourDateSelectionChange($event)"
+        >
+        </ng-select>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Tour Details -->
+<div *ngIf="seatChartDetails.length > 0 && tourDetail">
+  <div class="mainrow text-left">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-content">
+          <div class="card-body">
+            <div class="row">
+              <div class="col-sm-3">
+                <strong>Tour Number: </strong> {{ tourDetail.tour_number }}
+              </div>
+              <div class="col-sm-9">
+                <strong>Tour Name: </strong> {{ tourDetail.tour_name }}
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-sm-4">
+                <strong>Tour Date: </strong> {{ selectedTourDate }}
+              </div>
+            </div>
+
+            <div class="row my-3">
+              <div class="col-md-6">
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Search Person Name ..."
+                  [(ngModel)]="searchText"
+                  (input)="filterSeatChartDetails()"
+                />
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="table table-striped" *ngIf="showTable">
+                <thead>
+                  <tr>
+                    <th>{{ "Person Name" | translate }}</th>
+                    <th>{{ "Person Mobile no." | translate }}</th>
+                    <th>{{ "Seats" | translate }}</th>
+                    <th>{{ "Booked Date" | translate }}</th>
+                    <th>{{ "Total Amount" | translate }}</th>
+                    <th>{{ "Advance Amount" | translate }}</th>
+                    <th>{{ "Balance Amount" | translate }}</th>
+                    <th>{{ "Action" | translate }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr
+                    *ngFor="let passenger of filteredSeatChartDetails"
+                    [ngClass]="{
+                      'pending-payment': isPending(passenger.balance_amount)
+                    }"
+                  >
+                    <td>{{ passenger.booking_person_name }}</td>
+                    <td>{{ passenger.booking_person_mno }}</td>
+                    <td>{{ passenger.seat_no }}</td>
+                    <td>
+                      {{ passenger.booking_date_data | date : "dd-MM-yyyy" }}
+                    </td>
+                    <td>{{ passenger.grand_total || "No amount" }}</td>
+                    <td>{{ passenger.advance_amount || "No amount" }}</td>
+                    <td>{{ passenger.balance_amount || "No amount" }}</td>
+                    <td>
+                      <a
+                        *ngIf="
+                          loggedUser &&
+                          loggedUser.permission.indexOf(
+                            'tour-receipt-management'
+                          ) != -1
+                        "
+                        [routerLink]="['/tour/receipt', passenger.id]"
+                        class="padding-left-10"
+                        placement="left"
+                        ngbTooltip="{{ 'Receipt' | translate }}"
+                      >
+                        <span> {{ "Receipt" | translate }}</span>
+                      </a>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

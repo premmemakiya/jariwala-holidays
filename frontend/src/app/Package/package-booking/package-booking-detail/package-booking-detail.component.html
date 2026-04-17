@@ -1,0 +1,340 @@
+<section>
+  <div class="row text-left">
+    <div class="col-md-6">
+      <div class="content-header">
+        {{ "Package Booking Details" | translate }}
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="content-header">
+        <a
+          [routerLink]="['/package/passenger/', package_id]"
+          class="btn btn-outline-secondary btn-custom-size-128 mr-1 pull-right margin-bottom-0"
+          ><span
+            ><i class="fa fa-arrow-left"></i> {{ "Go Back" | translate }}</span
+          ></a
+        >
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="row text-left">
+    <div class="col-sm-12">
+      <div class="card">
+        <div class="card-content">
+          <div class="card-body" *ngIf="loggedUser && packagebookingDetail">
+            <form>
+              <h4 class="form-section">
+                <i class="ft-info"></i> {{ "Package Booking Info" | translate }}
+              </h4>
+
+              <div class="row">
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Booking Date: </strong>
+                    {{
+                      packagebookingDetail.booking_date | date : "dd-MM-yyyy"
+                    }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Package Name: </strong>
+                    {{ packageDetail.package_name }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Package Date: </strong>
+                    {{
+                      packagebookingDetail.package_date | date : "dd-MM-yyyy"
+                    }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Days: </strong>
+                    {{ packagebookingDetail.days }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Nights: </strong>{{ packagebookingDetail.nights }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Package Category: </strong
+                    >{{ packagebookingDetail.package_category }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Type of Vehicles: </strong
+                    >{{ packagebookingDetail.vehicle_name }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Check In Date: </strong
+                    >{{
+                      packagebookingDetail.check_in_date | date : "dd-MM-yyyy"
+                    }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Diparts By: </strong
+                    >{{ packagebookingDetail.diparts_by }}
+                  </div>
+                </div>
+                <div class="col-md-4" *ngIf="packagebookingDetail.train_no">
+                  <div class="form-group">
+                    <strong>Train No: </strong
+                    >{{ packagebookingDetail.train_no }}
+                  </div>
+                </div>
+                <div class="col-md-4" *ngIf="packagebookingDetail.coach_no">
+                  <div class="form-group">
+                    <strong>Coach No: </strong
+                    >{{ packagebookingDetail.coach_no }}
+                  </div>
+                </div>
+                <div class="col-md-4" *ngIf="packagebookingDetail.flight_no">
+                  <div class="form-group">
+                    <strong>Flight No: </strong
+                    >{{ packagebookingDetail.fight_no }}
+                  </div>
+                </div>
+                <div class="col-md-4" *ngIf="packagebookingDetail.bus_no">
+                  <div class="form-group">
+                    <strong>Bus No: </strong>{{ packagebookingDetail.bus_no }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Pick Up Date: </strong
+                    >{{
+                      packagebookingDetail.pick_up_date | date : "dd-MM-yyyy"
+                    }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Pick Up Time: </strong
+                    >{{ packagebookingDetail.pick_up_time }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Pick Up Station: </strong
+                    >{{ packagebookingDetail.pick_up_station }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Meal Plan: </strong
+                    >{{ packagebookingDetail.meal_plan }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Ac/Non-Ac: </strong
+                    >{{ packagebookingDetail.ac_nonac }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Check out Date: </strong
+                    >{{
+                      packagebookingDetail.check_out_date | date : "dd-MM-yyyy"
+                    }}
+                  </div>
+                </div>
+
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Drop Date: </strong
+                    >{{ packagebookingDetail.drop_date | date : "dd-MM-yyyy" }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Drop Time: </strong
+                    >{{ packagebookingDetail.drop_time }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Drop Station: </strong
+                    >{{ packagebookingDetail.drop_station }}
+                  </div>
+                </div>
+              </div>
+
+              <h4 class="form-section">
+                <i class="ft-info"></i>
+                {{ "Customer Info" | translate }}
+              </h4>
+              <div class="row">
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Customer Name: </strong
+                    >{{ packagebookingDetail.customer_name }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Address: </strong>{{ packagebookingDetail.address }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Mobile No: </strong
+                    >{{ packagebookingDetail.mobile_no }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Phone No: </strong
+                    >{{ packagebookingDetail.phone_no }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>E mail: </strong>{{ packagebookingDetail.email }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Total Rooms: </strong
+                    >{{ packagebookingDetail.total_rooms }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Total Ex. Bed: </strong
+                    >{{ packagebookingDetail.total_extra_bed }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Remarks: </strong>{{ packagebookingDetail.remarks }}
+                  </div>
+                </div>
+              </div>
+
+              <h4 class="form-section">
+                <i class="ft-info"></i>
+                {{ "Package Booking Amount Info" | translate }}
+              </h4>
+              <div class="row">
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Couple Seat: </strong
+                    >{{ packagebookingDetail.couple_seat }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Couple Seat Rate: </strong
+                    >{{ packagebookingDetail.couple_seat_rate }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Couple Seat Amount: </strong
+                    >{{ packagebookingDetail.couple_seat_totalamount }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Extra Adult Seat (Above 8 Years): </strong
+                    >{{ packagebookingDetail.extraadult_seat }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Extra Adult Seat Rate (Above 8 Years): </strong
+                    >{{ packagebookingDetail.extraadult_seat_rate }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Extra Adult Seat Amount: </strong
+                    >{{ packagebookingDetail.extraadult_seat_totalamount }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Extra Child Seat (Below 8 Years): </strong
+                    >{{ packagebookingDetail.extrachild_seat }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Extra Child Seat Rate (Below 8 Years): </strong
+                    >{{ packagebookingDetail.extrachild_seat_rate }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Extra Child Seat Amount: </strong
+                    >{{ packagebookingDetail.extrachild_seat_totalamount }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Total Amount: </strong
+                    >{{ packagebookingDetail.total_amount }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>GST (18%): </strong>{{ packagebookingDetail.gst }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Discount (10%): </strong
+                    >{{ packagebookingDetail.discount }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Commission: </strong
+                    >{{ packagebookingDetail.commission }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Extra: </strong>{{ packagebookingDetail.extra }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Grand Total: </strong
+                    >{{ packagebookingDetail.grand_total }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Advance Amount: </strong
+                    >{{ packagebookingDetail.advance_amount }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Balance Amount: </strong
+                    >{{ packagebookingDetail.balance_amount }}
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

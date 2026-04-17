@@ -1,0 +1,106 @@
+<section>
+  <div class="row text-left">
+    <div class="col-6">
+      <div class="content-header">{{ "Boarding" | translate }}</div>
+    </div>
+    <div class="col-md-6">
+      <div class="content-header">
+        <a
+          *ngIf="
+            loggedUser &&
+            loggedUser.permission.indexOf('boardingMaster-create') != -1
+          "
+          [routerLink]="['/boarding-master/create']"
+          class="btn btn-info btn-raised btn-custom-size-180 mr-1 pull-right margin-bottom-0"
+          ><span
+            ><i class="fa fa-plus"></i> {{ "Add Boarding" | translate }}</span
+          ></a
+        >
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="row text-left">
+    <div class="col-sm-12">
+      <div class="card">
+        <div class="card-content">
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-4">
+                <div class="form-group">
+                  <input
+                    type="text"
+                    name="search"
+                    class="form-control"
+                    placeholder="Search"
+                    [(ngModel)]="searchItem"
+                    (input)="changedSearchItem()"
+                    autocomplete="off"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table
+                class="table table-striped"
+                datatable
+                [dtOptions]="dtOptions"
+                *ngIf="showTable"
+              >
+                <thead>
+                  <tr>
+                    <th>{{ "Boarding Name" | translate }}</th>
+                    <th>{{ "Action" | translate }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let bording_master of bordingmaster">
+                    <td>{{ bording_master.bording_name }}</td>
+                    <td>
+                      <a
+                        *ngIf="
+                          loggedUser &&
+                          loggedUser.permission.indexOf(
+                            'boardingMaster-edit'
+                          ) != -1
+                        "
+                        [routerLink]="[
+                          '/boarding-master/edit/',
+                          bording_master.id
+                        ]"
+                        placement="left"
+                        ngbTooltip="{{ 'Edit' | translate }}"
+                        ><span><i class="fa fa-edit"></i></span
+                      ></a>
+
+                      <a
+                        *ngIf="
+                          loggedUser &&
+                          loggedUser.permission.indexOf(
+                            'boardingMaster-delete'
+                          ) != -1
+                        "
+                        class="padding-left-10"
+                        (click)="deleteBording(bording_master.id)"
+                        href="javascript:void(0)"
+                        placement="left"
+                        ngbTooltip="{{ 'Delete' | translate }}"
+                        ><span><i class="fa fa-trash"></i></span
+                      ></a>
+
+                      <!-- <a *ngIf="loggedUser && loggedUser.permission.indexOf('change-password') != -1" (click)="openChangePasswordModal(changePasswordModal, user.id)" placement="left" ngbTooltip="{{'Change Password' | translate}}"><span><i class="fa fa-key"  [ngStyle]="{'color': '#de0000', 'font-size': '20px'}"></i></span></a> -->
+
+                      <!-- <a *ngIf="loggedUser && loggedUser.permission.indexOf('user-impersonate') != -1 && user.id != loggedUser.id" class="padding-left-10"  placement="left" ngbTooltip="{{'Impersonate' | translate}}" (click)="impersonate(user.id)"><span><i class="fa fa-user" [ngStyle]="{'color': 'limegreen', 'font-size': '20px'}"></i></span></a> -->
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

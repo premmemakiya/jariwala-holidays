@@ -1,0 +1,114 @@
+<!-- Tour Details -->
+<div *ngIf="seatChartDetails.length > 0">
+  <div class="mainrow text-left">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-content">
+          <div class="card-body">
+            <div class="row my-3">
+              <div class="col-md-6">
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Search Person Name Or Mobile NO"
+                  [(ngModel)]="searchText"
+                  (input)="filterSeatChartDetails()"
+                />
+              </div>
+              <div class="col-md-6" *ngIf="isSuperAdmin()">
+                <ng-select
+                  [items]="users"
+                  bindValue="id"
+                  bindLabel="first_name"
+                  placeholder="Select User"
+                  [(ngModel)]="selectedUserId"
+                  (change)="filterByUser()"
+                >
+                  <ng-template ng-option-tmp let-item="item">
+                    {{ item.first_name }} {{ item.last_name }}
+                  </ng-template>
+
+                  <ng-template ng-label-tmp let-item="item">
+                    {{ item.first_name }} {{ item.last_name }}
+                  </ng-template>
+                </ng-select>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="table table-striped" *ngIf="showTable">
+                <thead>
+                  <tr>
+                    <th>{{ "Receipt No" | translate }}</th>
+                    <th>{{ "Tour Name" | translate }}</th>
+                    <th>{{ "Tour Date" | translate }}</th>
+                    <th>{{ "Person Name" | translate }}</th>
+                    <th>{{ "Person Mobile no." | translate }}</th>
+                    <th>{{ "Booked Date" | translate }}</th>
+                    <th>{{ "Action" | translate }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr
+                    *ngFor="let passenger of filteredSeatChartDetails"
+                    [ngClass]="{
+                      'pending-payment': isPending(passenger.balance_amount)
+                    }"
+                  >
+                    <td>{{ passenger.receipt_no }}</td>
+
+                    <td>
+                      {{ passenger.tourDate.tourMaster.tour_name }}
+                    </td>
+
+                    <td>
+                      {{ passenger.tourDate.dates | date: "dd-MM-yyyy" }}
+                    </td>
+
+                    <td>{{ passenger.booking_person_name }}</td>
+
+                    <td>{{ passenger.booking_person_mno }}</td>
+
+                    <td>
+                      {{ passenger.created_at | date: "dd-MM-yyyy" }}
+                    </td>
+
+                    <td>
+                      <a
+                        (click)="getDetailsData(passenger.id)"
+                        href="javascript:void(0)"
+                        ngbTooltip="{{ 'View Receipt' | translate }}"
+                        style="cursor: pointer"
+                      >
+                        <i class="fa fa-eye text-primary"></i>
+                      </a>
+                      <a
+                        [routerLink]="[
+                          '/tour/seat-chart/',
+                          passenger.tour_date_id
+                        ]"
+                        class="padding-left-10"
+                        placement="left"
+                        ngbTooltip="{{ 'View Booking' | translate }}"
+                      >
+                        <span> | {{ "View Booking" | translate }}</span>
+                      </a>
+                      <a
+                        [routerLink]="['/tour/receipt/', passenger.id]"
+                        class="padding-left-10"
+                        placement="left"
+                        ngbTooltip="{{ 'View All Receipts' | translate }}"
+                      >
+                        <span> | {{ "All Payments" | translate }}</span>
+                      </a>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

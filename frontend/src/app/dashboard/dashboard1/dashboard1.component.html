@@ -1,0 +1,246 @@
+<div class="row">
+  <div class="col-sm-12">
+    <div class="card">
+      <div class="card-content">
+        <div class="card-body">
+          <!-- Summary Boxes -->
+          <div class="row mt-3">
+            <div class="col-md-4">
+              <div class="counts-card card p-3 shadow first-card text-center">
+                <h5>New Leads</h5>
+                <h3>{{ leadCount }}</h3>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="counts-card card p-3 shadow second-card text-center">
+                <h5>Total Tour Bookings</h5>
+                <h3>{{ tourBookingCount }}</h3>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="counts-card card p-3 shadow third-card text-center">
+                <h5>Total Package Bookings</h5>
+                <h3>{{ packageBookingCount }}</h3>
+              </div>
+            </div>
+            <!-- <div class="col-md-3">
+              <div class="counts-card card p-3 shadow fourth-card text-center">
+                <h5>Total Revenue</h5>
+                <h3>12,450</h3>
+              </div>
+            </div> -->
+          </div>
+
+          <!-- Leads & Follow-Up -->
+          <div class="row mt-4">
+            <div class="col-md-6">
+              <h3 class="text-center">Recent Leads</h3>
+              <div class="lead-list">
+                <div class="lead-card" *ngFor="let lead of leads">
+                  <div class="status">
+                    <span
+                      class="badge"
+                      [ngClass]="{
+                        'badge-success': lead.status === 'Converted',
+                        'badge-warning': lead.status === 'Pending'
+                      }"
+                    >
+                      {{ lead.status }}
+                    </span>
+                  </div>
+                  <h5>{{ lead.person_name }}</h5>
+                  <p>{{ lead.email }}</p>
+                  <p>City: {{ lead.city }}</p>
+                  <p *ngIf="lead.tour_type">
+                    Tour Type: <b>{{ lead.tour_type }}</b>
+                  </p>
+                  <p *ngIf="lead.package">
+                    Package: <b>{{ lead.package }}</b>
+                  </p>
+                  <!-- <button
+                    class="btn btn-warning w-100"
+                    (click)="followUp(lead.enquiry_id)"
+                  >
+                    Follow Up
+                  </button> -->
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <h3 class="text-center">Pending Follow-Ups</h3>
+              <div class="follow-up">
+                <div class="row">
+                  <div
+                    class="col-md-12"
+                    *ngFor="let followUp of pendingFollowUps"
+                  >
+                    <div class="follow-up-card border-0">
+                      <div class="card-body bg-light p-3 rounded">
+                        <!-- Person Name -->
+                        <h5
+                          class="text-dark text-center text-truncate"
+                          style="max-width: 100%"
+                        >
+                          {{ followUp.person_name }}
+                        </h5>
+
+                        <div class="row">
+                          <!-- Left Side -->
+                          <div class="col-6">
+                            <p
+                              class="text-secondary mb-1 text-truncate"
+                              *ngIf="followUp.tour_type"
+                            >
+                              <i class="fa fa-plane text-primary"></i>
+                              <b> Tour-Type:</b> {{ followUp.tour_type }}
+                            </p>
+                            <p
+                              class="text-secondary mb-1 text-truncate"
+                              *ngIf="followUp.package"
+                            >
+                              <i class="ft-package text-primary"></i>
+                              <b> Package:</b> {{ followUp.package }}
+                            </p>
+                            <p class="text-secondary mb-1 text-truncate">
+                              <i class="ft ft-phone text-success"></i>
+                              <b> Phone:</b> {{ followUp.mobile }}
+                            </p>
+                            <p class="text-secondary mb-1 text-truncate">
+                              <i class="fa fa-map-marker text-info"></i>
+                              <b> City:</b> {{ followUp.city }}
+                            </p>
+                          </div>
+
+                          <!-- Right Side -->
+                          <div class="col-6">
+                            <p class="text-secondary mb-1 text-truncate">
+                              <i class="fa fa-envelope text-danger"></i>
+                              <b> Email:</b> {{ followUp.email }}
+                            </p>
+                            <p class="text-secondary mb-1 text-truncate">
+                              <i class="ft ft-globe text-warning"></i>
+                              <b> Source:</b> {{ followUp.enquiry_source }}
+                            </p>
+                          </div>
+                        </div>
+
+                        <!-- Remark / Note Section -->
+                        <div
+                          *ngIf="followUp.customer_remark"
+                          class="alert alert-warning mt-2 mb-2 p-2 rounded"
+                          style="font-size: 0.9rem"
+                        >
+                          <i class="fa fa-sticky-note text-dark"></i>
+                          <b> Remark:</b> {{ followUp.customer_remark }}
+                        </div>
+
+                        <!-- Button -->
+                        <button
+                          class="btn btn-sm w-100 btn-primary text-white font-weight-bold"
+                          (click)="openFollowUpForm(followUp.enquiry_id)"
+                        >
+                          <i class="fa fa-paper-plane"></i> Follow Up
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Analytics Section -->
+          <div class="row mt-4">
+            <div class="col-md-6">
+              <div class="card">
+                <div class="card-body">
+                  <h3 class="text-center">Leads Analytics</h3>
+                  <div class="chart-container">
+                    <canvas id="leadsChart"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="card">
+                <div class="card-body">
+                  <h3 class="text-center">Booking Analytics</h3>
+                  <div class="chart-container">
+                    <canvas id="bookingChart"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!--<div class="row mt-4" *ngIf="isAdmin">
+  <div class="col-md-12">
+    <div class="card shadow-sm border-0 bg-white">
+      <div class="card-header bg-white border-bottom-0 pt-4 px-4">
+        <h3 class="card-title font-weight-bold mb-0">
+          <i class="ft-activity text-primary mr-2"></i> Recent Activity Logs
+        </h3>
+      </div>
+      <div class="card-body p-4">
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead class="bg-light">
+              <tr>
+                <th>Action</th>
+                <th>Details</th>
+                <th>Time</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let activity of recentActivities">
+                <td class="align-middle">
+                  <span
+                    class="badge badge-pill"
+                    [ngClass]="{
+                      'badge-light-success': activity.action === 'Login',
+                      'badge-light-danger': activity.action === 'Logout',
+                      'badge-light-primary':
+                        activity.action === 'Create' ||
+                        activity.action === 'Add',
+                      'badge-light-warning':
+                        activity.action === 'Update' ||
+                        activity.action === 'Edit',
+                      'badge-light-info': activity.action === 'View'
+                    }"
+                  >
+                    {{ activity.action }}
+                  </span>
+                </td>
+                <td class="align-middle" style="max-width: 250px">
+                  <p class="mb-0 text-truncate" [title]="activity.comment">
+                    {{ activity.comment }}
+                  </p>
+                </td>
+                <td class="align-middle text-muted">
+                  <i class="ft-clock mr-1"></i>
+                  {{
+                    activity.created_at || activity.createdAt
+                      | date
+                        : "dd
+                              MMM, hh:mm a"
+                  }}
+                </td>
+              </tr>
+              <tr *ngIf="recentActivities.length === 0">
+                <td colspan="3" class="text-center py-5 text-muted">
+                  No recent activities found.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->

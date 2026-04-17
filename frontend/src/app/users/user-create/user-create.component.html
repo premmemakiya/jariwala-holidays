@@ -1,0 +1,313 @@
+<section>
+  <div class="row text-left">
+    <div class="col-md-6">
+      <div class="content-header">{{ "Add User" | translate }}</div>
+    </div>
+    <div class="col-md-6">
+      <div class="content-header">
+        <a
+          [routerLink]="['/user/list']"
+          class="btn btn-outline-secondary btn-custom-size-128 mr-1 pull-right margin-bottom-0"
+          ><span
+            ><!-- <i class="fa fa-times"></i> -->
+            {{ "Cancel" | translate }}</span
+          ></a
+        >
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="row text-left">
+    <div class="col-sm-12">
+      <div class="card">
+        <div class="card-content">
+          <div class="card-body" *ngIf="loggedUser">
+            <form [formGroup]="addUserForm" (ngSubmit)="addUser()">
+              <h4 class="form-section">
+                <i class="ft-user"></i> {{ "Personal Info" | translate }}
+              </h4>
+
+              <div class="row">
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>First Name*</label>
+                    <input
+                      type="text"
+                      formControlName="first_name"
+                      class="form-control"
+                      placeholder="First Name"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.first_name.errors
+                      }"
+                    />
+                    <div *ngIf="submitted && f.first_name.errors">
+                      <span
+                        class="text-error"
+                        *ngIf="f.first_name.errors.required"
+                        >First name is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Last Name*</label>
+                    <input
+                      type="text"
+                      formControlName="last_name"
+                      class="form-control"
+                      placeholder="Last Name"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.last_name.errors
+                      }"
+                    />
+                    <div *ngIf="submitted && f.last_name.errors">
+                      <span
+                        class="text-error"
+                        *ngIf="f.last_name.errors.required"
+                        >Last name is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3" *ngIf="rolesData && rolesData.length">
+                  <div class="form-group">
+                    <label>Role*</label>
+                    <ng-select
+                      [items]="rolesData"
+                      bindLabel="name"
+                      bindValue="id"
+                      placeholder="Select Role"
+                      formControlName="role"
+                      [ngClass]="{ 'is-invalid': submitted && f.role.errors }"
+                    ></ng-select>
+                    <div *ngIf="submitted && f.role.errors">
+                      <span class="text-error" *ngIf="f.role.errors.required"
+                        >Role is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Email*</label>
+                    <input
+                      type="text"
+                      formControlName="email"
+                      class="form-control"
+                      placeholder="Email"
+                      [ngClass]="{ 'is-invalid': submitted && f.email.errors }"
+                    />
+                    <div *ngIf="submitted && f.email.errors">
+                      <span class="text-error" *ngIf="f.email.errors.required"
+                        >Email is required</span
+                      >
+                      <span class="text-error" *ngIf="f.email.errors.email"
+                        >Email must be a valid email address</span
+                      >
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Username*</label>
+                    <input
+                      type="text"
+                      formControlName="username"
+                      class="form-control"
+                      placeholder="Username"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.username.errors
+                      }"
+                    />
+                    <div *ngIf="submitted && f.username.errors">
+                      <span
+                        class="text-error"
+                        *ngIf="f.username.errors.required"
+                        >Username is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Password*</label>
+                    <input
+                      type="password"
+                      formControlName="password"
+                      class="form-control"
+                      placeholder="Password"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.password.errors
+                      }"
+                    />
+                    <div *ngIf="submitted && f.password.errors">
+                      <span
+                        class="text-error"
+                        *ngIf="f.password.errors.required"
+                        >Password is required</span
+                      >
+                      <span
+                        class="text-error"
+                        *ngIf="f.password.errors.minlength"
+                        >Password is too short (minimum 6 characters
+                        required)</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Phone</label>
+                    <input
+                      type="text"
+                      formControlName="phone"
+                      class="form-control"
+                      placeholder="Phone"
+                      [ngClass]="{ 'is-invalid': submitted && f.phone.errors }"
+                      mask="0000000000"
+                    />
+                    <div *ngIf="submitted && f.phone.errors">
+                      <span class="text-error" *ngIf="f.phone.errors.required"
+                        >Phone is required</span
+                      >
+                      <span class="text-error" *ngIf="f.phone.errors.minlength"
+                        >Phone is too short (10 digit required)</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Logo</label>
+                    <input
+                      type="file"
+                      class="form-control"
+                      (change)="onFileSelect($event)"
+                      accept="image/*"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Receipt Key</label>
+                    <input
+                      type="text"
+                      formControlName="receipt_key"
+                      class="form-control"
+                      placeholder="Receipt Key"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.receipt_key.errors
+                      }"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <h4 class="form-section">
+                <i class="ft-file-text"></i> {{ "Address Info" | translate }}
+              </h4>
+
+              <div class="row">
+                <div class="col-md-12">
+                  <div class="form-group">
+                    <label>Address</label>
+                    <input
+                      type="text"
+                      formControlName="address"
+                      class="form-control"
+                      placeholder="Address"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>City</label>
+                    <input
+                      type="text"
+                      formControlName="city"
+                      class="form-control"
+                      placeholder="City"
+                      [ngClass]="{ 'is-invalid': submitted && f.city.errors }"
+                    />
+                    <div *ngIf="submitted && f.city.errors">
+                      <span class="text-error" *ngIf="f.city.errors.required"
+                        >City is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>State</label>
+                    <input
+                      type="text"
+                      formControlName="state"
+                      class="form-control"
+                      placeholder="State"
+                      [ngClass]="{ 'is-invalid': submitted && f.state.errors }"
+                    />
+                    <div *ngIf="submitted && f.state.errors">
+                      <span class="text-error" *ngIf="f.state.errors.required"
+                        >State is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>Zip</label>
+                    <input
+                      type="text"
+                      formControlName="zip"
+                      class="form-control"
+                      placeholder="Zip"
+                      [ngClass]="{ 'is-invalid': submitted && f.zip.errors }"
+                    />
+                    <div *ngIf="submitted && f.zip.errors">
+                      <span class="text-error" *ngIf="f.zip.errors.required"
+                        >Zip is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="row text-left">
+                <div class="col-sm-12">
+                  <p style="font-weight: bold; margin-top: 20px">
+                    Note : Required fields are specified with an asterisk (*)
+                  </p>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-12 text-center">
+                  <a
+                    [routerLink]="['/user/list']"
+                    class="btn btn-outline-secondary btn-custom-size-128"
+                    ><span
+                      ><!-- <i class="fa fa-times"></i> -->
+                      {{ "Cancel" | translate }}</span
+                    ></a
+                  >
+                  <button
+                    type="submit"
+                    class="btn btn-info btn-raised btn-custom-size-128 margin-left-10"
+                  >
+                    {{ "Save" | translate }}
+                  </button>
+                </div>
+              </div>
+              <div class="clearfix"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

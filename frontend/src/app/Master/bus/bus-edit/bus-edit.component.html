@@ -1,0 +1,428 @@
+<section>
+  <div class="row text-left">
+    <div class="col-md-6">
+      <div class="content-header">{{ "Edit Bus" | translate }}</div>
+    </div>
+    <div class="col-md-6">
+      <div class="content-header">
+        <a
+          [routerLink]="['/bus/list']"
+          class="btn btn-outline-secondary btn-custom-size-128 mr-1 pull-right margin-bottom-0"
+          ><span
+            ><!-- <i class="fa fa-times"></i> -->
+            {{ "Cancel" | translate }}</span
+          ></a
+        >
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="row text-left">
+    <div class="col-sm-12">
+      <div class="card">
+        <div class="card-content">
+          <div class="card-body" *ngIf="loggedUser">
+            <form [formGroup]="editBusForm" (ngSubmit)="updateBus()">
+              <h4 class="form-section">
+                <i class="ft-home"></i> {{ "Bus Info" | translate }}
+              </h4>
+
+              <div class="row">
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>Travel Name*</label>
+                    <input
+                      type="text"
+                      formControlName="travel_name"
+                      class="form-control"
+                      placeholder="Travel Name"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.travel_name.errors
+                      }"
+                    />
+                    <div *ngIf="submitted && f.travel_name.errors">
+                      <span
+                        class="text-error"
+                        *ngIf="f.travel_name.errors.required"
+                        >Travel Name is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>Owner Name*</label>
+                    <input
+                      type="text"
+                      formControlName="owner_name"
+                      class="form-control"
+                      placeholder="Owner Name"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.owner_name.errors
+                      }"
+                    />
+                    <div *ngIf="submitted && f.owner_name.errors">
+                      <span
+                        class="text-error"
+                        *ngIf="f.owner_name.errors.required"
+                        >Owner Name is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>Owner Mobile*</label>
+                    <input
+                      type="text"
+                      formControlName="owner_mobile"
+                      class="form-control"
+                      placeholder="Mobile"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.owner_mobile.errors
+                      }"
+                      mask="0000000000"
+                    />
+                    <div *ngIf="submitted && f.owner_mobile.errors">
+                      <span
+                        class="text-error"
+                        *ngIf="f.owner_mobile.errors.required"
+                        >Owner Mobile is required</span
+                      >
+                      <span
+                        class="text-error"
+                        *ngIf="f.owner_mobile.errors.minlength"
+                        >Owner Mobile is too short (10 digit required)</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Contact person*</label>
+                    <input
+                      type="text"
+                      formControlName="contact_person"
+                      class="form-control"
+                      placeholder="Contact person"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.contact_person.errors
+                      }"
+                    />
+                    <div *ngIf="submitted && f.contact_person.errors">
+                      <span
+                        class="text-error"
+                        *ngIf="f.contact_person.errors.required"
+                        >Contact person is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Contact person Mobile*</label>
+                    <input
+                      type="text"
+                      formControlName="contact_person_mobile"
+                      class="form-control"
+                      placeholder="Contact person Mobile"
+                      [ngClass]="{
+                        'is-invalid':
+                          submitted && f.contact_person_mobile.errors
+                      }"
+                      mask="0000000000"
+                    />
+                    <div *ngIf="submitted && f.contact_person_mobile.errors">
+                      <span
+                        class="text-error"
+                        *ngIf="f.contact_person_mobile.errors.required"
+                        >Contact person Mobile is required</span
+                      >
+                      <span
+                        class="text-error"
+                        *ngIf="f.contact_person_mobile.errors.minlength"
+                        >Contact person Mobile is too short (10 digit
+                        required)</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>State Name*</label>
+                    <ng-select
+                      [items]="stateData"
+                      bindLabel="state_name"
+                      bindValue="state_id"
+                      (change)="getCityData()"
+                      placeholder="Select State"
+                      formControlName="state_id"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.state_id.errors
+                      }"
+                    >
+                    </ng-select>
+                    <div *ngIf="submitted && f.state_id.errors">
+                      <span
+                        class="text-error"
+                        *ngIf="f.state_id.errors.required"
+                        >State is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>City Name*</label>
+                    <ng-select
+                      [items]="cityData"
+                      bindValue="id"
+                      bindLabel="city"
+                      placeholder="Select City"
+                      formControlName="city_id"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.city_id.errors
+                      }"
+                    >
+                    </ng-select>
+                    <div *ngIf="submitted && f.city_id.errors">
+                      <span class="text-error" *ngIf="f.city_id.errors.required"
+                        >City is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label>Address</label>
+                    <input
+                      type="text"
+                      formControlName="address"
+                      class="form-control"
+                      placeholder="Address"
+                    />
+                  </div>
+                </div>
+
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Pincode</label>
+                    <input
+                      type="text"
+                      formControlName="pincode"
+                      class="form-control"
+                      placeholder="Pincode"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Bus Rate</label>
+                    <input
+                      type="text"
+                      formControlName="bus_rate"
+                      class="form-control"
+                      min="0"
+                      oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                      placeholder="Bus Rate"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Bus Type*</label>
+                    <ng-select
+                      [items]="busTypeData"
+                      bindLabel="name"
+                      bindValue="name"
+                      placeholder="Select Bus Type"
+                      formControlName="bus_type"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.bus_type.errors
+                      }"
+                    >
+                    </ng-select>
+                    <div *ngIf="submitted && f.bus_type.errors">
+                      <span
+                        class="text-error"
+                        *ngIf="f.bus_type.errors.required"
+                        >Bus Type is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Bus Capacity*</label>
+                    <input
+                      type="text"
+                      formControlName="bus_capacity"
+                      class="form-control"
+                      placeholder="Bus Capacity"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.bus_capacity.errors
+                      }"
+                    />
+                    <div *ngIf="submitted && f.bus_capacity.errors">
+                      <span
+                        class="text-error"
+                        *ngIf="f.bus_capacity.errors.required"
+                        >Bus Capacity is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Seat Position*</label>
+                    <input
+                      type="text"
+                      formControlName="seat_position"
+                      class="form-control"
+                      placeholder="Ex. ( 2 + 2 )"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.seat_position.errors
+                      }"
+                    />
+                    <div *ngIf="submitted && f.seat_position.errors">
+                      <span
+                        class="text-error"
+                        *ngIf="f.seat_position.errors.required"
+                        >Seat Position is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="row"
+                *ngIf="editBusForm.get('bus_type').value !== 'Sleeper'"
+              >
+                <div class="col-md-6 checkDiv">
+                  <div class="form-group cBox">
+                    <label>is Upper Deck ?</label>
+                    <input
+                      type="checkbox"
+                      formControlName="is_upper_deck"
+                      class="form-control"
+                      [checked]="editBusForm.get('is_upper_deck').value === 1"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div class="row" *ngIf="editBusForm.get('is_upper_deck').value">
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Upper Deck Bus Type*</label>
+                    <ng-select
+                      [items]="busTypeData"
+                      bindLabel="name"
+                      bindValue="name"
+                      placeholder="Select Upper Deck Bus Type"
+                      formControlName="upper_deck_bus_type"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.upper_deck_bus_type.errors
+                      }"
+                    >
+                    </ng-select>
+                    <div *ngIf="submitted && f.upper_deck_bus_type.errors">
+                      <span
+                        class="text-error"
+                        *ngIf="f.upper_deck_bus_type.errors.required"
+                        >Upper Deck Bus Type is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Upper Deck Bus Capacity*</label>
+                    <input
+                      type="text"
+                      formControlName="upper_deck_bus_capacity"
+                      class="form-control"
+                      placeholder="Upper Deck Bus Capacity"
+                      [ngClass]="{
+                        'is-invalid':
+                          submitted && f.upper_deck_bus_capacity.errors
+                      }"
+                    />
+                    <div *ngIf="submitted && f.upper_deck_bus_capacity.errors">
+                      <span
+                        class="text-error"
+                        *ngIf="f.upper_deck_bus_capacity.errors.required"
+                        >Upper Deck Bus Capacity is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Upper Deck Seat Position*</label>
+                    <input
+                      type="text"
+                      formControlName="upper_deck_seat_position"
+                      class="form-control"
+                      placeholder="Ex. ( 2 + 2 )"
+                      [ngClass]="{
+                        'is-invalid':
+                          submitted && f.upper_deck_seat_position.errors
+                      }"
+                    />
+                    <div *ngIf="submitted && f.upper_deck_seat_position.errors">
+                      <span
+                        class="text-error"
+                        *ngIf="f.upper_deck_seat_position.errors.required"
+                        >Upper Deck Seat Position is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-6 checkDiv">
+                  <div class="form-group cBox">
+                    <label>Is Active?</label>
+                    <input
+                      type="checkbox"
+                      formControlName="is_active"
+                      class="form-control"
+                      [checked]="editBusForm.get('is_active').value === 1"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div class="row text-left">
+                <div class="col-sm-12">
+                  <p style="font-weight: bold; margin-top: 20px">
+                    Note : Required fields are specified with an asterisk (*)
+                  </p>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-12 text-center">
+                  <a
+                    [routerLink]="['/bus/list']"
+                    class="btn btn-outline-secondary btn-custom-size-128"
+                    ><span
+                      ><!-- <i class="fa fa-times"></i> -->
+                      {{ "Cancel" | translate }}</span
+                    ></a
+                  >
+                  <button
+                    type="submit"
+                    class="btn btn-info btn-raised btn-custom-size-128 margin-left-10"
+                  >
+                    {{ "Update" | translate }}
+                  </button>
+                </div>
+              </div>
+              <div class="clearfix"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

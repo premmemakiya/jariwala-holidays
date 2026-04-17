@@ -1,0 +1,121 @@
+<section>
+  <div class="row text-left">
+    <div class="col-md-6">
+      <div class="content-header">{{ "Add Tour Manager" | translate }}</div>
+    </div>
+    <div class="col-md-6">
+      <div class="content-header">
+        <a
+          [routerLink]="['/tour-manager/list']"
+          class="btn btn-outline-secondary btn-custom-size-128 mr-1 pull-right margin-bottom-0"
+          ><span
+            ><!-- <i class="fa fa-times"></i> -->
+            {{ "Cancel" | translate }}</span
+          ></a
+        >
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="row text-left">
+    <div class="col-sm-12">
+      <div class="card">
+        <div class="card-content">
+          <div class="card-body" *ngIf="loggedUser">
+            <form
+              [formGroup]="addTourmanagerForm"
+              (ngSubmit)="addTourmanager()"
+            >
+              <h4 class="form-section">
+                <i class="ft-home"></i> {{ "Tour Manager Info" | translate }}
+              </h4>
+
+              <div class="row">
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Tour Manager Name*</label>
+                    <input
+                      type="text"
+                      formControlName="name"
+                      class="form-control"
+                      placeholder="Tour Manager Name"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.name.errors
+                      }"
+                    />
+                    <div *ngIf="submitted && f.name.errors">
+                      <span class="text-error" *ngIf="f.name.errors.required"
+                        >Tour Manager Name is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Contact No*</label>
+                    <input
+                      type="text"
+                      formControlName="contact_number"
+                      class="form-control"
+                      placeholder="Contact No"
+                      mask="0000000000"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.contact_number.errors
+                      }"
+                    />
+                    <div *ngIf="submitted && f.contact_number.errors">
+                      <span
+                        class="text-error"
+                        *ngIf="f.contact_number.errors.required"
+                        >Contact No is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-6 checkDiv">
+                  <div class="form-group cBox">
+                    <label>Is Active?</label>
+                    <input
+                      type="checkbox"
+                      formControlName="is_active"
+                      class="form-control"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div class="row text-left">
+                <div class="col-sm-12">
+                  <p style="font-weight: bold; margin-top: 20px">
+                    Note : Required fields are specified with an asterisk (*)
+                  </p>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-12 text-center">
+                  <a
+                    [routerLink]="['/tour-manager/list']"
+                    class="btn btn-outline-secondary btn-custom-size-128"
+                    ><span
+                      ><!-- <i class="fa fa-times"></i> -->
+                      {{ "Cancel" | translate }}</span
+                    ></a
+                  >
+                  <button
+                    type="submit"
+                    class="btn btn-info btn-raised btn-custom-size-128 margin-left-10"
+                  >
+                    {{ "Save" | translate }}
+                  </button>
+                </div>
+              </div>
+              <div class="clearfix"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

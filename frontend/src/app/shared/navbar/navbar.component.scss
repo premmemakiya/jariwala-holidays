@@ -1,0 +1,127 @@
+.navbar-logo {
+  width: 12%;
+}
+.logo-img {
+  width: 100%;
+}
+.dropdown-menu {
+  animation: shochild 1s ease 1 forwards;
+}
+.navbar.header-navbar .navbar-nav {
+  gap: 10px !important;
+}
+@keyframes shochild {
+  from {
+    opacity: 0;
+    transform: translate(0, -20px);
+  }
+  to {
+    opacity: 1;
+  }
+}
+.navbar-logo {
+  display: none;
+}
+@media only screen and (max-width: 1200px) {
+  .navbar-logo {
+    display: block;
+  }
+}
+@media only screen and (max-width: 1024px) {
+  .navbar-logo {
+    width: 16%;
+  }
+}
+@media only screen and (max-width: 768px) {
+  .navbar-logo {
+    width: 20%;
+  }
+}
+@media only screen and (max-width: 680px) {
+  .navbar-logo {
+    width: 22%;
+  }
+}
+@media only screen and (max-width: 480px) {
+  .navbar-logo {
+    width: 33%;
+  }
+}
+@media only screen and (max-width: 375px) {
+  .navbar-logo {
+    width: 40%;
+  }
+}
+@media only screen and (max-width: 320px) {
+  .navbar-logo {
+    width: 45%;
+  }
+}
+
+.notification-wrapper {
+  position: relative;
+  cursor: pointer;
+  top: 10px;
+  right: 25px;
+}
+
+.notification-icon {
+  font-size: 24px;
+  color: #333;
+  position: relative;
+}
+
+.notification-icon .badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  font-size: 12px;
+  padding: 0.4em;
+}
+
+.notification-list {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: white;
+  border: 1px solid #ddd;
+  z-index: 1000;
+  width: 300px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.notification-list li {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+}
+.notification-actions {
+  display: flex;
+  gap: 5px;
+}
+.notification-actions i {
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.notification-content span {
+  text-wrap: wrap;
+}
+
+.mark-read-icon {
+  opacity: 0.3;
+  transition: all 0.3s ease;
+  user-select: none;
+
+  &:hover {
+    opacity: 1 !important;
+    transform: scale(1.2);
+    color: #28c76f; /* Success color */
+  }
+}
+
+.notification-item:hover .mark-read-icon {
+  opacity: 0.7;
+}

@@ -1,0 +1,58 @@
+<section
+  _ngcontent-rvc-c374=""
+  id="basic-hidden-label-form-layouts"
+  class="mainBox"
+>
+  <div _ngcontent-rvc-c374="" class="row match-height">
+    <div _ngcontent-rvc-c374="" class="col-lg-6 col-12 formBox">
+      <div _ngcontent-rvc-c374="" class="card">
+        <div _ngcontent-rvc-c374="" class="card-header">
+          <h4 _ngcontent-rvc-c374="" class="card-title">Create State</h4>
+        </div>
+        <div _ngcontent-rvc-c374="" class="card-content">
+          <div _ngcontent-rvc-c374="" class="card-body">
+            <form [formGroup]="addStateForm" (ngSubmit)="addState()">
+              <div class="form-group row">
+                <label>State Name*</label>
+                <div class="inputDiv">
+                  <input
+                    type="text"
+                    formControlName="state_name"
+                    class="form-control"
+                    placeholder="State Name"
+                    [ngClass]="{
+                      'is-invalid': submitted && f.state_name.errors
+                    }"
+                  />
+                </div>
+                <div *ngIf="submitted && f.state_name.errors">
+                  <span class="text-error" *ngIf="f.state_name.errors.required"
+                    >State Name is required</span
+                  >
+                </div>
+              </div>
+              <div class="row text-left">
+                <div class="col-sm-12">
+                  <p style="font-weight: bold; margin-top: 20px">
+                    Note : Required fields are specified with an asterisk (*)
+                  </p>
+                </div>
+              </div>
+              <a
+                [routerLink]="['/state/list']"
+                class="btn btn-outline-secondary btn-custom-size-128"
+                ><span>{{ "Cancel" }}</span></a
+              >
+              <button
+                type="submit"
+                class="btn btn-info btn-raised btn-custom-size-128 margin-left-10"
+              >
+                {{ "Save" }}
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

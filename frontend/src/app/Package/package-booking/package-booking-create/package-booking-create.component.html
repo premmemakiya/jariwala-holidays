@@ -1,0 +1,860 @@
+<section>
+  <div class="row text-left">
+    <div class="col-md-6">
+      <div class="content-header">{{ "Package Booking" | translate }}</div>
+    </div>
+    <div class="col-md-6">
+      <div class="content-header">
+        <a
+          [routerLink]="['/dashboard']"
+          class="btn btn-outline-secondary btn-custom-size-128 mr-1 pull-right margin-bottom-0"
+          ><span
+            ><!-- <i class="fa fa-times"></i> -->
+            {{ "Cancel" | translate }}</span
+          ></a
+        >
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="row text-left">
+    <div class="col-sm-12">
+      <div class="card">
+        <div class="card-content">
+          <div class="card-body" *ngIf="loggedUser">
+            <form
+              [formGroup]="addPackageBookingForm"
+              (ngSubmit)="addPackageBooking()"
+            >
+              <h4 class="form-section">
+                <i class="ft-home"></i> {{ "Package Booking Info" | translate }}
+              </h4>
+
+              <div class="row">
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Booking Date*</label>
+                    <input
+                      type="date"
+                      formControlName="booking_date"
+                      class="form-control"
+                      placeholder="Booking Date"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.booking_date.errors
+                      }"
+                    />
+                    <div *ngIf="submitted && f.booking_date.errors">
+                      <span
+                        class="text-error"
+                        *ngIf="f.booking_date.errors.required"
+                        >Booking Date is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Package*</label>
+                    <ng-select
+                      [items]="package"
+                      bindLabel="package_name"
+                      bindValue="package_id"
+                      placeholder="Select Package"
+                      formControlName="package_id"
+                      (change)="getIternaryValue($event)"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.package_id.errors
+                      }"
+                    >
+                    </ng-select>
+                    <div *ngIf="submitted && f.package_id.errors">
+                      <span
+                        class="text-error"
+                        *ngIf="f.package_id.errors.required"
+                        >Package is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Package Date*</label>
+                    <input
+                      type="date"
+                      formControlName="package_date"
+                      class="form-control"
+                      placeholder="Package Date"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.package_date.errors
+                      }"
+                    />
+                    <div *ngIf="submitted && f.package_date.errors">
+                      <span
+                        class="text-error"
+                        *ngIf="f.package_date.errors.required"
+                        >Package Date is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Days*</label>
+                    <input
+                      type="text"
+                      formControlName="days"
+                      class="form-control"
+                      min="0"
+                      oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                      placeholder="Days"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.days.errors
+                      }"
+                    />
+                    <div *ngIf="submitted && f.days.errors">
+                      <span class="text-error" *ngIf="f.days.errors.required"
+                        >Package Date is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Nights</label>
+                    <input
+                      type="text"
+                      formControlName="nights"
+                      class="form-control"
+                      min="0"
+                      oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                      placeholder="Nights"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Package Category*</label>
+                    <ng-select
+                      [items]="packageCategoryData"
+                      bindLabel="name"
+                      bindValue="name"
+                      placeholder="Select Package Category"
+                      formControlName="package_category"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.package_category.errors
+                      }"
+                    >
+                    </ng-select>
+                    <div *ngIf="submitted && f.package_category.errors">
+                      <span
+                        class="text-error"
+                        *ngIf="f.package_category.errors.required"
+                        >Package Category is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Type of Vehicles</label>
+                    <ng-select
+                      [items]="vehicleData"
+                      bindLabel="vehicle_name"
+                      bindValue="vehicle_name"
+                      placeholder="Select Vehicle"
+                      formControlName="vehicles"
+                    >
+                    </ng-select>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Check In Date</label>
+                    <input
+                      type="date"
+                      formControlName="check_in_date"
+                      class="form-control"
+                      placeholder="Check In Date"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Diparts By</label>
+                    <ng-select
+                      [items]="dipartsByData"
+                      bindLabel="name"
+                      bindValue="name"
+                      placeholder="Select Diparts By"
+                      formControlName="diparts_by"
+                    >
+                    </ng-select>
+                  </div>
+                </div>
+                <div
+                  class="col-md-3"
+                  *ngIf="
+                    addPackageBookingForm.get('diparts_by').value === 'By Train'
+                  "
+                >
+                  <div class="form-group">
+                    <label>Train No</label>
+                    <input
+                      type="text"
+                      formControlName="train_no"
+                      class="form-control"
+                      placeholder="Train No"
+                    />
+                  </div>
+                </div>
+                <div
+                  class="col-md-3"
+                  *ngIf="
+                    addPackageBookingForm.get('diparts_by').value === 'By Air'
+                  "
+                >
+                  <div class="form-group">
+                    <label>Flight No</label>
+                    <input
+                      type="text"
+                      formControlName="flight_no"
+                      class="form-control"
+                      placeholder="Flight No"
+                    />
+                  </div>
+                </div>
+                <div
+                  class="col-md-3"
+                  *ngIf="
+                    addPackageBookingForm.get('diparts_by').value === 'By Bus'
+                  "
+                >
+                  <div class="form-group">
+                    <label>Bus No</label>
+                    <input
+                      type="text"
+                      formControlName="bus_no"
+                      class="form-control"
+                      placeholder="Bus No"
+                    />
+                  </div>
+                </div>
+                <div
+                  class="col-md-3"
+                  *ngIf="
+                    addPackageBookingForm.get('diparts_by').value === 'By Bus'
+                  "
+                >
+                  <div class="form-group">
+                    <label>Coach No</label>
+                    <input
+                      type="text"
+                      formControlName="coach_no"
+                      class="form-control"
+                      placeholder="Coach No"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Pick Up Date</label>
+                    <input
+                      type="date"
+                      formControlName="pick_up_date"
+                      class="form-control"
+                      placeholder="Pick Up Date"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Pick Up Time</label>
+                    <input
+                      type="time"
+                      formControlName="pick_up_time"
+                      class="form-control"
+                      placeholder="Pick Up Time"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Pick Up Station</label>
+                    <input
+                      type="text"
+                      formControlName="pick_up_station"
+                      class="form-control"
+                      placeholder="Pick Up Station"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Meal Plan</label>
+                    <ng-select
+                      [items]="mealPlanData"
+                      bindLabel="meal_plan"
+                      bindValue="meal_plan"
+                      placeholder="Select Meal Plan"
+                      formControlName="meal_plan"
+                    >
+                    </ng-select>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Ac/Non-Ac*</label>
+                    <ng-select
+                      [items]="acData"
+                      bindLabel="name"
+                      bindValue="name"
+                      placeholder="Select Ac/Non-Ac"
+                      formControlName="ac_nonac"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.ac_nonac.errors
+                      }"
+                    >
+                    </ng-select>
+                    <div *ngIf="submitted && f.ac_nonac.errors">
+                      <span
+                        class="text-error"
+                        *ngIf="f.ac_nonac.errors.required"
+                        >Ac/Non-Ac Details is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Check out Date</label>
+                    <input
+                      type="date"
+                      formControlName="check_out_date"
+                      class="form-control"
+                      placeholder="Check out Date"
+                    />
+                  </div>
+                </div>
+
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Drop Date</label>
+                    <input
+                      type="date"
+                      formControlName="drop_date"
+                      class="form-control"
+                      placeholder="Drop Date"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Drop Time</label>
+                    <input
+                      type="time"
+                      formControlName="drop_time"
+                      class="form-control"
+                      placeholder="Drop Time"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Drop Station</label>
+                    <input
+                      type="text"
+                      formControlName="drop_station"
+                      class="form-control"
+                      placeholder="Drop Station"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <h4 class="form-section">
+                <i class="ft-info"></i>
+                {{ "Customer Info" | translate }}
+              </h4>
+
+              <div class="row">
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Customer Name*</label>
+                    <ng-select
+                      [items]="clientsData"
+                      bindValue="name"
+                      bindLabel="name"
+                      placeholder="Customer Name"
+                      (change)="onClientSelect($event)"
+                      formControlName="customer_name"
+                      [searchable]="true"
+                      [addTag]="true"
+                    >
+                    </ng-select>
+                    <!-- <input
+                      type="text"
+                      formControlName="customer_name"
+                      class="form-control"
+                      placeholder="Customer Name"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.customer_name.errors
+                      }"
+                    /> -->
+                    <div *ngIf="submitted && f.customer_name.errors">
+                      <span
+                        class="text-error"
+                        *ngIf="f.customer_name.errors.required"
+                        >Customer Name is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Address</label>
+                    <input
+                      type="text"
+                      formControlName="address"
+                      class="form-control"
+                      placeholder="Address"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Mobile No*</label>
+                    <input
+                      type="text"
+                      formControlName="mobile_no"
+                      class="form-control"
+                      placeholder="Mobile No"
+                      mask="0000000000"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.mobile_no.errors
+                      }"
+                    />
+                    <div *ngIf="submitted && f.mobile_no.errors">
+                      <span
+                        class="text-error"
+                        *ngIf="f.mobile_no.errors.required"
+                        >Mobile No is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Phone No</label>
+                    <input
+                      type="text"
+                      formControlName="phone_no"
+                      class="form-control"
+                      placeholder="Phone No"
+                      mask="0000000000"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>E mail*</label>
+                    <input
+                      type="email"
+                      formControlName="email"
+                      class="form-control"
+                      placeholder="E mail"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.email.errors
+                      }"
+                    />
+                    <div *ngIf="submitted && f.email.errors">
+                      <span class="text-error" *ngIf="f.email.errors.required"
+                        >Email is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Total Rooms</label>
+                    <input
+                      type="text"
+                      formControlName="total_rooms"
+                      class="form-control"
+                      placeholder="Total Rooms"
+                      min="0"
+                      oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Total Ex. Bed</label>
+                    <input
+                      type="text"
+                      formControlName="total_extra_bed"
+                      class="form-control"
+                      placeholder="Total Ex. Bed"
+                      min="0"
+                      oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Remarks</label>
+                    <input
+                      type="text"
+                      formControlName="remarks"
+                      class="form-control"
+                      placeholder="Remarks"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <h4 class="form-section">
+                <i class="ft-info"></i>
+                {{ "Package Booking Amount Info" | translate }}
+              </h4>
+
+              <div class="row">
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>No of Couple Seat</label>
+                    <input
+                      type="text"
+                      formControlName="couple_seat"
+                      class="form-control"
+                      placeholder="Couple Seat"
+                      min="0"
+                      oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                      (input)="
+                        calculateSeatAmount(
+                          'couple_seat',
+                          'couple_seat_rate',
+                          'couple_seat_totalamount'
+                        )
+                      "
+                    />
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>Couple Seat Rate</label>
+                    <input
+                      type="text"
+                      formControlName="couple_seat_rate"
+                      class="form-control"
+                      min="0"
+                      oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                      [attr.placeholder]="
+                        placeholders?.couple_seat_rate || 'Couple Seat Rate'
+                      "
+                      (input)="
+                        calculateSeatAmount(
+                          'couple_seat',
+                          'couple_seat_rate',
+                          'couple_seat_totalamount'
+                        )
+                      "
+                    />
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>Couple Seat Amount</label>
+                    <input
+                      type="text"
+                      formControlName="couple_seat_totalamount"
+                      class="form-control"
+                      placeholder="Couple Seat Amount"
+                      readonly
+                    />
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>No of Extra Adult Seat (Above 8 Years)</label>
+                    <input
+                      type="text"
+                      formControlName="extraadult_seat"
+                      class="form-control"
+                      placeholder="Extra Adult Seat"
+                      min="0"
+                      oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                      (input)="
+                        calculateSeatAmount(
+                          'extraadult_seat',
+                          'extraadult_seat_rate',
+                          'extraadult_seat_totalamount'
+                        )
+                      "
+                    />
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>Extra Adult Seat Rate (Above 8 Years)</label>
+                    <input
+                      type="text"
+                      formControlName="extraadult_seat_rate"
+                      class="form-control"
+                      min="0"
+                      oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                      [attr.placeholder]="
+                        placeholders?.extraadult_seat_rate ||
+                        'Extra Adult Seat Rate (Above 8 Years)'
+                      "
+                      (input)="
+                        calculateSeatAmount(
+                          'extraadult_seat',
+                          'extraadult_seat_rate',
+                          'extraadult_seat_totalamount'
+                        )
+                      "
+                    />
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>Extra Adult Seat Amount</label>
+                    <input
+                      type="text"
+                      formControlName="extraadult_seat_totalamount"
+                      class="form-control"
+                      placeholder="Extra Adult Seat Amount"
+                      readonly
+                    />
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>No of Extra Child Seat (Below 8 Years)</label>
+                    <input
+                      type="text"
+                      formControlName="extrachild_seat"
+                      class="form-control"
+                      placeholder="Extra Child Seat"
+                      min="0"
+                      oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                      (input)="
+                        calculateSeatAmount(
+                          'extrachild_seat',
+                          'extrachild_seat_rate',
+                          'extrachild_seat_totalamount'
+                        )
+                      "
+                    />
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>Extra Child Seat Rate (Below 8 Years)</label>
+                    <input
+                      type="text"
+                      formControlName="extrachild_seat_rate"
+                      class="form-control"
+                      min="0"
+                      oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                      [attr.placeholder]="
+                        placeholders?.extrachild_seat_rate ||
+                        'Extra Child Seat Rate (Below 8 Years)'
+                      "
+                      (input)="
+                        calculateSeatAmount(
+                          'extrachild_seat',
+                          'extrachild_seat_rate',
+                          'extrachild_seat_totalamount'
+                        )
+                      "
+                    />
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>Extra Child Seat Amount</label>
+                    <input
+                      type="text"
+                      formControlName="extrachild_seat_totalamount"
+                      class="form-control"
+                      placeholder="Extra Child-Seat Amount"
+                      readonly
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div class="amountRow row text-left">
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>Total Amount</label>
+                    <input
+                      type="text"
+                      formControlName="total_amount"
+                      class="form-control"
+                      placeholder="Total Amount"
+                      readonly
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>GST Rate</label>
+                    <input
+                      type="text"
+                      formControlName="gst_rate"
+                      class="form-control"
+                      placeholder="GST Rate"
+                      min="0"
+                      oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>GST</label>
+                    <input
+                      type="text"
+                      formControlName="gst"
+                      class="form-control"
+                      placeholder="GST"
+                      min="0"
+                      oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Discount</label>
+                    <input
+                      type="text"
+                      formControlName="discount"
+                      class="form-control"
+                      placeholder="Discount"
+                      min="0"
+                      oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Commission</label>
+                    <input
+                      type="text"
+                      formControlName="commission"
+                      class="form-control"
+                      placeholder="Commission"
+                      min="0"
+                      oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Extra</label>
+                    <input
+                      type="text"
+                      formControlName="extra"
+                      class="form-control"
+                      placeholder="Extra"
+                      min="0"
+                      oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Grand Total</label>
+                    <input
+                      type="text"
+                      formControlName="grand_total"
+                      readonly
+                      class="form-control"
+                      placeholder="Grand Total"
+                      min="0"
+                      oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Payment Mode</label>
+                    <ng-select
+                      [items]="PaymentModeData"
+                      bindLabel="name"
+                      bindValue="name"
+                      placeholder="Select Payment Mode"
+                      formControlName="payment_mode"
+                    >
+                    </ng-select>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Advance Amount</label>
+                    <input
+                      type="text"
+                      formControlName="advance_amount"
+                      class="form-control"
+                      placeholder="Advance Amount"
+                      min="0"
+                      oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Balance Amount</label>
+                    <input
+                      type="text"
+                      readonly
+                      formControlName="balance_amount"
+                      class="form-control"
+                      placeholder="Balance Amount"
+                      min="0"
+                      oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div class="row text-left">
+                <div class="col-sm-12">
+                  <p style="font-weight: bold; margin-top: 20px">
+                    Note : Required fields are specified with an asterisk (*)
+                  </p>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-12 text-center">
+                  <a
+                    [routerLink]="['/package/list']"
+                    class="btn btn-outline-secondary btn-custom-size-128"
+                    ><span
+                      ><!-- <i class="fa fa-times"></i> -->
+                      {{ "Cancel" | translate }}</span
+                    ></a
+                  >
+                  <button
+                    type="submit"
+                    class="btn btn-info btn-raised btn-custom-size-128 margin-left-10"
+                  >
+                    {{ "Save" | translate }}
+                  </button>
+                </div>
+              </div>
+              <div class="clearfix"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

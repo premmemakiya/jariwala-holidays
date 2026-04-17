@@ -1,0 +1,85 @@
+<section>
+  <div class="mainrow text-left">
+    <div class="col-md-6">
+      <div class="content-header">{{ "Passenger List" | translate }}</div>
+    </div>
+    <div class="col-md-6">
+      <div class="content-header">
+        <a
+          [routerLink]="['/tour/booking/', tourdatesDetails.tour_id]"
+          class="btn btn-outline-secondary btn-custom-size-128 mr-1 pull-right margin-bottom-0"
+          ><span
+            ><i class="fa fa-arrow-left"></i> {{ "Cancel" | translate }}</span
+          ></a
+        >
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="mainrow text-left">
+    <div class="col-sm-12">
+      <div class="card">
+        <div class="card-content">
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-12 text-right">
+                <button
+                  type="submit"
+                  class="btn btn-info btn-raised margin-left-5 font-weight-bold"
+                  (click)="exportToExcel()"
+                >
+                  {{ "Export To Excel" | translate }}
+                </button>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-6">
+                <div>
+                  <strong>Tour Date: </strong>
+                  {{ tourdatesDetails.dates | date : "dd-MM-yyyy" }}
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div>
+                  <strong>Tour Name: </strong>
+                  {{ tourDetail.tour_name }}
+                </div>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table
+                class="table table-striped"
+                datatable
+                [dtOptions]="dtOptions"
+                *ngIf="showTable"
+              >
+                <thead>
+                  <tr>
+                    <th>{{ "Sr No" | translate }}</th>
+                    <th>{{ "Seat No" | translate }}</th>
+                    <th>{{ "Name" | translate }}</th>
+                    <th>{{ "Gender" | translate }}</th>
+                    <th>{{ "Age" | translate }}</th>
+
+                    <th>{{ "Address" | translate }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let passenger of passenger_list; let x = index">
+                    <td>{{ x + 1 }}</td>
+                    <td>{{ passenger.seat_no }}</td>
+                    <td>{{ passenger.Passenger_name }}</td>
+                    <td>{{ passenger.gender }}</td>
+                    <td>{{ passenger.age }}</td>
+                    <td>{{ passenger.seat_chart.booking_person_address }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,110 @@
+<section>
+  <div class="row text-left">
+    <div class="col-md-6">
+      <div class="content-header">{{ "Edit Instruction" | translate }}</div>
+    </div>
+    <div class="col-md-6">
+      <div class="content-header">
+        <a
+          [routerLink]="['/instruction/list']"
+          class="btn btn-outline-secondary btn-custom-size-128 mr-1 pull-right margin-bottom-0"
+          ><span
+            ><!-- <i class="fa fa-times"></i> -->
+            {{ "Cancel" | translate }}</span
+          ></a
+        >
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="row text-left">
+    <div class="col-sm-12">
+      <div class="card">
+        <div class="card-content">
+          <div class="card-body" *ngIf="loggedUser">
+            <form
+              [formGroup]="editInstructionForm"
+              (ngSubmit)="updateInstruction()"
+            >
+              <h4 class="form-section">
+                <i class="ft-home"></i> {{ "Instruction Info" | translate }}
+              </h4>
+
+              <div class="row">
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Instruction Name*</label>
+                    <input
+                      type="text"
+                      formControlName="instruction_name"
+                      class="form-control"
+                      placeholder="Instruction Name"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.instruction_name.errors
+                      }"
+                    />
+                    <div *ngIf="submitted && f.instruction_name.errors">
+                      <span
+                        class="text-error"
+                        *ngIf="f.instruction_name.errors.required"
+                        >Instruction Name is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-12">
+                  <div class="form-group">
+                    <label>Instruction*</label>
+                    <quill-editor
+                      formControlName="instruction_detail"
+                      #editor
+                      [style]="{ height: '200px' }"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.instruction_detail.errors
+                      }"
+                    ></quill-editor>
+                    <div
+                      *ngIf="submitted && f.instruction_detail.errors"
+                      class="text-error"
+                    >
+                      <span *ngIf="f.instruction_detail.errors.required"
+                        >Instruction is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="row text-left">
+                <div class="col-sm-12">
+                  <p style="font-weight: bold; margin-top: 20px">
+                    Note : Required fields are specified with an asterisk (*)
+                  </p>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-12 text-center">
+                  <a
+                    [routerLink]="['/instruction/list']"
+                    class="btn btn-outline-secondary btn-custom-size-128"
+                    ><span
+                      ><!-- <i class="fa fa-times"></i> -->
+                      {{ "Cancel" | translate }}</span
+                    ></a
+                  >
+                  <button
+                    type="submit"
+                    class="btn btn-info btn-raised btn-custom-size-128 margin-left-10"
+                  >
+                    {{ "Save" | translate }}
+                  </button>
+                </div>
+              </div>
+              <div class="clearfix"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

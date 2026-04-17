@@ -1,0 +1,37 @@
+.footerHeading {
+    background-image: linear-gradient(to bottom, #1dd2c3, #119ec9);
+    position: relative;
+    display: flex;
+    align-self: stretch;
+    align-items: center;
+    width: 225px;
+    flex: 0 0 225px;
+}
+
+.footerHeading::after {
+    content: "";
+    position: absolute;
+    top: 0px;
+    left: 100%;
+    width: 0;
+    height: 0;
+    border: 16px solid transparent;
+    border-left-color: #14afc7;
+}
+
+.liveHeading {
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 20px;
+    margin-bottom: 0;
+    padding: 4px 10px;
+}
+
+.marquee {
+    width: 1080px;
+    overflow: hidden;
+}
+
+.liveAlertHeadlines ul {
+    margin-bottom: 0;
+}

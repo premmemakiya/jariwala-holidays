@@ -1,0 +1,130 @@
+<section>
+  <div class="row text-left">
+    <div class="col-md-6">
+      <div class="content-header">{{ "Edit Boarding" | translate }}</div>
+    </div>
+    <div class="col-md-6">
+      <div class="content-header">
+        <a
+          [routerLink]="['/boarding-master/list']"
+          class="btn btn-outline-secondary btn-custom-size-128 mr-1 pull-right margin-bottom-0"
+          ><span
+            ><!-- <i class="fa fa-times"></i> -->
+            {{ "Cancel" | translate }}</span
+          ></a
+        >
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="row text-left">
+    <div class="col-sm-12">
+      <div class="card">
+        <div class="card-content">
+          <div class="card-body" *ngIf="loggedUser">
+            <form
+              [formGroup]="editBording_masterForm"
+              (ngSubmit)="updateBording_master()"
+            >
+              <h4 class="form-section">
+                <i class="ft-home"></i> {{ "Boarding Info" | translate }}
+              </h4>
+              <div class="row">
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>Boarding Name*</label>
+                    <input
+                      type="text"
+                      formControlName="bording_name"
+                      class="form-control"
+                      placeholder="Bording Name"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.bording_name.errors
+                      }"
+                    />
+                    <div *ngIf="submitted && f.bording_name.errors">
+                      <span
+                        class="text-error"
+                        *ngIf="f.bording_name.errors.required"
+                        >Boarding Name is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>State Name*</label>
+                    <ng-select
+                      [items]="stateData"
+                      bindLabel="state_name"
+                      bindValue="state_id"
+                      placeholder="Select State"
+                      formControlName="state_id"
+                      (change)="getCityData()"
+                    >
+                    </ng-select>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>City Name*</label>
+                    <ng-select
+                      [items]="cityData"
+                      bindLabel="city"
+                      bindValue="id"
+                      placeholder="Select City"
+                      formControlName="city_id"
+                    >
+                    </ng-select>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-6 checkDiv">
+                  <div class="form-group cBox">
+                    <label>Is Active?</label>
+                    <input
+                      type="checkbox"
+                      formControlName="is_active"
+                      class="form-control"
+                      [checked]="
+                        editBording_masterForm.get('is_active').value === 1
+                      "
+                    />
+                  </div>
+                </div>
+              </div>
+              <div class="row text-left">
+                <div class="col-sm-12">
+                  <p style="font-weight: bold; margin-top: 20px">
+                    Note : Required fields are specified with an asterisk (*)
+                  </p>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-12 text-center">
+                  <a
+                    [routerLink]="['/boarding-master/list']"
+                    class="btn btn-outline-secondary btn-custom-size-128"
+                    ><span
+                      ><!-- <i class="fa fa-times"></i> -->
+                      {{ "Cancel" | translate }}</span
+                    ></a
+                  >
+                  <button
+                    type="submit"
+                    class="btn btn-info btn-raised btn-custom-size-128 margin-left-10"
+                  >
+                    {{ "Update" | translate }}
+                  </button>
+                </div>
+              </div>
+              <div class="clearfix"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

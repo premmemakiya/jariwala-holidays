@@ -1,0 +1,254 @@
+<section>
+  <div class="row text-left">
+    <div class="col-md-6">
+      <div class="content-header">{{ "Add Enquiry" | translate }}</div>
+    </div>
+    <div class="col-md-6">
+      <div class="content-header">
+        <a
+          [routerLink]="['/enquiry/list']"
+          class="btn btn-outline-secondary btn-custom-size-128 mr-1 pull-right margin-bottom-0"
+          ><span> {{ "Cancel" | translate }}</span></a
+        >
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="row text-left">
+    <div class="col-sm-12">
+      <div class="card">
+        <div class="card-content">
+          <div class="card-body" *ngIf="loggedUser">
+            <form [formGroup]="addEnquiryForm" (ngSubmit)="addEnquiry()">
+              <h4 class="form-section">
+                <i class="ft-home"></i> {{ "Enquiry Info" | translate }}
+              </h4>
+
+              <div class="row">
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Name*</label>
+                    <input
+                      type="text"
+                      formControlName="person_name"
+                      class="form-control"
+                      placeholder="Name"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.person_name.errors
+                      }"
+                    />
+                    <div
+                      *ngIf="submitted && f.person_name.errors"
+                      class="invalid-feedback"
+                    >
+                      <span
+                        class="text-error"
+                        *ngIf="f.person_name.errors.required"
+                        >Name is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Tour Type</label>
+                    <ng-select
+                      [items]="tourTypeData"
+                      bindLabel="name"
+                      bindValue="name"
+                      placeholder="Select Tour Type"
+                      formControlName="tour_type"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.tour_type.errors
+                      }"
+                    >
+                    </ng-select>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Package</label>
+                    <ng-select
+                      [items]="packageData"
+                      bindLabel="package_name"
+                      bindValue="package_name"
+                      placeholder="Select Package"
+                      formControlName="package"
+                    >
+                    </ng-select>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Mobile</label>
+                    <input
+                      type="text"
+                      formControlName="mobile"
+                      class="form-control"
+                      placeholder="Mobile"
+                      mask="0000000000"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.mobile.errors
+                      }"
+                    />
+                    <div *ngIf="submitted && f.mobile.errors">
+                      <span class="text-error" *ngIf="f.mobile.errors.minlength"
+                        >Mobile is too short (10 digit required)</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Phone</label>
+                    <input
+                      type="text"
+                      formControlName="phone"
+                      class="form-control"
+                      placeholder="Phone"
+                      mask="0000000000"
+                      [ngClass]="{ 'is-invalid': submitted && f.phone.errors }"
+                    />
+                    <div *ngIf="submitted && f.phone.errors">
+                      <span class="text-error" *ngIf="f.phone.errors.minlength"
+                        >Phone is too short (10 digit required)</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Email</label>
+                    <input
+                      type="text"
+                      formControlName="email"
+                      class="form-control"
+                      placeholder="Email"
+                      [ngClass]="{ 'is-invalid': submitted && f.email.errors }"
+                    />
+                    <div *ngIf="submitted && f.email.errors">
+                      <span class="text-error" *ngIf="f.email.errors.email"
+                        >Email must be a valid email address</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>City*</label>
+                    <ng-select
+                      [items]="cityData"
+                      bindLabel="city"
+                      bindValue="city"
+                      placeholder="Select City"
+                      formControlName="city"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.city.errors
+                      }"
+                    >
+                    </ng-select>
+                    <div *ngIf="submitted && f.city.errors">
+                      <span class="text-error" *ngIf="f.city.errors.required"
+                        >City is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label>Address</label>
+                    <input
+                      type="text"
+                      formControlName="address"
+                      class="form-control"
+                      placeholder="Address"
+                    />
+                  </div>
+                </div>
+
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Occupation</label>
+                    <ng-select
+                      [items]="occupationData"
+                      bindLabel="name"
+                      bindValue="name"
+                      placeholder="Select Occupation"
+                      formControlName="occupation"
+                    >
+                    </ng-select>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Enquiry Source</label>
+                    <ng-select
+                      [items]="enquirySourceData"
+                      bindLabel="name"
+                      bindValue="name"
+                      placeholder="Select Enquiry Source"
+                      formControlName="enquiry_source"
+                    >
+                    </ng-select>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Enquiry Handle By</label>
+                    <ng-select
+                      [items]="usersData"
+                      bindLabel="username"
+                      bindValue="username"
+                      placeholder="Select User"
+                      formControlName="inquiry_handle_by"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.inquiry_handle_by.errors
+                      }"
+                    >
+                    </ng-select>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label>Description</label>
+                    <input
+                      type="text"
+                      formControlName="description"
+                      class="form-control"
+                      placeholder="Add Description"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div class="row text-left">
+                <div class="col-sm-12">
+                  <p style="font-weight: bold; margin-top: 20px">
+                    Note : Required fields are specified with an asterisk (*)
+                  </p>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-12 text-center">
+                  <a
+                    [routerLink]="['/enquiry/list']"
+                    class="btn btn-outline-secondary btn-custom-size-128"
+                    ><span> {{ "Cancel" | translate }}</span></a
+                  >
+                  <button
+                    type="submit"
+                    class="btn btn-info btn-raised btn-custom-size-128 margin-left-10"
+                  >
+                    {{ "Save" | translate }}
+                  </button>
+                </div>
+              </div>
+              <div class="clearfix"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

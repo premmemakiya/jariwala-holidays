@@ -1,0 +1,136 @@
+<section>
+  <div class="row text-left">
+    <div class="col-md-6">
+      <div class="content-header">{{ "Bus Details" | translate }}</div>
+    </div>
+    <div class="col-md-6">
+      <div class="content-header">
+        <a
+          [routerLink]="['/bus/list']"
+          class="btn btn-outline-secondary btn-custom-size-128 mr-1 pull-right margin-bottom-0"
+          ><span
+            ><i class="fa fa-arrow-left"></i> {{ "Go Back" | translate }}</span
+          ></a
+        >
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="row text-left">
+    <div class="col-sm-12">
+      <div class="card">
+        <div class="card-content">
+          <div class="card-body" *ngIf="loggedUser && busDetail">
+            <form>
+              <h4 class="form-section">
+                <i class="ft-home"></i> {{ "Bus Info" | translate }}
+              </h4>
+
+              <div class="row">
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Travel Name: </strong>
+                    {{ busDetail.travel_name }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Owner Name: </strong> {{ busDetail.owner_name }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Owner Mobile: </strong> {{ busDetail.owner_mobile }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Contact person: </strong>
+                    {{ busDetail.contact_person }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Contact person Mobile: </strong>
+                    {{ busDetail.contact_person_mobile }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>City: </strong>{{ city.city }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>State: </strong>{{ state.state_name }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Pincode: </strong>
+                    {{ busDetail.pincode }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Bus Rate: </strong>
+                    {{ busDetail.bus_rate }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Bus Type: </strong>
+                    {{ busDetail.bus_type }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Bus Capacity: </strong>
+                    {{ busDetail.bus_capacity }}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <strong>Seat Position: </strong>
+                    {{ busDetail.seat_position }}
+                  </div>
+                </div>
+                <div class="col-md-4" *ngIf="busDetail.is_upper_deck === 1">
+                  <div class="form-group">
+                    <strong>Upper Deck Bus Type: </strong>
+                    {{ busDetail.upper_deck_bus_type }}
+                  </div>
+                </div>
+                <div class="col-md-4" *ngIf="busDetail.is_upper_deck === 1">
+                  <div class="form-group">
+                    <strong>Upper Deck Bus Capacity: </strong>
+                    {{ busDetail.upper_deck_bus_capacity }}
+                  </div>
+                </div>
+                <div class="col-md-4" *ngIf="busDetail.is_upper_deck === 1">
+                  <div class="form-group">
+                    <strong>Upper Deck Seat Position: </strong>
+                    {{ busDetail.upper_deck_seat_position }}
+                  </div>
+                </div>
+              </div>
+
+              <h4 class="form-section">
+                <i class="ft-file-text"></i> {{ "Address Info" | translate }}
+              </h4>
+
+              <div class="row">
+                <div class="col-md-12">
+                  <div class="form-group">
+                    <strong>Address: </strong> {{ busDetail.address }}
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

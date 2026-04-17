@@ -1,0 +1,28 @@
+.search-section {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin: 20px 0;
+  background-color: #fff;
+  background-clip: border-box;
+  padding: 1rem;
+  border: 0 solid rgba(0, 0, 0, 0.125);
+  border-radius: 0.35rem;
+  box-shadow: -8px 8px 14px 0 rgba(25, 42, 70, 0.11);
+}
+.search-btn {
+  text-align: center;
+}
+.remove-margin {
+  margin-left: 0;
+}
+.excel-section {
+  display: flex;
+  margin: 20px 0;
+  background-color: #fff;
+  background-clip: border-box;
+  padding: 1rem;
+  border: 0 solid rgba(0, 0, 0, 0.125);
+  border-radius: 0.35rem;
+  box-shadow: -8px 8px 14px 0 rgba(25, 42, 70, 0.11);
+}

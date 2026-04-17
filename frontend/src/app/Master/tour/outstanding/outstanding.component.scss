@@ -1,0 +1,20 @@
+.section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.mainrow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.row {
+  margin-bottom: 15px;
+}
+.pending-payment {
+  background-color: #ff000024 !important;
+  font-weight: bold;
+  color: #ff0000;
+}

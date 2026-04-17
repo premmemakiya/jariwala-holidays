@@ -1,0 +1,1346 @@
+<section>
+  <div class="mainrow text-left">
+    <div class="col-md-6">
+      <div class="content-header">{{ "Seat Chart" | translate }}</div>
+    </div>
+    <div class="col-md-6">
+      <div class="content-header">
+        <a
+          (click)="goBack()"
+          class="btn btn-outline-secondary btn-custom-size-128 mr-1 pull-right margin-bottom-0"
+          ><span
+            ><i class="fa fa-arrow-left"></i> {{ "Cancel" | translate }}</span
+          ></a
+        >
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="mainrow text-left">
+    <div class="col-sm-12">
+      <div class="card">
+        <div class="card-content">
+          <div class="card-body">
+            <div class="row">
+              <div class="col-sm-12">
+                <div>
+                  <strong>Instruction: </strong>
+                  <div [innerHTML]="tour_instruction"></div>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-sm-6">
+                <div>
+                  <strong>Tour No: </strong>
+                  {{ tourDetail.tour_number }}
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div>
+                  <strong>Tour Name: </strong>
+                  {{ tourDetail.tour_name }}
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-sm-6">
+                <div>
+                  <strong>Tour Date: </strong>
+                  {{ tourdatesDetails.dates | date: "dd-MM-yyyy" }}
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div>
+                  <strong>Tour Time: </strong>
+                  {{ tourdatesDetails.tour_time }}
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-sm-6">
+                <div>
+                  <strong>Ac/Non Ac: </strong>
+                  {{ tourdatesDetails.ac_nonac }}
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div>
+                  <strong>Tour Type: </strong>
+                  {{ tourdatesDetails.tour_type }}
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-sm-6">
+                <div>
+                  <strong>Days: </strong>
+                  {{ tourDetail.tour_days }}
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div>
+                  <strong>Bus Type: </strong>
+                  {{ tourdatesDetails.bus_travel }}
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-sm-6">
+                <div>
+                  <strong>Tour Manager: </strong>
+                  {{ tour_manager }}
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div>
+                  <strong>Cook Name: </strong>
+                  {{ cook }}
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-sm-6">
+                <div>
+                  <strong>Bus No: </strong>
+                  {{ tourdatesDetails.bus_number }}
+                </div>
+              </div>
+            </div>
+
+            <div class="seat-legend">
+              <div class="legend-item">
+                <span class="box available"></span> Available
+              </div>
+              <div class="legend-item">
+                <span class="box booked"></span> Booked
+              </div>
+              <div class="legend-item">
+                <span class="box mismatch"></span> Different Date Booking
+              </div>
+              <div class="legend-item"><span class="box hold"></span> Hold</div>
+              <div class="legend-item">
+                <span class="box locked"></span> Locked
+              </div>
+            </div>
+
+            <div class="bus" *ngIf="tourdatesDetails.bus_type === 'Seat'">
+              <div class="screen-side">
+                <strong class="select-text">Please select a seat :</strong>
+              </div>
+              <!-- <div class="screen-side">
+                  <strong class="select-text">Lower Deck :</strong>
+                </div> -->
+              <ol class="cabin">
+                <li class="row" *ngFor="let row of seatChart; let i = index">
+                  <ol class="seats" type="A">
+                    <li class="seat" *ngFor="let seat of row">
+                      <input
+                        type="checkbox"
+                        [id]="seat"
+                        (change)="onSeatSelected(seat, $event.target.checked)"
+                        [disabled]="
+                          seatBookingInfo[seat] ||
+                          isSeatHold(seat) ||
+                          (isSeatLocked(seat) && !isSeatLockedByMe(seat))
+                        "
+                      />
+                      <label
+                        [ngClass]="{
+                          'mismatch-date': checkDateMismatch(seat),
+                          'hold-seat': isSeatHold(seat),
+                          'locked-seat': isSeatLocked(seat)
+                        }"
+                        [for]="seat"
+                        (contextmenu)="onRightClick($event, seat)"
+                        >{{ seat }}</label
+                      >
+                      <div class="description-box" *ngIf="canShowSeat(seat)">
+                        <ng-container *ngIf="seatBookingInfo[seat]">
+                          <strong>Passenger Name: </strong><br />
+                          <span>{{ seatBookingInfo[seat].passenger_name }}</span
+                          ><br />
+                          <strong>Gender: </strong><br />
+                          <span>{{ seatBookingInfo[seat].gender }}</span
+                          ><br />
+                          <strong>Address: </strong><br />
+                          <span>{{ seatBookingInfo[seat].address }}</span
+                          ><br />
+                          <strong>Tour Date: </strong><br />
+                          <span>{{
+                            seatBookingInfo[seat].tour_date | date: "dd-MM-yyyy"
+                          }}</span
+                          ><br />
+                          <strong>Receipt No: </strong><br />
+                          <span>{{ seatBookingInfo[seat].receipt_no }}</span
+                          ><br />
+                          <strong>User: </strong><br />
+                          <span>{{ seatBookingInfo[seat].user }}</span
+                          ><br />
+                          <div
+                            class="editsection"
+                            *ngIf="
+                              seatBookingInfo[seat]?.user_id ===
+                                loggedUser.id || itsSuperadminRole()
+                            "
+                          >
+                            <a
+                              (click)="deleteData(seat)"
+                              ngbTooltip="{{ 'Delete' }}"
+                              class="padding-left-15"
+                            >
+                              <span><i class="fa fa-trash"></i></span>
+                            </a>
+                            <a
+                              (click)="getdata(seat)"
+                              ngbTooltip="{{ 'Edit' }}"
+                              style="margin-left: 70px"
+                            >
+                              <span><i class="fa fa-edit"></i></span>
+                            </a>
+                          </div>
+                        </ng-container>
+
+                        <ng-container *ngIf="getHoldUserName(seat)">
+                          <strong>Hold by: </strong><br />
+                          <span>{{ getHoldUserName(seat) }}</span
+                          ><br />
+                        </ng-container>
+
+                        <!-- Show Hold Remark -->
+                        <ng-container *ngIf="getHoldRemark(seat)">
+                          <strong>Note: </strong><br />
+                          <span>{{ getHoldRemark(seat) }}</span>
+                        </ng-container>
+                      </div>
+                    </li>
+                  </ol>
+                </li>
+              </ol>
+            </div>
+            <div
+              class="bus"
+              *ngIf="tourdatesDetails.upper_deck_bus_type === 'Seat'"
+            >
+              <div class="screen-side">
+                <strong class="select-text">Upper Deck : </strong>
+              </div>
+              <ol class="cabin">
+                <li
+                  class="row"
+                  *ngFor="let row of upperdeckseatChart; let i = index"
+                >
+                  <ol class="seats" type="A">
+                    <li class="seat" *ngFor="let seat of row">
+                      <input
+                        type="checkbox"
+                        [id]="seat"
+                        (change)="onSeatSelected(seat, $event.target.checked)"
+                        [disabled]="
+                          seatBookingInfo[seat] ||
+                          isSeatHold(seat) ||
+                          (isSeatLocked(seat) && !isSeatLockedByMe(seat))
+                        "
+                      />
+                      <label
+                        [ngClass]="{
+                          'mismatch-date': checkDateMismatch(seat),
+                          'hold-seat': isSeatHold(seat),
+                          'locked-seat': isSeatLocked(seat)
+                        }"
+                        [for]="seat"
+                        (contextmenu)="onRightClick($event, seat)"
+                        >{{ seat }}</label
+                      >
+                      <div class="description-box" *ngIf="canShowSeat(seat)">
+                        <ng-container *ngIf="seatBookingInfo[seat]">
+                          <strong>Passenger Name: </strong><br />
+                          <span>{{ seatBookingInfo[seat].passenger_name }}</span
+                          ><br />
+                          <strong>Gender: </strong><br />
+                          <span>{{ seatBookingInfo[seat].gender }}</span
+                          ><br />
+                          <strong>Address: </strong><br />
+                          <span>{{ seatBookingInfo[seat].address }}</span
+                          ><br />
+                          <strong>Tour Date: </strong><br />
+                          <span>{{
+                            seatBookingInfo[seat].tour_date | date: "dd-MM-yyyy"
+                          }}</span
+                          ><br />
+                          <strong>Receipt No: </strong><br />
+                          <span>{{ seatBookingInfo[seat].receipt_no }}</span
+                          ><br />
+                          <strong>User: </strong><br />
+                          <span>{{ seatBookingInfo[seat].user }}</span
+                          ><br />
+                          <div
+                            class="editsection"
+                            *ngIf="
+                              seatBookingInfo[seat]?.user_id ===
+                                loggedUser.id || itsSuperadminRole()
+                            "
+                          >
+                            <a
+                              (click)="deleteData(seat)"
+                              ngbTooltip="{{ 'Delete' }}"
+                              class="padding-left-15"
+                            >
+                              <span><i class="fa fa-trash"></i></span>
+                            </a>
+                            <a
+                              (click)="getdata(seat)"
+                              ngbTooltip="{{ 'Edit' }}"
+                              style="margin-left: 70px"
+                            >
+                              <span><i class="fa fa-edit"></i></span>
+                            </a>
+                          </div>
+                        </ng-container>
+
+                        <ng-container *ngIf="getHoldUserName(seat)">
+                          <strong>Hold by: </strong><br />
+                          <span>{{ getHoldUserName(seat) }}</span>
+                        </ng-container>
+
+                        <!-- Show Hold Remark -->
+                        <ng-container *ngIf="getHoldRemark(seat)">
+                          <strong>Note: </strong><br />
+                          <span>{{ getHoldRemark(seat) }}</span>
+                        </ng-container>
+                      </div>
+                    </li>
+                  </ol>
+                </li>
+              </ol>
+            </div>
+            <div
+              class="SleeperBus"
+              *ngIf="tourdatesDetails.bus_type === 'Sleeper'"
+            >
+              <div class="screen-side">
+                <strong class="select-text">Sleeper Layout :</strong>
+              </div>
+
+              <div class="seat-headers" [ngClass]="getGridClass()">
+                <span *ngFor="let header of headers">{{ header }}</span>
+              </div>
+
+              <ol class="cabin">
+                <li class="row" *ngFor="let row of CombinedSleeperSeats">
+                  <ol class="SleeperBusSeats" type="A">
+                    <li class="SleeperBusSeat" *ngFor="let seat of row">
+                      <ng-container *ngIf="seat !== '--'; else aisle">
+                        <input
+                          type="checkbox"
+                          [id]="seat"
+                          (change)="
+                            onMergedSeatSelected(seat, $event.target.checked)
+                          "
+                          [disabled]="
+                            isMergedSeatBookedOrHeld(seat) ||
+                            isSeatHold(seat) ||
+                            (isSeatLocked(seat) && !isSeatLockedByMe(seat))
+                          "
+                        />
+                        <label
+                          [ngClass]="{
+                            'mismatch-date': checkMergedDateMismatch(seat),
+                            'hold-seat': isSeatHold(seat),
+                            'locked-seat': isSeatLocked(seat)
+                          }"
+                          [for]="seat"
+                          (contextmenu)="onRightClick($event, seat)"
+                        >
+                          {{ seat }}
+                        </label>
+                        <div
+                          class="description-box-sleeper"
+                          *ngIf="canShowSeat(seat)"
+                        >
+                          <ng-container *ngIf="seatBookingInfo[seat]">
+                            <strong>Name: </strong
+                            ><span>{{
+                              seatBookingInfo[seat].passenger_name
+                            }}</span
+                            ><br />
+                            <strong>Gender: </strong
+                            ><span>{{ seatBookingInfo[seat].gender }}</span
+                            ><br />
+                            <strong>Address: </strong
+                            ><span>{{ seatBookingInfo[seat].address }}</span
+                            ><br />
+                            <strong>Tour Date: </strong><br />
+                            <span>{{
+                              seatBookingInfo[seat].tour_date
+                                | date: "dd-MM-yyyy"
+                            }}</span
+                            ><br />
+                            <strong>Receipt No: </strong><br />
+                            <span>{{ seatBookingInfo[seat].receipt_no }}</span
+                            ><br />
+                            <strong>User: </strong
+                            ><span>{{ seatBookingInfo[seat].user }}</span
+                            ><br />
+                            <div
+                              class="editsection"
+                              *ngIf="
+                                seatBookingInfo[seat]?.user_id ===
+                                  loggedUser.id || itsSuperadminRole()
+                              "
+                            >
+                              <a (click)="deleteData(seat)" ngbTooltip="Delete">
+                                <span><i class="fa fa-trash"></i></span>
+                              </a>
+                              <a (click)="getdata(seat)" ngbTooltip="Edit">
+                                <span><i class="fa fa-edit"></i></span>
+                              </a>
+                            </div>
+                          </ng-container>
+                          <ng-container *ngIf="getHoldUserName(seat)">
+                            <strong>Hold by: </strong><br />
+                            <span>{{ getHoldUserName(seat) }}</span
+                            ><br />
+                          </ng-container>
+
+                          <ng-container *ngIf="getHoldRemark(seat)">
+                            <strong>Note: </strong
+                            ><span>{{ getHoldRemark(seat) }}</span>
+                          </ng-container>
+                        </div>
+                      </ng-container>
+
+                      <ng-template #aisle>
+                        <div class="aisle"></div>
+                      </ng-template>
+                    </li>
+                  </ol>
+                </li>
+              </ol>
+            </div>
+
+            <div
+              class="seatSofaBus"
+              *ngIf="tourdatesDetails.bus_type === 'Seat + Sofa'"
+            >
+              <div class="screen-side">
+                <strong class="select-text">Please select a seat :</strong>
+              </div>
+              <div class="screen-side">
+                <strong class="select-text">Lower Deck :</strong>
+              </div>
+              <ol class="cabin">
+                <li class="row" *ngFor="let row of seatChart; let i = index">
+                  <ol class="seatSofas" type="A">
+                    <li class="seatSofa" *ngFor="let seatSofa of row">
+                      <input
+                        type="checkbox"
+                        [id]="seatSofa"
+                        (change)="
+                          onSeatSelected(seatSofa, $event.target.checked)
+                        "
+                        [disabled]="
+                          seatBookingInfo[seatSofa] ||
+                          isSeatHold(seatSofa) ||
+                          (isSeatLocked(seatSofa) &&
+                            !isSeatLockedByMe(seatSofa))
+                        "
+                      />
+                      <label
+                        [ngClass]="{
+                          'mismatch-date': checkDateMismatch(seatSofa),
+                          'hold-seat': isSeatHold(seatSofa),
+                          'locked-seat': isSeatLocked(seatSofa)
+                        }"
+                        [for]="seatSofa"
+                        (contextmenu)="onRightClick($event, seatSofa)"
+                        >{{ seatSofa }}</label
+                      >
+                      <div
+                        class="description-box-sofa"
+                        *ngIf="canShowSeat(seatSofa)"
+                      >
+                        <ng-container *ngIf="seatBookingInfo[seatSofa]">
+                          <strong>Passenger Name: </strong><br />
+                          <span>{{
+                            seatBookingInfo[seatSofa].passenger_name
+                          }}</span
+                          ><br />
+                          <strong>Gender: </strong><br />
+                          <span>{{ seatBookingInfo[seatSofa].gender }}</span
+                          ><br />
+                          <strong>Address: </strong><br />
+                          <span>{{ seatBookingInfo[seatSofa].address }}</span
+                          ><br />
+                          <strong>Tour Date: </strong><br />
+                          <span>{{
+                            seatBookingInfo[seatSofa].tour_date
+                              | date: "dd-MM-yyyy"
+                          }}</span
+                          ><br />
+                          <strong>Receipt No: </strong><br />
+                          <span>{{ seatBookingInfo[seatSofa].receipt_no }}</span
+                          ><br />
+                          <strong>User: </strong><br />
+                          <span>{{ seatBookingInfo[seatSofa].user }}</span
+                          ><br />
+                          <div
+                            class="editsection"
+                            *ngIf="
+                              seatBookingInfo[seatSofa]?.user_id ===
+                                loggedUser.id || itsSuperadminRole()
+                            "
+                          >
+                            <a
+                              (click)="deleteData(seatSofa)"
+                              ngbTooltip="{{ 'Delete' }}"
+                              class="padding-left-15"
+                            >
+                              <span><i class="fa fa-trash"></i></span>
+                            </a>
+                            <a
+                              (click)="getdata(seatSofa)"
+                              ngbTooltip="{{ 'Edit' }}"
+                              style="margin-left: 50px"
+                            >
+                              <span><i class="fa fa-edit"></i></span>
+                            </a>
+                          </div>
+                        </ng-container>
+                        <ng-container *ngIf="getHoldUserName(seatSofa)">
+                          <strong>Hold by: </strong><br />
+                          <span>{{ getHoldUserName(seatSofa) }}</span
+                          ><br />
+                        </ng-container>
+
+                        <!-- Show Hold Remark -->
+                        <ng-container *ngIf="getHoldRemark(seatSofa)">
+                          <strong>Note: </strong><br />
+                          <span>{{ getHoldRemark(seatSofa) }}</span>
+                        </ng-container>
+                      </div>
+                    </li>
+                  </ol>
+                </li>
+              </ol>
+            </div>
+            <div
+              class="seatSofaBus"
+              *ngIf="tourdatesDetails.upper_deck_bus_type === 'Seat + Sofa'"
+            >
+              <div class="screen-side">
+                <strong class="select-text">Upper Deck :</strong>
+              </div>
+              <ol class="cabin">
+                <li
+                  class="row"
+                  *ngFor="let row of upperdeckseatChart; let i = index"
+                >
+                  <ol class="seatSofas" type="A">
+                    <li class="seatSofa" *ngFor="let seatSofa of row">
+                      <input
+                        type="checkbox"
+                        [id]="seatSofa"
+                        (change)="
+                          onSeatSelected(seatSofa, $event.target.checked)
+                        "
+                        [disabled]="
+                          seatBookingInfo[seatSofa] ||
+                          isSeatHold(seatSofa) ||
+                          (isSeatLocked(seatSofa) &&
+                            !isSeatLockedByMe(seatSofa))
+                        "
+                      />
+                      <label
+                        [ngClass]="{
+                          'mismatch-date': checkDateMismatch(seatSofa),
+                          'hold-seat': isSeatHold(seatSofa),
+                          'locked-seat': isSeatLocked(seatSofa)
+                        }"
+                        [for]="seatSofa"
+                        (contextmenu)="onRightClick($event, seatSofa)"
+                        >{{ seatSofa }}</label
+                      >
+                      <div
+                        class="description-box-sofa"
+                        *ngIf="canShowSeat(seatSofa)"
+                      >
+                        <ng-container *ngIf="seatBookingInfo[seatSofa]">
+                          <strong>Passenger Name: </strong><br />
+                          <span>{{
+                            seatBookingInfo[seatSofa].passenger_name
+                          }}</span
+                          ><br />
+                          <strong>Gender: </strong><br />
+                          <span>{{ seatBookingInfo[seatSofa].gender }}</span
+                          ><br />
+                          <strong>Address: </strong><br />
+                          <span>{{ seatBookingInfo[seatSofa].address }}</span
+                          ><br />
+                          <strong>Tour Date: </strong><br />
+                          <span>{{
+                            seatBookingInfo[seatSofa].tour_date
+                              | date: "dd-MM-yyyy"
+                          }}</span
+                          ><br />
+                          <strong>Receipt No: </strong><br />
+                          <span>{{ seatBookingInfo[seatSofa].receipt_no }}</span
+                          ><br />
+                          <strong>User: </strong><br />
+                          <span>{{ seatBookingInfo[seatSofa].user }}</span
+                          ><br />
+                          <div
+                            class="editsection"
+                            *ngIf="
+                              seatBookingInfo[seatSofa]?.user_id ===
+                                loggedUser.id || itsSuperadminRole()
+                            "
+                          >
+                            <a
+                              (click)="deleteData(seatSofa)"
+                              ngbTooltip="{{ 'Delete' }}"
+                              class="padding-left-15"
+                            >
+                              <span><i class="fa fa-trash"></i></span>
+                            </a>
+                            <a
+                              (click)="getdata(seatSofa)"
+                              ngbTooltip="{{ 'Edit' }}"
+                              style="margin-left: 50px"
+                            >
+                              <span><i class="fa fa-edit"></i></span>
+                            </a>
+                          </div>
+                        </ng-container>
+                        <ng-container *ngIf="getHoldUserName(seatSofa)">
+                          <strong>Hold by: </strong><br />
+                          <span>{{ getHoldUserName(seatSofa) }}</span
+                          ><br />
+                        </ng-container>
+
+                        <!-- Show Hold Remark -->
+                        <ng-container *ngIf="getHoldRemark(seatSofa)">
+                          <strong>Note: </strong><br />
+                          <span>{{ getHoldRemark(seatSofa) }}</span>
+                        </ng-container>
+                      </div>
+                    </li>
+                  </ol>
+                </li>
+              </ol>
+            </div>
+            <div
+              class="context-menu"
+              *ngIf="
+                contextMenuVisible &&
+                (isSuperAdmin() ||
+                  (isBranch() && !seatBookingInfo[contextSeat]))
+              "
+              [ngStyle]="{
+                top: contextMenuPosition.y,
+                left: contextMenuPosition.x
+              }"
+            >
+              <ul>
+                <!-- Show Hold if seat is not held -->
+                <li
+                  *ngIf="!isSeatHold(contextSeat)"
+                  (click)="holdSeat(contextSeat)"
+                >
+                  Hold Seat
+                </li>
+
+                <!-- Show Release if seat is held -->
+                <li
+                  *ngIf="isSeatHold(contextSeat)"
+                  (click)="releaseSeat(contextSeat)"
+                >
+                  Release Seat
+                </li>
+
+                <div class="separator"></div>
+              </ul>
+            </div>
+            <form
+              [formGroup]="addBookingForm"
+              (ngSubmit)="addBooking()"
+              *ngIf="selectedSeats.length > 0"
+            >
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label>Booking Date*</label>
+                    <input
+                      type="date"
+                      formControlName="booking_date_data"
+                      class="form-control"
+                      placeholder="Booking Date"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.booking_date_data?.errors
+                      }"
+                    />
+                    <div *ngIf="submitted && f.booking_date_data?.errors">
+                      <span
+                        class="text-error"
+                        *ngIf="f.booking_date_data.errors.required"
+                        >Booking Date is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label>Tour Date*</label>
+                    <input
+                      type="date"
+                      formControlName="tour_date_data"
+                      class="form-control"
+                      placeholder="Tour Date"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.tour_date_data.errors
+                      }"
+                    />
+                    <div *ngIf="submitted && f.tour_date_data.errors">
+                      <span
+                        class="text-error"
+                        *ngIf="f.tour_date_data.errors.required"
+                        >Tour Date is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="row"
+                style="border: 1px solid #cfcf; padding: 10px; margin: 10px 0"
+              >
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label>Name</label>
+                    <ng-select
+                      [items]="clientsData"
+                      bindValue="name"
+                      bindLabel="name"
+                      placeholder="Name"
+                      (change)="onClientSelect($event)"
+                      formControlName="booking_person_name"
+                      [searchable]="true"
+                      [addTag]="true"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.booking_person_name.errors
+                      }"
+                    >
+                    </ng-select>
+                    <!-- <input
+                      type="text"
+                      formControlName="booking_person_name"
+                      class="form-control"
+                      placeholder="Name"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.booking_person_name.errors
+                      }"
+                    /> -->
+                    <div
+                      *ngIf="
+                        submitted && f.booking_person_name.errors && !isAgent()
+                      "
+                    >
+                      <span
+                        class="text-error"
+                        *ngIf="f.booking_person_name.errors.required"
+                        >Name is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label>Mobile No</label>
+                    <input
+                      type="text"
+                      mask="0000000000"
+                      formControlName="booking_person_mno"
+                      class="form-control"
+                      placeholder="Mobile No"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.booking_person_mno.errors
+                      }"
+                    />
+                    <div
+                      *ngIf="
+                        submitted && f.booking_person_mno.errors && !isAgent()
+                      "
+                    >
+                      <span
+                        class="text-error"
+                        *ngIf="f.booking_person_mno.errors.required"
+                        >Mobile No is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label>Mobile No 2</label>
+                    <input
+                      type="text"
+                      mask="0000000000"
+                      formControlName="booking_person_mno_2"
+                      class="form-control"
+                      placeholder="Mobile No 2"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.booking_person_mno_2.errors
+                      }"
+                    />
+                    <div *ngIf="submitted && f.booking_person_mno_2.errors">
+                      <span
+                        class="text-error"
+                        *ngIf="f.booking_person_mno_2.errors.required"
+                        >Mobile No 2 is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label>Email</label>
+                    <input
+                      type="text"
+                      formControlName="booking_person_email"
+                      class="form-control"
+                      placeholder="Email"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.booking_person_email.errors
+                      }"
+                    />
+                    <div *ngIf="submitted && f.booking_person_email.errors">
+                      <span
+                        class="text-error"
+                        *ngIf="f.booking_person_email.errors.email"
+                        >Email must be a valid email address</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label>Address</label>
+                    <input
+                      type="text"
+                      formControlName="booking_person_address"
+                      class="form-control"
+                      placeholder="Address"
+                      [ngClass]="{
+                        'is-invalid':
+                          submitted && f.booking_person_address.errors
+                      }"
+                    />
+                    <div *ngIf="submitted && f.booking_person_address.errors">
+                      <span
+                        class="text-error"
+                        *ngIf="f.booking_person_address.errors.required"
+                        >Address is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6 checkDiv">
+                  <div class="form-group cBox">
+                    <label>Is This Passenger?</label>
+                    <input
+                      type="checkbox"
+                      formControlName="is_passenger"
+                      (change)="onchecked($event.target.checked)"
+                      class="form-control"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div formArrayName="PassengerDetail">
+                <div
+                  *ngFor="
+                    let m of addBookingForm.get('PassengerDetail')['controls'];
+                    let i = index
+                  "
+                  [formGroupName]="i"
+                >
+                  <div
+                    class="row"
+                    style="
+                      border: 1px solid #cfcf;
+                      padding: 10px;
+                      margin: 10px 0;
+                    "
+                  >
+                    <div class="col-md-3">
+                      <div class="form-group">
+                        <label>Seat No</label>
+                        <input
+                          type="text"
+                          disabled
+                          formControlName="seat_no"
+                          class="form-control"
+                          placeholder="Seat-No"
+                        />
+                      </div>
+                    </div>
+                    <div class="col-md-3">
+                      <div class="form-group">
+                        <label>Passenger Name</label>
+                        <input
+                          type="text"
+                          formControlName="Passenger_name"
+                          class="form-control"
+                          placeholder="Passenger Name"
+                        />
+                        <div
+                          *ngIf="submitted && m.get('Passenger_name')?.errors"
+                        >
+                          <span
+                            class="text-error"
+                            *ngIf="m.get('Passenger_name')?.errors?.required"
+                          >
+                            Passenger Name is required
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-3">
+                      <div class="form-group">
+                        <label>Gender</label>
+                        <ng-select
+                          [items]="GenderData"
+                          bindLabel="name"
+                          bindValue="name"
+                          placeholder="Select Gender"
+                          formControlName="gender"
+                        >
+                        </ng-select>
+                      </div>
+                    </div>
+                    <div class="col-md-3">
+                      <div class="form-group">
+                        <label>Age</label>
+                        <input
+                          type="text"
+                          formControlName="age"
+                          class="form-control"
+                          placeholder="Age"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div formArrayName="booking_extra_child">
+                <div
+                  *ngFor="
+                    let child of bookingExtraChildArray.controls;
+                    let i = index
+                  "
+                  [formGroupName]="i"
+                >
+                  <div
+                    class="row"
+                    style="
+                      border: 1px solid #cfcf;
+                      padding: 10px;
+                      margin: 10px 0;
+                    "
+                  >
+                    <div class="col-md-3">
+                      <div class="form-group">
+                        <label>Child Name</label>
+                        <input
+                          type="text"
+                          formControlName="child_name"
+                          class="form-control"
+                          placeholder="Child Name"
+                        />
+                        <div
+                          *ngIf="submitted && child.get('child_name').errors"
+                        >
+                          <span
+                            class="text-error"
+                            *ngIf="child.get('child_name').errors.required"
+                            >Child Name is required</span
+                          >
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-md-3">
+                      <div class="form-group">
+                        <label>Gender</label>
+                        <ng-select
+                          [items]="GenderData"
+                          bindLabel="name"
+                          bindValue="name"
+                          placeholder="Select Gender"
+                          formControlName="gender"
+                        >
+                        </ng-select>
+                      </div>
+                    </div>
+
+                    <div class="col-md-3">
+                      <div class="form-group">
+                        <label>Age</label>
+                        <input
+                          type="text"
+                          formControlName="age"
+                          class="form-control"
+                          placeholder="Age"
+                        />
+                      </div>
+                    </div>
+
+                    <div class="col-md-3 d-flex align-items-center">
+                      <button
+                        type="button"
+                        class="btn btn-danger"
+                        (click)="removeChild(i)"
+                      >
+                        Remove
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Add child button -->
+                <div class="mt-2 text-right">
+                  <button
+                    type="button"
+                    class="btn btn-primary"
+                    (click)="addChild()"
+                  >
+                    Add Child
+                  </button>
+                </div>
+              </div>
+
+              <div formArrayName="booking_pricing_details">
+                <div
+                  *ngFor="
+                    let pricingItem of addBookingForm.get(
+                      'booking_pricing_details'
+                    )['controls'];
+                    let j = index
+                  "
+                  [formGroupName]="j"
+                  class="row"
+                  style="border: 1px solid #cfcf; padding: 10px; margin: 10px 0"
+                >
+                  <div class="col-md-5">
+                    <div class="form-group">
+                      <label>Pricing Type</label>
+                      <input
+                        type="text"
+                        [value]="pricingItem.get('name').value"
+                        disabled
+                        class="form-control"
+                      />
+                      <input type="hidden" formControlName="pricing_type_id" />
+                    </div>
+                  </div>
+
+                  <div class="col-md-3">
+                    <div class="form-group">
+                      <label>Count</label>
+                      <input
+                        type="text"
+                        formControlName="quantity"
+                        class="form-control"
+                        placeholder="Count"
+                        min="0"
+                        oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="col-md-3">
+                    <div class="form-group">
+                      <label>Price</label>
+                      <input
+                        type="text"
+                        formControlName="price"
+                        [placeholder]="
+                          isDateInRange(
+                            pricingItem.get('pricing_type_id').value
+                          ) || 'Price'
+                        "
+                        class="form-control"
+                        placeholder="Price"
+                        min="0"
+                        oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="col-md-1">
+                    <div class="form-group">
+                      <label>Total</label>
+                      <p>
+                        {{ pricingItem.get("total").value }}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>Boarding Place</label>
+                    <input
+                      type="text"
+                      formControlName="boarding_place"
+                      class="form-control"
+                      placeholder="Boarding Place"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>Boarding Date</label>
+                    <input
+                      type="date"
+                      formControlName="boarding_date"
+                      class="form-control"
+                      placeholder="Boarding Date"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>Boarding Time</label>
+                    <input
+                      type="time"
+                      formControlName="boarding_time"
+                      class="form-control"
+                      placeholder="Boarding Time"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>Total Room</label>
+                    <input
+                      type="text"
+                      formControlName="total_room"
+                      class="form-control"
+                      placeholder="Total Room"
+                      min="0"
+                      oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>Total Extra Bed</label>
+                    <input
+                      type="text"
+                      formControlName="total_extra_bed"
+                      class="form-control"
+                      placeholder="Total Extra Bed"
+                      min="0"
+                      oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>Total Amount</label>
+                    <input
+                      type="text"
+                      formControlName="total_amount"
+                      class="form-control"
+                      placeholder="Total Amount"
+                      min="0"
+                      oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                      readonly
+                    />
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>GST Rate</label>
+                    <input
+                      type="text"
+                      formControlName="gst_rate"
+                      class="form-control"
+                      placeholder="GST Rate"
+                      min="0"
+                      oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>GST</label>
+                    <input
+                      type="text"
+                      formControlName="gst"
+                      class="form-control"
+                      min="0"
+                      oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                      placeholder="GST"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>Discount</label>
+                    <input
+                      type="text"
+                      formControlName="discount"
+                      class="form-control"
+                      min="0"
+                      oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                      placeholder="Discount"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>Commission</label>
+                    <input
+                      type="text"
+                      formControlName="commission"
+                      class="form-control"
+                      min="0"
+                      oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                      placeholder="Commission"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>Extra</label>
+                    <input
+                      type="text"
+                      formControlName="extra"
+                      class="form-control"
+                      min="0"
+                      oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                      placeholder="Extra"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>Grand Total</label>
+                    <input
+                      type="text"
+                      readonly
+                      formControlName="grand_total"
+                      class="form-control"
+                      min="0"
+                      oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                      placeholder="Grand Total"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>Payment Mode</label>
+                    <ng-select
+                      [items]="PaymentModeData"
+                      bindLabel="name"
+                      bindValue="name"
+                      placeholder="Select Payment Mode"
+                      formControlName="payment_mode"
+                    >
+                    </ng-select>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>Advance Amount</label>
+                    <input
+                      type="text"
+                      formControlName="advance_amount"
+                      class="form-control"
+                      [readonly]="isEditMode"
+                      min="0"
+                      oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                      placeholder="Advance Amount"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>Balance Amount</label>
+                    <input
+                      type="text"
+                      readonly
+                      formControlName="balance_amount"
+                      class="form-control"
+                      min="0"
+                      oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                      placeholder="Balance Amount"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div
+                  class="col-md-4"
+                  *ngIf="loggedUser.roles[0].name === 'Agent'"
+                >
+                  <div class="form-group">
+                    <label>Agent Name</label>
+                    <input
+                      type="text"
+                      formControlName="agent_name"
+                      class="form-control"
+                      placeholder="Agent Name"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-8">
+                  <div class="form-group">
+                    <label>Remark</label>
+                    <textarea
+                      formControlName="remark"
+                      class="form-control"
+                      rows="3"
+                      placeholder="Enter remark here"
+                    ></textarea>
+                  </div>
+                </div>
+              </div>
+              <div class="row text-left">
+                <div class="col-sm-12">
+                  <p style="font-weight: bold; margin-top: 20px">
+                    Note : Required fields are specified with an asterisk (*)
+                  </p>
+                </div>
+              </div>
+              <div class="submitdiv row">
+                <div class="col-md-12 text-center">
+                  <a
+                    [routerLink]="['/tour/booking/', tourdatesDetails.tour_id]"
+                    class="btn btn-outline-secondary btn-custom-size-128"
+                    ><span
+                      ><!-- <i class="fa fa-times"></i> -->
+                      {{ "Cancel" | translate }}</span
+                    ></a
+                  >
+
+                  <button
+                    type="submit"
+                    class="btn btn-info btn-raised btn-custom-size-128 margin-left-10"
+                  >
+                    {{ "Book" | translate }}
+                  </button>
+                </div>
+              </div>
+              <div class="clearfix"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

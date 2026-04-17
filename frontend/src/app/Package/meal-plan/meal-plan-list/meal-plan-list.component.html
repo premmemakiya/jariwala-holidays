@@ -1,0 +1,99 @@
+<section class="ListSec">
+  <div class="row text-left">
+    <div class="col-6">
+      <div class="content-header">{{ "Meal Plan" | translate }}</div>
+    </div>
+    <div class="col-md-6">
+      <div class="content-header">
+        <a
+          *ngIf="
+            loggedUser &&
+            loggedUser.permission.indexOf('meal_plan-create') != -1
+          "
+          [routerLink]="['/meal-plan/create']"
+          class="btn btn-info btn-raised btn-custom-size-200 mr-1 pull-right margin-bottom-0"
+          ><span
+            ><i class="fa fa-plus"></i> {{ "Add Meal Plan" | translate }}</span
+          ></a
+        >
+      </div>
+    </div>
+  </div>
+</section>
+<section class="ListSec">
+  <div class="row text-left">
+    <div class="col-sm-12">
+      <div class="card">
+        <div class="card-content">
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-4">
+                <div class="form-group">
+                  <input
+                    type="text"
+                    name="search"
+                    class="form-control"
+                    placeholder="Search"
+                    [(ngModel)]="searchItem"
+                    (input)="changedSearchItem()"
+                    autocomplete="off"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table
+                class="table table-striped"
+                datatable
+                [dtOptions]="dtOptions"
+                *ngIf="showTable"
+              >
+                <thead>
+                  <tr>
+                    <th>{{ "Meal Plan" | translate }}</th>
+                    <th>{{ "Action" | translate }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let meal_plan of meal_plan">
+                    <td>{{ meal_plan.meal_plan }}</td>
+                    <td>
+                      <a
+                        *ngIf="
+                          loggedUser &&
+                          loggedUser.permission.indexOf('meal_plan-edit') != -1
+                        "
+                        [routerLink]="[
+                          '/meal-plan/edit/',
+                          meal_plan.meal_plan_id
+                        ]"
+                        placement="left"
+                        ngbTooltip="{{ 'Edit' | translate }}"
+                        ><span><i class="fa fa-edit"></i></span
+                      ></a>
+
+                      <a
+                        *ngIf="
+                          loggedUser &&
+                          loggedUser.permission.indexOf('meal_plan-delete') !=
+                            -1
+                        "
+                        class="padding-left-10"
+                        (click)="deleteMealPlan(meal_plan.meal_plan_id)"
+                        href="javascript:void(0)"
+                        placement="left"
+                        ngbTooltip="{{ 'Delete' | translate }}"
+                        ><span><i class="fa fa-trash"></i></span
+                      ></a>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

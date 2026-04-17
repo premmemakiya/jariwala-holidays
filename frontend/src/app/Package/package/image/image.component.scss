@@ -1,0 +1,36 @@
+.formBox {
+  margin: 0 auto;
+}
+.mainBox {
+  margin-top: 60px;
+}
+input:focus,
+select:focus,
+input[type="checkbox"]:focus {
+  border-color: #de0000;
+}
+.custom-control-input:checked ~ .custom-control-label::before {
+  color: #fff;
+  border-color: #de0000;
+  background-color: #de0000;
+}
+.divCheck {
+  align-items: center;
+  gap: 15px;
+}
+.form-group {
+  padding: 20px;
+  align-items: center;
+}
+.form-group label {
+  width: 25%;
+}
+.form-group .inputDiv {
+  width: 75%;
+}
+.text-error {
+  font-size: 13px;
+}
+.toast-container {
+  font-weight: 400;
+}

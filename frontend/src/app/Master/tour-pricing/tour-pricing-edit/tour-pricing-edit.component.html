@@ -1,0 +1,124 @@
+<section>
+  <div class="row text-left">
+    <div class="col-md-6">
+      <div class="content-header">{{ "Edit Tour Pricing" | translate }}</div>
+    </div>
+    <div class="col-md-6">
+      <div class="content-header">
+        <a
+          [routerLink]="['/tour-pricing/list']"
+          class="btn btn-outline-secondary btn-custom-size-128 mr-1 pull-right margin-bottom-0"
+          ><span
+            ><!-- <i class="fa fa-times"></i> -->
+            {{ "Cancel" | translate }}</span
+          ></a
+        >
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="row text-left">
+    <div class="col-sm-12">
+      <div class="card">
+        <div class="card-content">
+          <div class="card-body" *ngIf="loggedUser">
+            <form
+              [formGroup]="editTourpricingForm"
+              (ngSubmit)="updateTourpricing()"
+            >
+              <h4 class="form-section">
+                <i class="ft-home"></i> {{ "Tour Pricing Info" | translate }}
+              </h4>
+
+              <div class="row">
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Tour</label>
+                    <ng-select
+                      [items]="TourData"
+                      bindLabel="tour_name"
+                      bindValue="tour_id"
+                      placeholder="Select Tour"
+                      formControlName="tour_id"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.tour_id.errors
+                      }"
+                    >
+                    </ng-select>
+                    <div *ngIf="submitted && f.tour_id.errors">
+                      <span class="text-error" *ngIf="f.tour_id.errors.required"
+                        >Tour is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Pricing Type</label>
+                    <ng-select
+                      [items]="PricingTypeData"
+                      bindLabel="name"
+                      bindValue="pricing_type_id"
+                      placeholder="Select Pricing Type"
+                      formControlName="pricing_type_id"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.pricing_type_id.errors
+                      }"
+                    >
+                    </ng-select>
+                    <div *ngIf="submitted && f.pricing_type_id.errors">
+                      <span
+                        class="text-error"
+                        *ngIf="f.pricing_type_id.errors.required"
+                        >Pricing Type is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Price</label>
+                    <input
+                      type="text"
+                      formControlName="price"
+                      class="form-control"
+                      placeholder="Price"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.price.errors
+                      }"
+                    />
+                    <div *ngIf="submitted && f.price.errors">
+                      <span class="text-error" *ngIf="f.price.errors.required"
+                        >Price is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-12 text-center">
+                  <a
+                    [routerLink]="['/tour-pricing/list']"
+                    class="btn btn-outline-secondary btn-custom-size-128"
+                    ><span
+                      ><!-- <i class="fa fa-times"></i> -->
+                      {{ "Cancel" | translate }}</span
+                    ></a
+                  >
+                  <button
+                    type="submit"
+                    class="btn btn-info btn-raised btn-custom-size-128 margin-left-10"
+                  >
+                    {{ "Update" | translate }}
+                  </button>
+                </div>
+              </div>
+              <div class="clearfix"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

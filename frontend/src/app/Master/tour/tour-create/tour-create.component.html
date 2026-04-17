@@ -1,0 +1,214 @@
+<section>
+  <div class="row text-left">
+    <div class="col-md-6">
+      <div class="content-header">{{ "Add Tour" | translate }}</div>
+    </div>
+    <div class="col-md-6">
+      <div class="content-header">
+        <a
+          [routerLink]="['/tour/list']"
+          class="btn btn-outline-secondary btn-custom-size-128 mr-1 pull-right margin-bottom-0"
+          ><span
+            ><!-- <i class="fa fa-times"></i> -->
+            {{ "Cancel" | translate }}</span
+          ></a
+        >
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="row text-left">
+    <div class="col-sm-12">
+      <div class="card">
+        <div class="card-content">
+          <div class="card-body" *ngIf="loggedUser">
+            <form [formGroup]="addTourForm" (ngSubmit)="addTour()">
+              <h4 class="form-section">
+                <i class="ft-home"></i> {{ "Tour Info" | translate }}
+              </h4>
+
+              <div class="row">
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Tour No*</label>
+                    <input
+                      type="text"
+                      formControlName="tour_number"
+                      class="form-control"
+                      placeholder="Enter Unique Tour No"
+                    />
+                    <div *ngIf="submitted && f.tour_number.errors">
+                      <span
+                        class="text-error"
+                        *ngIf="f.tour_number.errors.required"
+                        >Tour No is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Tour Name*</label>
+                    <input
+                      type="text"
+                      formControlName="tour_name"
+                      class="form-control"
+                      placeholder="Tour Name"
+                      [ngClass]="{
+                        'is-invalid': submitted && f.tour_name.errors
+                      }"
+                    />
+                    <div *ngIf="submitted && f.tour_name.errors">
+                      <span
+                        class="text-error"
+                        *ngIf="f.tour_name.errors.required"
+                        >Tour name is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Tour Days</label>
+                    <input
+                      type="text"
+                      formControlName="tour_days"
+                      class="form-control"
+                      min="0"
+                      oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                      placeholder="Tour Days"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Status</label>
+                    <ng-select
+                      [items]="statusData"
+                      bindLabel="name"
+                      bindValue="name"
+                      placeholder="Select Tour status"
+                      formControlName="status"
+                    >
+                    </ng-select>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>File Number</label>
+                    <input
+                      type="text"
+                      formControlName="file_number"
+                      class="form-control"
+                      placeholder="File Number"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Tour Instruction</label>
+                    <ng-select
+                      [items]="instructionData"
+                      bindLabel="instruction_name"
+                      bindValue="id"
+                      placeholder="Select Tour Instruction"
+                      formControlName="tour_instruction"
+                    >
+                    </ng-select>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Page Title</label>
+                    <input
+                      type="text"
+                      formControlName="page_title"
+                      class="form-control"
+                      placeholder="Page Title"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Meta Keyword</label>
+                    <input
+                      type="text"
+                      formControlName="meta_keyword"
+                      class="form-control"
+                      placeholder="Meta Keyword"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Meta Description</label>
+                    <input
+                      type="text"
+                      formControlName="meta_description"
+                      class="form-control"
+                      placeholder="Meta Description"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Select Image(Gujrati)</label>
+                    <input
+                      type="file"
+                      formControlName="image_gujrati"
+                      class="form-control"
+                      placeholder="Select Image(Gujrati)"
+                      (change)="fileChangeGujrati($event)"
+                      accept=".jpg, .jpeg, .png"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Select Image(English)</label>
+                    <input
+                      type="file"
+                      formControlName="image_english"
+                      class="form-control"
+                      placeholder="Select Image(English)"
+                      (change)="fileChangeEnglish($event)"
+                      accept=".jpg, .jpeg, .png"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div class="row text-left">
+                <div class="col-sm-12">
+                  <p style="font-weight: bold; margin-top: 20px">
+                    Note : Required fields are specified with an asterisk (*)
+                  </p>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-12 text-center">
+                  <a
+                    [routerLink]="['/tour/list']"
+                    class="btn btn-outline-secondary btn-custom-size-128"
+                    ><span
+                      ><!-- <i class="fa fa-times"></i> -->
+                      {{ "Cancel" | translate }}</span
+                    ></a
+                  >
+                  <button
+                    type="submit"
+                    class="btn btn-info btn-raised btn-custom-size-128 margin-left-10"
+                  >
+                    {{ "Save" | translate }}
+                  </button>
+                </div>
+              </div>
+              <div class="clearfix"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

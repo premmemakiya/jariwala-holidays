@@ -1,0 +1,54 @@
+<section id="receipt-note-create">
+  <div class="row text-left">
+    <div class="col-sm-12">
+      <div class="content-header">{{ "Create Receipt Note" | translate }}</div>
+    </div>
+  </div>
+  <div class="row text-left">
+    <div class="col-sm-12">
+      <div class="card">
+        <div class="card-content">
+          <div class="card-body">
+            <form
+              [formGroup]="addReceiptNoteForm"
+              (ngSubmit)="addReceiptNote()"
+            >
+              <h4 class="form-section">
+                <i class="ft-file-text"></i>
+                {{ "Receipt Note Info" | translate }}
+              </h4>
+
+              <div class="row">
+                <div class="col-md-12">
+                  <div class="form-group">
+                    <label>Receipt Note Detail*</label>
+                    <quill-editor
+                      formControlName="receipt_detail"
+                      [style]="{ height: '200px' }"
+                    ></quill-editor>
+                    <div *ngIf="submitted && f.receipt_detail.errors">
+                      <span
+                        class="text-error"
+                        *ngIf="f.receipt_detail.errors.required"
+                        >Receipt Note Detail is required</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-actions row">
+                <div class="col-md-12 text-center">
+                  <button type="submit" class="btn btn-raised btn-primary">
+                    <i class="fa fa-check-square-o"></i>
+                    {{ "Save" | translate }}
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
