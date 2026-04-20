@@ -1,359 +1,895 @@
-// @import "assets/sass/core/variables/gradient-variables.scss";
+// ─── Jariwala Travel — Dashboard ──────────────────────────────────────────────
 
-// :host ::ng-deep .ct-grid {
-//   stroke-dasharray: 0;
-//   stroke: rgba(0, 0, 0, 0.1);
-// }
-
-// :host ::ng-deep .ct-label {
-//   font-size: 0.9rem;
-// }
-
-// :host ::ng-deep .WidgetlineChart .ct-point {
-//   stroke-width: 0;
-// }
-
-// :host ::ng-deep .WidgetlineChart .ct-line {
-//   stroke: rgba(255, 255, 255, 0.6);
-//   stroke-width: 4px;
-// }
-
-// :host ::ng-deep .WidgetlineChart .ct-grid {
-//   stroke-dasharray: 0;
-//   stroke: transparent !important;
-// }
-
-// :host ::ng-deep .WidgetlineChart .ct-point-regular {
-//   stroke-width: 2px;
-//   fill: transparent;
-//   stroke: transparent !important;
-// }
-
-// :host ::ng-deep .WidgetlineChartshadow {
-//   -webkit-filter: drop-shadow(0px 13px 6px rgba(0, 0, 0, 0.5));
-//   filter: drop-shadow(0px 13px 6px rgba(0, 0, 0, 0.5));
-//   /* Same syntax as box-shadow, except for the spread property */
-// }
-
-// :host ::ng-deep .lineArea .ct-line {
-//   stroke-width: 0;
-// }
-
-// :host ::ng-deep .lineArea .ct-point {
-//   stroke-width: 0;
-// }
-
-// :host ::ng-deep .lineArea .ct-series-a .ct-area {
-//   fill-opacity: 0.7;
-//   fill: url($dashboard1-gradient-path + #gradient1) !important;
-// }
-
-// :host ::ng-deep .lineArea .ct-series-b .ct-area {
-//   fill: url($dashboard1-gradient-path + #gradient) !important;
-//   fill-opacity: 0.9;
-// }
-
-// :host ::ng-deep .lineArea .ct-point-regular {
-//   stroke-width: 2px;
-//   fill: transparent;
-//   stroke: transparent !important;
-// }
-
-// :host ::ng-deep .Stackbarchart .ct-series-a .ct-bar {
-//   stroke: url($dashboard1-gradient-path + #linear) !important;
-// }
-
-// :host ::ng-deep .Stackbarchart .ct-series-b .ct-bar {
-//   stroke: #eeeeee;
-// }
-
-// :host ::ng-deep .shopping-cart i.ft-trash-2 {
-//   cursor: pointer;
-// }
-// :host ::ng-deep .shopping-cart i.ft-trash-2:hover {
-//   color: #f55252;
-// }
-
-// :host ::ng-deep .shopping-cart table td {
-//   vertical-align: middle;
-// }
-
-// :host ::ng-deep .lineArea2 .ct-line {
-//   fill: none;
-//   stroke-width: 2px;
-// }
-
-// :host ::ng-deep .lineArea2 .ct-point-circle {
-//   stroke-width: 2px;
-//   fill: #ffffff;
-// }
-
-// :host ::ng-deep .lineArea2 .ct-series-a .ct-area {
-//   fill: url($dashboard1-gradient-path + #gradient2) !important;
-//   fill-opacity: 0.8;
-// }
-
-// :host ::ng-deep .lineArea2 .ct-series-a .ct-line {
-//   stroke: #60aff0;
-// }
-
-// :host ::ng-deep .lineArea2 .ct-series-a .ct-point-circle {
-//   stroke: #2f8be6;
-// }
-
-// :host ::ng-deep .lineArea2 .ct-series-b .ct-area {
-//   fill: url($dashboard1-gradient-path + #gradient3) !important;
-//   fill-opacity: 0.8;
-// }
-
-// :host ::ng-deep .lineArea2 .ct-series-b .ct-line {
-//   stroke: #6cd975;
-// }
-
-// :host ::ng-deep .lineArea2 .ct-series-b .ct-point-circle {
-//   stroke: #40c057;
-// }
-
-// :host ::ng-deep .lineChart .ct-line {
-//   fill: none;
-//   stroke: #ffffff;
-//   stroke-width: 1px;
-// }
-
-// :host ::ng-deep .lineChart .ct-label {
-//   color: #ffffff;
-// }
-
-// :host ::ng-deep .lineChart .ct-point-circle {
-//   stroke-width: 2px;
-//   fill: #ffffff;
-// }
-
-// :host ::ng-deep .lineChart .ct-series-a .ct-point-circle,
-// .lineChart .ct-series-a .ct-point {
-//   stroke: #ffffff;
-// }
-
-// :host ::ng-deep .lineChartShadow {
-//   -webkit-filter: drop-shadow(0px 25px 8px rgba(0, 0, 0, 0.5));
-//   filter: drop-shadow(0px 25px 8px rgba(0, 0, 0, 0.5));
-//   /* Same syntax as box-shadow, except for the spread property */
-// }
-
-// :host ::ng-deep .BarChart .ct-series-a .ct-bar:nth-of-type(4n + 1) {
-//   stroke: url($dashboard1-gradient-path + #gradient7);
-// }
-
-// :host ::ng-deep .BarChart .ct-series-a .ct-bar:nth-of-type(4n + 2) {
-//   stroke: url($dashboard1-gradient-path + #gradient5);
-// }
-
-// :host ::ng-deep .BarChart .ct-series-a .ct-bar:nth-of-type(4n + 3) {
-//   stroke: url($dashboard1-gradient-path + #gradient6);
-// }
-
-// :host ::ng-deep .BarChart .ct-series-a .ct-bar:nth-of-type(4n + 4) {
-//   stroke: url($dashboard1-gradient-path + #gradient4);
-// }
-
-// :host ::ng-deep .BarChartShadow {
-//   -webkit-filter: drop-shadow(0px 20px 8px rgba(0, 0, 0, 0.3));
-//   filter: drop-shadow(0px 20px 8px rgba(0, 0, 0, 0.3));
-//   /* Same syntax as box-shadow, except for the spread property */
-// }
-
-// :host ::ng-deep .donut .ct-label {
-//   font-size: 20px;
-// }
-
-// :host ::ng-deep .donut .ct-done .ct-slice-donut {
-//   stroke: #40c057;
-//   stroke-width: 24px !important;
-// }
-
-// :host ::ng-deep .donut .ct-progress .ct-slice-donut {
-//   stroke: #f77e17;
-//   stroke-width: 16px !important;
-// }
-
-// :host ::ng-deep .donut .ct-outstanding .ct-slice-donut {
-//   stroke: #de0000;
-//   stroke-width: 8px !important;
-// }
-
-// :host ::ng-deep .donut .ct-started .ct-slice-donut {
-//   stroke: #2f8be6;
-//   stroke-width: 32px !important;
-// }
-
-// Dashboard Table Design
-h2 {
-  margin-bottom: 25px;
+.jt-dashboard {
+  padding: 2rem 2.5rem;
+  background: #f5f6f7;
+  min-height: 100%;
+  font-family: 'Manrope', sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
 }
 
-.card {
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+// ─── Header ───────────────────────────────────────────────────────────────────
+.jt-dash-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
 }
 
-.card-header {
-  font-weight: bold;
-  padding: 15px;
+.jt-headline {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: #2c2f30;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.25rem;
 }
 
-.card-body ul li {
-  padding: 10px;
+.jt-subtext {
+  color: #595c5d;
+  font-size: 0.9375rem;
+  margin: 0;
+}
+
+.jt-live-stats-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: #eff1f2;
+  border-radius: 0.75rem;
+  flex-shrink: 0;
+}
+
+.jt-live-stat { text-align: right; }
+
+.jt-live-stat-label {
+  font-size: 0.625rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  color: #595c5d;
+}
+
+.jt-live-stat-value {
+  font-size: 1.25rem;
+  font-weight: 800;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+
+  &.primary   { color: #b5161e; }
+  &.secondary { color: #006666; }
+  &.tertiary  { color: #874e00; }
+}
+
+.jt-stat-sep {
+  width: 2px;
+  height: 2.5rem;
+  background: rgba(171, 173, 174, 0.25);
+}
+
+// ─── Quick Actions ─────────────────────────────────────────────────────────────
+.jt-quick-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.jt-quick-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  background: #ffffff;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  text-decoration: none !important;
+  color: #2c2f30 !important;
+  transition: transform 0.2s, box-shadow 0.2s;
+  gap: 1rem;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+
+    .jt-quick-arrow { transform: translateX(3px); }
+  }
+}
+
+.jt-quick-icon-wrap {
+  width: 48px;
+  height: 48px;
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  i { font-size: 1.25rem; }
+
+  &.primary-bg-soft {
+    background: rgba(181, 22, 30, 0.1);
+    i { color: #b5161e; }
+  }
+  &.secondary-bg-soft {
+    background: rgba(0, 102, 102, 0.1);
+    i { color: #006666; }
+  }
+  &.tertiary-bg-soft {
+    background: rgba(135, 78, 0, 0.1);
+    i { color: #874e00; }
+  }
+  &.quaternary-bg-soft {
+    background: rgba(63, 94, 168, 0.1);
+    i { color: #3f5ea8; }
+  }
+  &.quinary-bg-soft {
+    background: rgba(30, 130, 76, 0.1);
+    i { color: #1e824c; }
+  }
+  &.senary-bg-soft {
+    background: rgba(100, 42, 130, 0.1);
+    i { color: #642a82; }
+  }
+}
+
+.jt-quick-card:hover .primary-bg-soft    { background: #b5161e;  i { color: #fff; } }
+.jt-quick-card:hover .secondary-bg-soft  { background: #006666;  i { color: #fff; } }
+.jt-quick-card:hover .tertiary-bg-soft   { background: #874e00;  i { color: #fff; } }
+.jt-quick-card:hover .quaternary-bg-soft { background: #3f5ea8;  i { color: #fff; } }
+.jt-quick-card:hover .quinary-bg-soft    { background: #1e824c;  i { color: #fff; } }
+.jt-quick-card:hover .senary-bg-soft     { background: #642a82;  i { color: #fff; } }
+
+.jt-quick-label {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.jt-quick-title {
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: #2c2f30;
+}
+
+.jt-quick-sub {
+  font-size: 0.75rem;
+  color: #595c5d;
+}
+
+.jt-quick-arrow {
+  color: #abadae;
+  font-size: 1.1rem;
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+
+// ─── Bento Grid ───────────────────────────────────────────────────────────────
+.jt-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-auto-rows: auto;
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.jt-bento-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.jt-bento-stat-val {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 900;
+  &.primary   { color: #b5161e; }
+  &.secondary { color: #006666; }
+}
+
+.jt-bento-stat-label {
+  font-size: 0.7rem;
+  color: #595c5d;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.jt-bento-stats-row {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 1rem;
+}
+
+// Hero Card
+.jt-bento-hero {
+  grid-column: span 8;
+  position: relative;
+  background: linear-gradient(135deg, #1a1a2e 0%, #2d1b4e 50%, #1a3a2e 100%);
+  border-radius: 0.875rem;
+  height: 400px;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 50%, rgba(181, 22, 30, 0.35) 0%, transparent 60%),
+      radial-gradient(ellipse at 70% 80%, rgba(0, 102, 102, 0.3) 0%, transparent 50%);
+    z-index: 0;
+  }
+}
+
+.jt-hero-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.2) 50%, transparent 100%);
+  z-index: 1;
+}
+
+.jt-hero-body {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.75rem;
+
+  h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+
+  p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9375rem;
+    max-width: 400px;
+    margin: 0;
+    line-height: 1.6;
+  }
+}
+
+.jt-pill {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.625rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  width: fit-content;
+
+  &.secondary {
+    background: #006666;
+    color: #bbfffe;
+  }
+
+  &.primary {
+    background: #b5161e;
+    color: #ffefed;
+  }
+}
+
+.jt-btn-white {
+  display: inline-block;
+  background: #fff;
+  color: #2c2f30 !important;
+  padding: 0.7rem 2rem;
+  border-radius: 9999px;
+  font-weight: 700;
+  font-size: 0.875rem;
+  text-decoration: none !important;
+  width: fit-content;
+  transition: background 0.15s, color 0.15s;
+
+  &:hover {
+    background: #b5161e;
+    color: #fff !important;
+  }
+}
+
+// Enquiry Card
+.jt-bento-enquiry {
+  grid-column: span 3;
+  background: #ff9800;
+  border-radius: 0.875rem;
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-height: 200px;
+  position: relative;
+  overflow: hidden;
+  border-left: 4px solid rgba(255, 255, 255, 0.4);
+
+  &::before {
+    content: '';
+    position: absolute;
+    right: -2rem;
+    top: -2rem;
+    width: 8rem;
+    height: 8rem;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+    filter: blur(24px);
+  }
+
+  h3 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #271300;
+    margin: 0;
+  }
+
+  p {
+    font-size: 0.875rem;
+    color: rgba(39, 19, 0, 0.7);
+    margin: 0;
+  }
+}
+
+.jt-enquiry-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.jt-enquiry-icon-wrap {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(39, 19, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  i {
+    font-size: 1.25rem;
+    color: #271300;
+  }
+}
+
+.jt-enquiry-count {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.75rem;
+  font-weight: 900;
+  color: #271300;
+}
+
+.jt-enquiry-preview {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: rgba(255, 255, 255, 0.4);
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  backdrop-filter: blur(4px);
+  align-self: auto;
+  margin-top: 0;
+  
+}
+
+.jt-mini-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #874e00;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.jt-enquiry-preview-text {
+  .jt-enq-name {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: #271300;
+    margin: 0;
+  }
+  .jt-enq-time {
+    font-size: 0.7rem;
+    color: rgba(39, 19, 0, 0.65);
+    margin: 0;
+  }
+}
+
+.jt-btn-outline-tertiary {
+  display: block;
+  text-align: center;
+  padding: 0.65rem;
+  border: 1px solid rgba(39, 19, 0, 0.25);
+  border-radius: 0.75rem;
+  color: #271300 !important;
+  font-weight: 700;
+  font-size: 0.875rem;
+  text-decoration: none !important;
+  transition: background 0.15s;
+  margin-top: 0;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.25);
+  }
+}
+
+// Bento cards — single row of 4
+.jt-bento-tours {
+  grid-column: span 3;
+  background: #eff1f2;
+  border-radius: 0.875rem;
+  padding: 1.5rem;
+  border-left: 4px solid #b5161e;
+  display: flex;
+  flex-direction: column;
+  min-height: 220px;
+
+  h3 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #2c2f30;
+    margin: 0 0 0.4rem;
+  }
+
+  p {
+    font-size: 0.8125rem;
+    color: #595c5d;
+    margin: 0 0 1rem;
+  }
+}
+
+.jt-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.jt-chip {
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+
+  &.primary {
+    background: rgba(181, 22, 30, 0.1);
+    color: #b5161e;
+  }
+}
+
+.jt-text-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  font-size: 0.875rem;
+  text-decoration: none !important;
+  transition: transform 0.15s;
+  margin-top: auto;
+
+  i { font-size: 0.9rem; }
+
+  &:hover { transform: translateX(3px); }
+
+  &.primary { color: #b5161e !important; }
+  &.dark    { color: #2c2f30 !important; }
+}
+
+.jt-bento-packages {
+  grid-column: span 3;
+  background: #8dedec;
+  border-radius: 0.875rem;
+  padding: 1.5rem;
+  border-left: 4px solid #006666;
+  display: flex;
+  flex-direction: column;
+  min-height: 220px;
+}
+
+.jt-packages-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.75rem;
+
+  h3 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #005858;
+    margin: 0;
+  }
+}
+
+.jt-pkg-star {
+  color: #006666;
   font-size: 1.1rem;
 }
 
-.status {
-  margin-bottom: 10px;
-  text-align: end;
-}
-.lead-list .lead-card {
-  background-color: #f9f9f9;
-  margin-bottom: 10px;
-  padding: 15px;
-  border-radius: 5px;
-  border: 1px solid #bababa;
-}
-
-.activity-table thead {
-  background: #e4ecfe;
-  color: black;
-}
-
-.notification-wrapper {
-  position: relative;
-  cursor: pointer;
-}
-
-.notification-icon {
-  font-size: 24px;
-  color: #333;
-  position: relative;
-}
-
-.notification-icon .badge {
-  position: absolute;
-  top: -5px;
-  right: -5px;
-  font-size: 12px;
-  padding: 0.4em;
-}
-
-.notification-list {
-  position: absolute;
-  top: 100%;
-  right: 0;
-  background: white;
-  border: 1px solid #ddd;
-  z-index: 1000;
-  width: 300px;
-  max-height: 400px;
-  overflow-y: auto;
-}
-
-.notification-list li {
+.jt-packages-image-wrap {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 0.5rem;
   display: flex;
   align-items: center;
-  padding: 10px;
-  border-bottom: 1px solid #ddd;
+  justify-content: center;
+  margin-bottom: 1rem;
+  min-height: 80px;
+  background-image: linear-gradient(135deg, rgba(0, 102, 102, 0.15) 0%, rgba(127, 222, 222, 0.3) 100%);
 }
-.notification-actions {
+
+.jt-packages-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #005858;
+  background: rgba(255, 255, 255, 0.75);
+  padding: 0.4rem 1rem;
+  border-radius: 9999px;
+  backdrop-filter: blur(4px);
+}
+
+.jt-btn-secondary {
+  display: block;
+  background: #006666;
+  color: #fff !important;
+  padding: 0.65rem 1rem;
+  border-radius: 0.75rem;
+  font-weight: 700;
+  font-size: 0.875rem;
+  text-align: center;
+  text-decoration: none !important;
+  transition: filter 0.15s;
+
+  &:hover { filter: brightness(1.1); }
+}
+
+.jt-full-width { width: 100%; }
+
+.jt-bento-reports {
+  grid-column: span 3;
+  background: #ffffff;
+  border-radius: 0.875rem;
+  padding: 1.5rem;
+  border-left: 4px solid #abadae;
   display: flex;
-  gap: 5px;
+  flex-direction: column;
+  min-height: 200px;
+
+  h3 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #2c2f30;
+    margin: 0 0 0.3rem;
+  }
+
+  p {
+    font-size: 0.8125rem;
+    color: #595c5d;
+    margin: 0 0 1rem;
+  }
 }
-.notification-actions i {
-  font-size: 18px;
+
+.jt-progress-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.jt-progress-track {
+  height: 8px;
+  background: #e0e3e4;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.jt-progress-bar {
+  height: 100%;
+  width: 75%;
+  background: #b5161e;
+  border-radius: 9999px;
+}
+
+.jt-progress-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  font-weight: 700;
+
+  .primary { color: #b5161e; }
+}
+
+// ─── Lists Section ────────────────────────────────────────────────────────────
+.jt-lists-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.jt-list-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.jt-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 0.25rem;
+}
+
+.jt-panel-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.375rem;
+  font-weight: 800;
+  color: #2c2f30;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+
+  i {
+    font-size: 1.25rem;
+    color: #b5161e;
+  }
+
+  .ft-clock { color: #874e00; }
+}
+
+.jt-view-all-link {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #b5161e !important;
+  text-decoration: none;
+
+  &:hover { text-decoration: underline; }
+}
+
+.jt-urgent-pill {
+  background: #b41340;
+  color: #fff;
+  font-size: 0.625rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 9999px;
+}
+
+// Lead items
+.jt-lead-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.jt-lead-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: #ffffff;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.15s;
+
+  &:hover { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); }
+}
+
+.jt-lead-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  flex-shrink: 0;
+
+  &.secondary-bg-soft {
+    background: #8dedec;
+    color: #005858;
+  }
+}
+
+.jt-lead-info {
+  flex: 1;
+  min-width: 0;
+
+  h4 {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: #2c2f30;
+    margin: 0 0 0.15rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  p {
+    font-size: 0.75rem;
+    color: #595c5d;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+.jt-badge-status {
+  font-size: 0.625rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+  border-radius: 0.25rem;
+  flex-shrink: 0;
+
+  &.success {
+    background: rgba(0, 102, 102, 0.1);
+    color: #006666;
+  }
+
+  &.warning {
+    background: rgba(135, 78, 0, 0.1);
+    color: #874e00;
+  }
+}
+
+// Follow-Up items
+.jt-followup-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.jt-followup-item {
+  background: #ffffff;
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  border-left: 4px solid #b41340;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.jt-followup-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  h4 {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: #2c2f30;
+    margin: 0;
+  }
+}
+
+.jt-followup-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  font-size: 0.75rem;
+  color: #595c5d;
+  margin: 5px 0 0;
+
+  i {
+    margin-right: 0.25rem;
+    font-size: 0.75rem;
+  }
+}
+
+.jt-remark {
+  background: rgba(255, 193, 7, 0.12);
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.375rem;
+  font-size: 0.8125rem;
+  color: #595c5d;
+
+  i { margin-right: 0.35rem; }
+}
+
+.jt-followup-actions { display: flex; gap: 0.5rem; }
+
+.jt-btn-sm-primary {
+  background: #b5161e;
+  color: #fff;
+  border: none;
+  padding: 0.45rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  font-family: 'Manrope', sans-serif;
   cursor: pointer;
+  transition: filter 0.15s;
+
+  i { margin-right: 0.3rem; }
+
+  &:hover { filter: brightness(1.1); }
 }
 
-.notification-content span {
-  text-wrap: wrap;
-}
-.view-all-button {
-  font-weight: 600;
-  font-size: 15px;
-  color: #de0000;
-}
-.view-all-button:hover {
-  color: #de0000;
-}
-.first-card {
-  background: linear-gradient(to right, #45b19a, #71f2d7);
-}
-.second-card {
-  background: linear-gradient(to right, #ff9f12, #fdca7d);
-}
-.third-card {
-  background: linear-gradient(to right, #ff466a, #ff8aa2);
-}
-.fourth-card {
-  background: linear-gradient(to right, #de0000, #8067ff);
+// Empty state
+.jt-empty-state {
+  padding: 2rem;
+  text-align: center;
+  color: #9b9d9e;
+  font-size: 0.875rem;
 }
 
-.counts-card h5,
-.counts-card h3 {
-  color: #ffffff;
-  font-weight: 600;
-}
-.counts-card h5 {
-  margin-top: 10px;
-}
-.user-avatar {
-  height: 35px;
-  width: 35px;
-  border-radius: 20px;
-}
-.card {
-  border-radius: 10px;
+// ─── Analytics ────────────────────────────────────────────────────────────────
+.jt-analytics-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
 }
 
-.list-group-item {
-  transition: all 0.3s ease-in-out;
+.jt-chart-card {
+  background: #ffffff;
+  border-radius: 0.875rem;
+  padding: 1.5rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+
+  h3 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #2c2f30;
+    margin: 0 0 1rem;
+    text-align: center;
+  }
 }
 
-.list-group-item:hover {
-  background-color: #f8f9fa;
-  cursor: pointer;
+.chart-container {
+  position: relative;
+  height: 280px;
 }
 
-.badge {
-  padding: 8px 12px;
-  border-radius: 5px;
-  font-size: 14px;
-  width: 100px;
+// ─── Responsive ───────────────────────────────────────────────────────────────
+@media (max-width: 1200px) {
+  .jt-quick-actions { grid-template-columns: 1fr 1fr; }
+
+  .jt-bento-tours,
+  .jt-bento-packages { grid-column: span 6; }
+
+  .jt-bento-reports,
+  .jt-bento-enquiry  { grid-column: span 6; }
 }
 
-.badge-success {
-  background-color: #28a745;
-  color: white;
+@media (max-width: 992px) {
+  .jt-dashboard { padding: 1.5rem; }
+  .jt-headline  { font-size: 1.75rem; }
+
+  .jt-quick-actions { grid-template-columns: 1fr; }
+
+  .jt-bento-tours,
+  .jt-bento-packages,
+  .jt-bento-reports,
+  .jt-bento-enquiry  { grid-column: span 12; min-height: auto; }
+
+  .jt-lists-section     { grid-template-columns: 1fr; }
+  .jt-analytics-section { grid-template-columns: 1fr; }
 }
 
-.badge-warning {
-  background-color: #ffc107;
-  color: black;
-}
-
-.badge-danger {
-  background-color: #dc3545;
-  color: white;
-}
-
-.complete-btn {
-  transition: all 0.3s ease-in-out;
-}
-
-.complete-btn:hover {
-  background-color: #28a745;
-  color: white;
-}
-
-h4 {
-  margin-bottom: 0;
-}
-.follow-up-card {
-  border-radius: 10px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-  margin-bottom: 10px;
+@media (max-width: 576px) {
+  .jt-dashboard        { padding: 1rem; }
+  .jt-dash-header      { flex-direction: column; align-items: flex-start; }
+  .jt-live-stats-bar   { width: 100%; justify-content: space-between; }
 }

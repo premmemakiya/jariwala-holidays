@@ -1,228 +1,221 @@
-// .side-navbar ul li a span {
-//   font-family: Arial !important;
-//   font-size: 16px !important;
-//   font-weight: 600 !important;
-// }
-.Quick-links {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  padding-top: 20px;
-}
+// ─── Design Tokens ────────────────────────────────────────────────────────────
+$primary:             #b5161e;
+$on-surface:          #2c2f30;
+$on-surface-variant:  #595c5d;
+$surface-lowest:      #ffffff;
+$surface-low:         #eff1f2;
+$outline-variant:     #abadae;
 
-.Quick-links .link-ul {
-  list-style-type: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding: 0;
-  margin: 0;
-  width: 100%;
-  justify-content: center;
-}
-
-.Quick-links .link-ul a {
-  font-family: "Josefin Sans", serif;
-  border: 1px solid #000000;
-  width: calc(50% - 10px); /* Two links per row */
-  text-align: center;
-  justify-content: center;
-  display: flex;
-  padding: 6px 0;
-  border-radius: 4px;
-  box-sizing: border-box;
-}
-
-.Quick-links .link-ul li {
-  font-size: 12px;
-  color: #000000;
-  font-weight: 600;
+// ─── Sidebar Header ───────────────────────────────────────────────────────────
+.jt-sidebar-header {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid rgba($outline-variant, 0.15);
 }
 
-.Quick-links .link-ul a:hover {
-  background: #dd7529;
-  color: #fff;
+.jt-logo-link {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.jt-logo-img {
+  height: 2.25rem;
+  width: auto;
+  object-fit: contain;
+}
+
+// ─── Sidebar Body ─────────────────────────────────────────────────────────────
+.jt-sidebar-body {
+  padding-top: 1.5rem;
+  padding-bottom: 2rem;
+}
+
+.jt-section-label {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.65rem;
   font-weight: 600;
-  border: none;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $on-surface-variant;
+  padding: 0 1.75rem;
+  margin-bottom: 0.75rem;
 }
 
-.Quick-links .link-ul a:hover li {
-  color: #fff;
-}
-
-// .side-navbar.active {
-//   width: 60px;
-// }
-// .side-navbar ul {
-//   top: 0;
-//   left: 0;
-//   width: 100%;
-// }
-// .side-navbar ul li:hover {
-//   background: linear-gradient(to left, #032b5e, #02d4f5);
-//   color: #fff;
-//   font-weight: 600;
-// }
-
-// .side-navbar ul li a {
-//   display: block;
-//   width: 100%;
-//   display: flex;
-//   color: #de0000;
-// }
-
-// .side-navbar ul li a .icon {
-//   min-width: 60px;
-//   display: block;
-//   font-size: 25px;
-//   line-height: 60px;
-//   height: 60px;
-//   text-align: center;
-// }
-
-// .side-navbar ul li a .text {
-//   display: block;
-//   padding: 0 10px;
-//   line-height: 60px;
-//   height: 60px;
-//   white-space: nowrap;
-// }
-
-// .side-navbar ul li a h2 {
-//   font-family: "Turret Road";
-// }
-
-// .side-navbar ul li:hover > a {
-//   background: linear-gradient(to left, #032b5e, #02d4f5);
-//   color: #fff;
-// }
-
-// .side-navbar ul li ul li:hover > a {
-//   background: #f5f5f5;
-//   color: #032b5e;
-// }
-
-// /*MEDIA QUERIES*/
-
-// @media (max-width: 768px) {
-//   .side-navbar {
-//     width: 60px;
-//     left: -60px;
-//   }
-//   .side-navbar.active {
-//     left: 0;
-//   }
-//   .Quick-links .link-ul li {
-//     width: calc(100% - 10px); /* Full width for smaller screens */
-//   }
-// }
-
-// @media (min-width: 769px) and (max-width: 1280px) {
-//   .Quick-links .link-ul li {
-//     width: calc(50% - 10px); /* Two per row for mid-size screens */
-//   }
-// }
-.side-navbar {
-  // padding: 20px;
-  border-radius: 20px;
-}
-.side-navbar .navigation {
+// ─── Nav List ─────────────────────────────────────────────────────────────────
+.jt-nav-list {
   list-style: none;
-  padding: 0;
-  margin: 0;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.jt-nav-item {
   position: relative;
 }
-.side-navbar .navigation li {
-  // padding: 5px;
-  font-family: "Josefin Sans", serif;
-  // margin-bottom: 10px;
-  position: relative;
-  color: #757474;
+
+// ─── Top-level Link ───────────────────────────────────────────────────────────
+.jt-nav-link {
+  display: flex !important;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.7rem 1.75rem;
+  color: $on-surface-variant !important;
+  text-decoration: none !important;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: all 0.2s;
   cursor: pointer;
-  transition: 0.5s;
-  // transition-delay: 1s;
-}
+  line-height: 1.3;
 
-.side-navbar .navigation li a:hover {
-  background-color: #ff9797;
-  color: #000000;
-}
-
-.menu-content li:hover {
-  background-color: #ff9797;
-  color: #000000;
-}
-
-.side-navbar .navigation li i {
-  // width: 30px;
-  // font-size: 15px;
-  // position: relative;
-  // z-index: 1;
-  // text-align: center;
-  // margin-right: 30px;
-  // color: white;
-  font-size: 16px;
-  border-radius: 15px;
-  // background-color: #de0000;
-  opacity: 1;
-}
-
-// .side-navbar .navigation li::before {
-//   position: absolute;
-//   top: 15px;
-//   left: 5px;
-//   width: 40px;
-//   height: 40px;
-//   content: "";
-//   background-color: #de0000;
-//   border-radius: 30px;
-//   transition: 1s;
-// }
-
-.side-navbar .navigation li i:nth-child(2) {
-  position: absolute;
-  right: 0;
-  top: 15px;
-  transition: 0.5s;
-  opacity: 0.5;
-}
-
-.side-navbar .navigation li li {
-  // margin-bottom: unset;
-  // margin-top: 10px;
-  padding-left: 25px;
-  opacity: 0;
-  animation: shochild 1s ease 1 forwards;
-  position: relative;
-  z-index: 1;
-}
-@keyframes shochild {
-  from {
-    opacity: 0;
-    transform: translate(0, -20px);
+  .jt-nav-icon {
+    font-size: 0.95rem;
+    flex-shrink: 0;
+    width: 1.1rem;
+    text-align: center;
   }
-  to {
-    opacity: 1;
+
+  .jt-nav-label { flex: 1; }
+
+  .jt-chevron {
+    font-size: 0.7rem;
+    opacity: 0.45;
+    transition: transform 0.25s ease;
+    flex-shrink: 0;
+  }
+
+  &:hover {
+    background: rgba($surface-lowest, 0.55) !important;
+    color: $on-surface !important;
   }
 }
 
-.side-navbarli .navigation li:nth-last-child(1) {
-  margin-bottom: 0;
-  padding-bottom: 0;
+// Active leaf item — white pill rounding left edge
+li.active > .jt-nav-link {
+  background: $surface-lowest !important;
+  color: $primary !important;
+  border-radius: 9999px 0 0 9999px;
+  margin-left: 1rem;
+  padding-left: 1rem;
+  box-shadow: 0 2px 8px rgba(44, 47, 48, 0.1);
+  transform: scaleX(1.02);
+  transform-origin: left center;
 }
-// .side-navbar .navigation li li::before {
-//   position: absolute;
-//   // left: 13px;
-//   top: 41%;
-//   width: 5px;
-//   height: 5px;
-//   content: "";
-//   background-color: #000000;
-//   z-index: 1;
-//   transition: 1s;
-// }
-.title {
-  font-size: 16px !important;
+
+// Open parent (has submenu) — same highlight without pill
+li.open > .jt-nav-link {
+  color: $primary !important;
+  background: rgba($surface-lowest, 0.7) !important;
+}
+
+// Rotate chevron when submenu open
+li.open > .jt-nav-link .jt-chevron {
+  transform: rotate(180deg);
+}
+
+// ─── Submenu ──────────────────────────────────────────────────────────────────
+.jt-submenu {
+  list-style: none;
+  padding: 0.25rem 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  animation: jt-slide-in 0.18s ease;
+}
+
+@keyframes jt-slide-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.jt-nav-subitem { position: relative; }
+
+// ─── Submenu Link ─────────────────────────────────────────────────────────────
+.jt-subnav-link {
+  display: flex !important;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 1.75rem 0.55rem 3.25rem;
+  color: $on-surface-variant !important;
+  text-decoration: none !important;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: all 0.15s;
+  cursor: pointer;
+
+  .jt-nav-icon {
+    font-size: 0.85rem;
+    flex-shrink: 0;
+    width: 1rem;
+    text-align: center;
+  }
+
+  .jt-nav-label { flex: 1; }
+
+  .jt-chevron {
+    font-size: 0.65rem;
+    opacity: 0.4;
+    transition: transform 0.2s;
+    flex-shrink: 0;
+  }
+
+  &:hover {
+    background: rgba($surface-lowest, 0.5) !important;
+    color: $on-surface !important;
+  }
+}
+
+// Active submenu item
+li.active > .jt-subnav-link {
+  color: $primary !important;
+  background: rgba($primary, 0.07) !important;
+  font-weight: 700;
+}
+
+li.open > .jt-subnav-link {
+  color: $primary !important;
+}
+
+li.open > .jt-subnav-link .jt-chevron {
+  transform: rotate(180deg);
+}
+
+// Third level indentation
+.jt-submenu .jt-submenu .jt-subnav-link {
+  padding-left: 4.5rem;
+}
+
+// ─── Override theme menu-content visibility ───────────────────────────────────
+// The appSidebarlink directive toggles li.open — show sub ul when open
+.jt-nav-item .menu-content,
+.jt-nav-subitem .menu-content {
+  display: none;
+}
+
+.jt-nav-item.open > .menu-content,
+.jt-nav-subitem.open > .menu-content {
+  display: block;
+}
+
+// ─── Sidebar group active (keeps parent highlighted when child is active) ──────
+li.sidebar-group-active > .jt-nav-link {
+  color: $primary !important;
+}
+
+// ─── Collapse / expand animation for submenu items ────────────────────────────
+.jt-nav-item.open > .jt-submenu li {
+  animation: jt-child-in 0.2s ease both;
+}
+
+@keyframes jt-child-in {
+  from { opacity: 0; transform: translateX(-8px); }
+  to   { opacity: 1; transform: translateX(0); }
 }

@@ -54,6 +54,14 @@ export class Dashboard1Component implements OnInit {
     );
   }
 
+  get pageTitle(): string {
+    const hour = new Date().getHours();
+    const name = this.loggedUser?.first_name || 'Admin';
+    if (hour < 12) return `Good Morning, ${name}`;
+    if (hour < 17) return `Good Afternoon, ${name}`;
+    return `Good Evening, ${name}`;
+  }
+
   checkAdminStatus() {
     if (!this.loggedUser) return;
 

@@ -428,6 +428,14 @@ export class NavbarComponent implements OnInit, AfterViewInit, OnDestroy {
     this.seachTextEmpty.emit(true);
   }
 
+  navigateSearch() {
+    const query = (this.control.value || '').trim();
+    if (!query) return;
+    this.router.navigate(['/enquiry/list'], { queryParams: { search: query } });
+    this.control.setValue('');
+    this.seachTextEmpty.emit(true);
+  }
+
   ToggleClass() {
     if (this.toggleClass === "ft-maximize") {
       this.toggleClass = "ft-minimize";

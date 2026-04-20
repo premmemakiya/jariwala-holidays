@@ -137,7 +137,7 @@
         margin-right: 0.5rem;
 
         &.active:not(.dropdown-submenu) {
-          background-color: map-get($primary-color, lighten-4);
+          // background-color: transparent;
           border-radius: $border-radius;
 
           >a {
@@ -161,7 +161,7 @@
           }
 
           li.active:not(.dropdown-submenu) {
-            background-color: map-get($primary-color, lighten-4) !important;
+            // background-color: map-get($primary-color, lighten-4) !important;
 
             a {
               color: map-get($primary-color, base) !important;
@@ -171,7 +171,7 @@
             &:hover,
             >.dropdown-item:hover:active,
             &:hover:active {
-              background-color: map-get($primary-color, lighten-4) !important;
+              // background-color: map-get($primary-color, lighten-4) !important;
               color: map-get($primary-color, base) !important;
             }
 

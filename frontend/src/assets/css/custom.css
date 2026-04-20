@@ -1,3 +1,36 @@
+/* ─── Jariwala Travel Design System ────────────────────────────────────────── */
+:root {
+  --jt-primary:            #b5161e;
+  --jt-primary-light:      #ff766d;
+  --jt-secondary:          #006666;
+  --jt-secondary-light:    #8dedec;
+  --jt-tertiary:           #874e00;
+  --jt-tertiary-light:     #ff9800;
+  --jt-bg:                 #f5f6f7;
+  --jt-surface:            #ffffff;
+  --jt-surface-low:        #eff1f2;
+  --jt-surface-container:  #e6e8ea;
+  --jt-on-surface:         #2c2f30;
+  --jt-muted:              #595c5d;
+  --jt-outline:            #abadae;
+  --jt-error:              #b41340;
+  --jt-font-headline:      'Plus Jakarta Sans', sans-serif;
+  --jt-font-body:          'Manrope', sans-serif;
+}
+
+/* Global font override for the new design */
+body {
+  font-family: var(--jt-font-body);
+  background-color: var(--jt-bg);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--jt-font-headline);
+  letter-spacing: -0.02em;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────── */
+
 .filter-live-alert::before {
   border: 2px solid #f4c430 !important;
 }
@@ -137,10 +170,6 @@
   margin: 10px 0;
   border: 1px dashed grey;
   border-radius: 10px;
-}
-
-.horizontal-menu.navbar-static .header-navbar.navbar-sticky {
-  border-bottom: 1px solid #e0e0e0;
 }
 .navbar-nav .dropdown-menu {
   top: auto;
@@ -509,13 +538,13 @@ a.has-third:after {
 }
 
 /* Menu Style */
-.horizontal-menu
+/* .horizontal-menu
   .navbar-horizontal
   .main-menu-content
   > ul
   > li.active:not(.dropdown-submenu) {
   background-color: #de0000;
-}
+} */
 .horizontal-menu
   .navbar-horizontal
   .main-menu-content
@@ -770,3 +799,545 @@ a.has-third:after {
   padding: 0.3rem 1.25rem !important;
   color: #896161 !important;
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   JT EDITORIAL FORM DESIGN SYSTEM
+   Applies to ALL create / edit / view form pages across the project.
+   CSS-only — no HTML fields, bindings, or functionality are changed.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Design tokens (supplement existing :root vars) ──────────────────────── */
+:root {
+  --jt-surface-lowest:     #ffffff;
+  --jt-surface-low:        #eff1f2;
+  --jt-surface-container:  #e6e8ea;
+  --jt-surface-high:       #e0e3e4;
+  --jt-on-surface:         #2c2f30;
+  --jt-muted:              #595c5d;
+  --jt-outline-variant:    #abadae;
+  --jt-secondary-cnt:      #8dedec;
+  --jt-on-secondary-cnt:   #005858;
+  --jt-tertiary-cnt:       #ffd9ab;
+  --jt-on-tertiary-cnt:    #4a2800;
+  --jt-radius-lg:          0.75rem;
+  --jt-radius-pill:        9999px;
+  --jt-font-headline:      'Plus Jakarta Sans', sans-serif;
+  --jt-font-body:          'Manrope', sans-serif;
+}
+
+/* ── Page Header ─────────────────────────────────────────────────────────── */
+/* Spacing for the header section (first <section> in every form page) */
+section:first-of-type {
+  padding-top: 1.75rem !important;
+  padding-bottom: 0.375rem !important;
+}
+
+section:first-of-type .row {
+  align-items: center !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+}
+
+/* ── Page title ──────────────────────────────────────────────────────────── */
+/* First col = page title */
+section:first-of-type .col-md-6:first-child .content-header {
+  font-family: var(--jt-font-headline) !important;
+  font-size: 1.75rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em !important;
+  color: var(--jt-on-surface) !important;
+  line-height: 1.2 !important;
+  padding: 0 !important;
+  background: none !important;
+  border: none !important;
+  position: relative !important;
+}
+
+/* Small red accent line rendered above the title via CSS */
+section:first-of-type .col-md-6:first-child .content-header::before {
+  content: '' !important;
+  display: block !important;
+  width: 2.25rem !important;
+  height: 2px !important;
+  background-color: var(--jt-primary) !important;
+  border-radius: 2px !important;
+  margin-bottom: 0.5rem !important;
+}
+
+/* ── Page-level section label (optional .jt-label span inside content-header) */
+.jt-label {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  font-size: 0.625rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.12em !important;
+  color: var(--jt-primary) !important;
+  margin-bottom: 0.375rem !important;
+}
+
+.jt-label::before {
+  content: '' !important;
+  display: inline-block !important;
+  width: 1.5rem !important;
+  height: 1px !important;
+  background: var(--jt-primary) !important;
+}
+
+/* ── Header Cancel button — right-aligned ───────────────────────────────── */
+section:first-of-type .col-md-6:last-child .content-header {
+  display: flex !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+  padding: 0 !important;
+  background: none !important;
+  border: none !important;
+}
+
+section:first-of-type .btn-outline-secondary,
+section:first-of-type a.btn-outline-secondary {
+  background: transparent !important;
+  border: 1.5px solid var(--jt-outline-variant) !important;
+  border-radius: var(--jt-radius-pill) !important;
+  padding: 0.4375rem 1.25rem !important;
+  font-weight: 600 !important;
+  font-size: 0.8125rem !important;
+  font-family: var(--jt-font-body) !important;
+  color: var(--jt-muted) !important;
+  width: auto !important;
+  height: auto !important;
+  box-shadow: none !important;
+  line-height: 1.4 !important;
+  transition: background-color 0.15s, border-color 0.15s !important;
+  margin-right: 10px !important;
+}
+
+section:first-of-type .btn-outline-secondary:hover,
+section:first-of-type a.btn-outline-secondary:hover {
+  background-color: var(--jt-surface-container) !important;
+  border-color: var(--jt-surface-container) !important;
+  color: var(--jt-on-surface) !important;
+}
+
+/* ── Form Card Container ─────────────────────────────────────────────────── */
+section:not(:first-of-type) .card {
+  background: var(--jt-surface-lowest) !important;
+  border-radius: var(--jt-radius-lg) !important;
+  border: none !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 6px 20px rgba(0,0,0,0.07) !important;
+  overflow: visible !important;
+}
+
+section:not(:first-of-type) .card-content {
+  border-radius: var(--jt-radius-lg) !important;
+}
+
+.card-content > .card-body {
+  padding: 2rem 2rem 1.5rem !important;
+}
+
+/* ── Section Heading  h4.form-section ───────────────────────────────────── */
+h4.form-section {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.875rem !important;
+  font-family: var(--jt-font-headline) !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em !important;
+  color: var(--jt-on-surface) !important;
+  margin-top: 0 !important;
+  margin-bottom: 1.5rem !important;
+  padding-top: 1.75rem !important;
+  padding-bottom: 1.125rem !important;
+  border-top: 1px solid var(--jt-surface-container) !important;
+  border-bottom: none !important;
+  background: none !important;
+}
+
+/* First section header — no top border/padding */
+h4.form-section:first-of-type {
+  border-top: none !important;
+  padding-top: 0 !important;
+}
+
+/* Icon circle for form-section (first = teal, subsequent = amber) */
+h4.form-section i,
+h4.form-section .fas,
+h4.form-section [class^="ft-"],
+h4.form-section [class*=" ft-"],
+h4.form-section [class^="fa"],
+h4.form-section [class*=" fa-"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 2.25rem !important;
+  height: 2.25rem !important;
+  min-width: 2.25rem !important;
+  border-radius: 50% !important;
+  background-color: var(--jt-secondary-cnt) !important;
+  color: var(--jt-on-secondary-cnt) !important;
+  font-size: 0.9rem !important;
+  flex-shrink: 0 !important;
+  margin: 0 !important;
+}
+
+/* Second+ section icons get amber tint */
+h4.form-section ~ h4.form-section i,
+h4.form-section ~ h4.form-section .fas,
+h4.form-section ~ h4.form-section [class^="ft-"],
+h4.form-section ~ h4.form-section [class*=" ft-"],
+h4.form-section ~ h4.form-section [class^="fa"],
+h4.form-section ~ h4.form-section [class*=" fa-"] {
+  background-color: var(--jt-tertiary-cnt) !important;
+  color: var(--jt-on-tertiary-cnt) !important;
+}
+
+/* ── Form Labels ─────────────────────────────────────────────────────────── */
+.form-group label,
+.form-group > label {
+  font-size: 0.6875rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.075em !important;
+  color: var(--jt-muted) !important;
+  margin-bottom: 0.375rem !important;
+  display: block !important;
+  font-family: var(--jt-font-body) !important;
+}
+
+/* ── Text Inputs & Textarea ──────────────────────────────────────────────── */
+.card-body .form-control,
+.card-body .form-control:not([type="file"]) {
+  background-color: var(--jt-surface-low) !important;
+  border: none !important;
+  border-radius: 0.5rem !important;
+  padding: 0.6875rem 1rem !important;
+  height: auto !important;
+  min-height: 2.75rem !important;
+  color: var(--jt-on-surface) !important;
+  font-size: 0.875rem !important;
+  font-family: var(--jt-font-body) !important;
+  box-shadow: none !important;
+  transition: box-shadow 0.15s ease, background-color 0.15s ease !important;
+}
+
+.card-body .form-control:focus {
+  background-color: var(--jt-surface-low) !important;
+  border: none !important;
+  box-shadow: 0 0 0 3px rgba(181, 22, 30, 0.14) !important;
+  outline: none !important;
+}
+
+.card-body .form-control.is-invalid {
+  background-color: var(--jt-surface-low) !important;
+  border: none !important;
+  box-shadow: 0 0 0 2px rgba(181, 22, 30, 0.4) !important;
+  background-image: none !important;
+  padding-right: 1rem !important;
+}
+
+textarea.form-control {
+  min-height: 5.5rem !important;
+  resize: vertical !important;
+  line-height: 1.6 !important;
+}
+
+input[type="file"].form-control,
+input[type="file"] {
+  background-color: var(--jt-surface-low) !important;
+  border: none !important;
+  border-radius: 0.5rem !important;
+  padding: 0.5rem 1rem !important;
+  color: var(--jt-muted) !important;
+  height: auto !important;
+}
+
+/* ── ng-select ───────────────────────────────────────────────────────────── */
+.card-body .ng-select .ng-select-container {
+  background-color: var(--jt-surface-low) !important;
+  border: none !important;
+  border-radius: 0.5rem !important;
+  min-height: 2.75rem !important;
+  box-shadow: none !important;
+  color: var(--jt-on-surface) !important;
+  font-family: var(--jt-font-body) !important;
+  font-size: 0.875rem !important;
+}
+
+.card-body .ng-select.ng-select-focused:not(.ng-select-opened) > .ng-select-container {
+  box-shadow: 0 0 0 3px rgba(181, 22, 30, 0.14) !important;
+  border: none !important;
+}
+
+.card-body .ng-select.ng-select-opened > .ng-select-container {
+  background-color: var(--jt-surface-low) !important;
+  border: none !important;
+  box-shadow: 0 0 0 3px rgba(181, 22, 30, 0.14) !important;
+  border-radius: 0.5rem !important;
+}
+
+.card-body .ng-select .ng-arrow-wrapper .ng-arrow {
+  border-color: var(--jt-muted) transparent transparent !important;
+}
+
+.card-body .ng-select.is-invalid .ng-select-container {
+  box-shadow: 0 0 0 2px rgba(181, 22, 30, 0.4) !important;
+  border: none !important;
+  background-color: var(--jt-surface-low) !important;
+}
+
+.card-body .ng-select .ng-placeholder {
+  color: var(--jt-outline-variant) !important;
+  font-size: 0.875rem !important;
+}
+
+.ng-dropdown-panel {
+  border: 1px solid var(--jt-surface-container) !important;
+  border-radius: 0.5rem !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.1) !important;
+  overflow: hidden !important;
+  font-family: var(--jt-font-body) !important;
+}
+
+.ng-dropdown-panel .ng-dropdown-panel-items .ng-option {
+  font-size: 0.875rem !important;
+  padding: 0.5625rem 1rem !important;
+  color: var(--jt-on-surface) !important;
+}
+
+.ng-dropdown-panel .ng-option.ng-option-selected,
+.ng-dropdown-panel .ng-option.ng-option-selected.ng-option-marked {
+  background-color: rgba(181, 22, 30, 0.07) !important;
+  color: var(--jt-primary) !important;
+}
+
+.ng-dropdown-panel .ng-option.ng-option-marked {
+  background-color: var(--jt-surface-low) !important;
+  color: var(--jt-on-surface) !important;
+}
+
+/* ── "Note: Required fields…" — hide ────────────────────────────────────── */
+form p[style*="font-weight"],
+.card-body form .row .col-sm-12 > p,
+.card-body form .row .col-md-12 > p,
+.card-body form .col-sm-12 > p[style] {
+  display: none !important;
+}
+
+/* ── Form group spacing ───────────────────────────────────────────────────── */
+.card-body .form-group {
+  margin-bottom: 1.25rem !important;
+}
+
+/* ── Validation error text ────────────────────────────────────────────────── */
+.text-error {
+  font-size: 0.6875rem !important;
+  color: #b41340 !important;
+  margin-top: 0.3rem !important;
+  margin-bottom: 0.2rem !important;
+  font-weight: 500 !important;
+  display: block !important;
+}
+
+/* ── Bottom action buttons row ────────────────────────────────────────────── */
+.card-body .col-md-12.text-center {
+  display: flex !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+  gap: 0.75rem !important;
+  text-align: right !important;
+  padding-top: 1.5rem !important;
+  border-top: 1px solid var(--jt-surface-container) !important;
+  margin-top: 0.75rem !important;
+}
+
+/* ── Save / Submit button — gradient primary pill ─────────────────────────── */
+.card-body .btn-info,
+.card-body button[type="submit"].btn-info,
+.card-body .btn-info.btn-raised,
+.card-body .btn.btn-info {
+  background: linear-gradient(135deg, #b5161e 0%, #ff766d 100%) !important;
+  border: none !important;
+  border-radius: var(--jt-radius-pill) !important;
+  padding: 0.625rem 2rem !important;
+  font-weight: 700 !important;
+  font-size: 0.875rem !important;
+  font-family: var(--jt-font-body) !important;
+  color: #fff !important;
+  box-shadow: 0 4px 14px rgba(181, 22, 30, 0.25) !important;
+  width: auto !important;
+  height: auto !important;
+  letter-spacing: 0.01em !important;
+  line-height: 1.4 !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+  margin-left: 0 !important;
+}
+
+.card-body .btn-info:hover,
+.card-body button[type="submit"].btn-info:hover,
+.card-body .btn-info.btn-raised:hover {
+  background: linear-gradient(135deg, #a40113 0%, #ff5a53 100%) !important;
+  transform: scale(1.025) !important;
+  box-shadow: 0 6px 18px rgba(181, 22, 30, 0.35) !important;
+}
+
+/* ── Cancel button inside form card — ghost pill ──────────────────────────── */
+.card-body .btn-outline-secondary,
+.card-body a.btn-outline-secondary {
+  background: transparent !important;
+  border: none !important;
+  border-radius: var(--jt-radius-pill) !important;
+  padding: 0.625rem 1.5rem !important;
+  font-weight: 700 !important;
+  font-size: 0.875rem !important;
+  font-family: var(--jt-font-body) !important;
+  color: var(--jt-muted) !important;
+  width: auto !important;
+  height: auto !important;
+  box-shadow: none !important;
+  line-height: 1.4 !important;
+  transition: background-color 0.15s ease !important;
+  margin: 0 !important;
+}
+
+.card-body .btn-outline-secondary:hover,
+.card-body a.btn-outline-secondary:hover {
+  background-color: var(--jt-surface-high) !important;
+  color: var(--jt-on-surface) !important;
+  border: none !important;
+}
+
+/* ── Other action buttons in the form (btn-warning, btn-success, btn-danger) */
+.card-body .btn-success {
+  background: linear-gradient(135deg, #006666 0%, #8dedec 100%) !important;
+  border: none !important;
+  border-radius: var(--jt-radius-pill) !important;
+  padding: 0.5rem 1.25rem !important;
+  font-weight: 600 !important;
+  font-size: 0.8125rem !important;
+  color: #fff !important;
+  width: auto !important;
+  height: auto !important;
+}
+
+.card-body .btn-danger,
+.card-body .btn-trash {
+  background: transparent !important;
+  border: none !important;
+  border-radius: var(--jt-radius-pill) !important;
+  padding: 0.5rem 1rem !important;
+  font-weight: 600 !important;
+  font-size: 0.8125rem !important;
+  color: #b41340 !important;
+  width: auto !important;
+  height: auto !important;
+}
+
+.card-body .btn-danger:hover {
+  background-color: rgba(180, 19, 64, 0.08) !important;
+  color: #b41340 !important;
+}
+
+/* ── Add-row / secondary action buttons ────────────────────────────────────── */
+.card-body .btn-secondary,
+.card-body .btn-dark {
+  border-radius: var(--jt-radius-pill) !important;
+  padding: 0.5rem 1.25rem !important;
+  font-weight: 600 !important;
+  font-size: 0.8125rem !important;
+  width: auto !important;
+  height: auto !important;
+}
+
+/* ── Override fixed-width btn-custom-size-* classes inside form cards ────── */
+.card-body .btn-custom-size-64,
+.card-body .btn-custom-size-86,
+.card-body .btn-custom-size-128,
+.card-body .btn-custom-size-160,
+.card-body .btn-custom-size-180,
+.card-body .btn-custom-size-200,
+.card-body .btn-custom-size-240,
+.card-body .btn-custom-hight-32,
+section:first-of-type .btn-custom-size-128,
+section:first-of-type .btn-custom-size-160 {
+  width: auto !important;
+  height: auto !important;
+  padding: 0 !important; /* reset — parent btn rule sets it */
+}
+
+/* ── Quill / Angular editor inside forms ─────────────────────────────────── */
+.card-body .ql-container,
+.card-body .angular-editor-textarea,
+.card-body .angular-editor .angular-editor-wrapper {
+  background-color: var(--jt-surface-low) !important;
+  border: none !important;
+  border-radius: 0 0 0.5rem 0.5rem !important;
+  font-family: var(--jt-font-body) !important;
+  font-size: 0.875rem !important;
+}
+
+.card-body .ql-toolbar,
+.card-body .angular-editor-toolbar {
+  background-color: var(--jt-surface-container) !important;
+  border: none !important;
+  border-radius: 0.5rem 0.5rem 0 0 !important;
+}
+
+.card-body quill-editor .ql-editor,
+.card-body .angular-editor-textarea {
+  min-height: 7rem !important;
+  padding: 0.75rem 1rem !important;
+}
+
+/* ── Toggle switch — do not break, just ensure alignment ─────────────────── */
+.card-body .custom-switch {
+  padding-left: 2.25rem !important;
+}
+
+/* ── Row spacing inside form ──────────────────────────────────────────────── */
+.card-body form .row {
+  margin-left: -0.625rem !important;
+  margin-right: -0.625rem !important;
+}
+
+.card-body form .row > [class*="col-"] {
+  padding-left: 0.625rem !important;
+  padding-right: 0.625rem !important;
+}
+
+/* ── View / detail page label override (keep readable) ─────────────────────── */
+.view-page .form-group label,
+.view-page .form-group > label {
+  font-size: 0.6875rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.075em !important;
+  color: var(--jt-muted) !important;
+  margin-bottom: 0.25rem !important;
+}
+
+.view-page .form-group p {
+  font-size: 0.9375rem !important;
+  color: var(--jt-on-surface) !important;
+  font-weight: 500 !important;
+  margin-bottom: 0 !important;
+}
+
+/* ── Responsive tweaks ────────────────────────────────────────────────────── */
+@media (max-width: 767px) {
+  .card-content > .card-body {
+    padding: 1.25rem !important;
+  }
+
+  .card-body .col-md-12.text-center {
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+  }
+
+  section:first-of-type .col-md-6:first-child .content-header {
+    font-size: 1.375rem !important;
+  }
+}
+/* ─── End JT Editorial Form Design System ───────────────────────────────── */

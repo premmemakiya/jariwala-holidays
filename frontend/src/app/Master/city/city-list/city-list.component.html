@@ -1,95 +1,109 @@
-<section class="ListSec">
-  <div class="row text-left">
-    <div class="col-6">
-      <div class="content-header">{{ "City" | translate }}</div>
+<!-- Page Header -->
+<div class="jt-page-header">
+  <div class="jt-page-header__left">
+    <span class="jt-overline">Location Management</span>
+    <h1 class="jt-page-title">City Destinations</h1>
+  </div>
+  <div class="jt-page-header__right">
+    <div class="jt-search-wrap">
+      <span class="material-symbols-outlined jt-search-icon">search</span>
+      <input
+        type="text"
+        name="search"
+        class="jt-search-input"
+        placeholder="Search cities or states..."
+        [(ngModel)]="searchItem"
+        (input)="changedSearchItem()"
+        autocomplete="off"
+      />
     </div>
-    <div _ngcontent-cwf-c264="" class="col-md-6">
-      <div _ngcontent-cwf-c264="" class="content-header">
-        <a
-          _ngcontent-cwf-c264=""
-          class="addBtn btn btn-info btn-raised btn-custom-size-160 mr-1 pull-right margin-bottom-0"
-          ng-reflect-router-link="/city/create"
-          href="/city/create"
-          ><span _ngcontent-cwf-c264=""
-            ><i _ngcontent-cwf-c264="" class="fa fa-plus"></i> Add City</span
-          ></a
-        >
-      </div>
+    <a
+      class="jt-add-btn"
+      routerLink="/city/create"
+      href="/city/create"
+    >
+      <span class="material-symbols-outlined">add_location</span>
+      Add City
+    </a>
+  </div>
+</div>
+
+<!-- Table Card -->
+<div class="jt-table-card">
+  <div class="jt-table-card__header">
+    <h3 class="jt-table-title">City Directory</h3>
+    <div class="jt-table-actions">
+      <button class="jt-icon-btn">
+        <span class="material-symbols-outlined">filter_list</span>
+      </button>
+      <button class="jt-icon-btn">
+        <span class="material-symbols-outlined">more_vert</span>
+      </button>
     </div>
   </div>
-</section>
-<section class="ListSec">
-  <div class="row text-left">
-    <div class="col-sm-12">
-      <div class="card">
-        <div class="card-content">
-          <div class="card-body">
-            <div class="row">
-              <div class="col-md-6">
-                <div class="form-group">
-                  <input
-                    type="text"
-                    name="search"
-                    class="form-control"
-                    placeholder="Search"
-                    [(ngModel)]="searchItem"
-                    (input)="changedSearchItem()"
-                    autocomplete="off"
-                  />
-                </div>
+
+  <div class="jt-table-body">
+    <table
+      class="jt-table"
+      datatable
+      [dtOptions]="dtOptions"
+      *ngIf="showTable"
+    >
+      <thead>
+        <tr>
+          <th>{{ "City Name" | translate }}</th>
+          <th>{{ "State / Region" | translate }}</th>
+          <th class="jt-th-actions">{{ "Actions" | translate }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let city of city; let odd = odd" [class.jt-row-alt]="odd">
+          <td>
+            <div class="jt-city-cell">
+              <div class="jt-location-icon jt-location-icon--teal">
+                <span
+                  class="material-symbols-outlined"
+                  style="font-variation-settings: 'FILL' 1"
+                  >location_on</span
+                >
               </div>
+              <span class="jt-city-name">{{ city.city }}</span>
             </div>
-
-            <div class="table-responsive">
-              <table
-                class="table table-striped"
-                datatable
-                [dtOptions]="dtOptions"
-                *ngIf="showTable"
+          </td>
+          <td>
+            <span class="jt-state-badge">{{ city.state.state_name }}</span>
+          </td>
+          <td>
+            <div class="jt-row-actions">
+              <a
+                *ngIf="
+                  loggedUser &&
+                  loggedUser.permission.indexOf('cities-edit') != -1
+                "
+                [routerLink]="['/city/edit/', city.id]"
+                class="jt-action-btn jt-action-btn--edit"
+                placement="left"
+                ngbTooltip="{{ 'Edit' }}"
               >
-                <thead>
-                  <tr>
-                    <th>{{ "City Name" | translate }}</th>
-                    <th>{{ "State Name" | translate }}</th>
-                    <th class="actionTh">{{ "Actions" | translate }}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr *ngFor="let city of city">
-                    <td>{{ city.city }}</td>
-                    <td>{{ city.state.state_name }}</td>
-                    <td class="actionTd">
-                      <a
-                        *ngIf="
-                          loggedUser &&
-                          loggedUser.permission.indexOf('cities-edit') != -1
-                        "
-                        [routerLink]="['/city/edit/', city.id]"
-                        placement="left"
-                        ngbTooltip="{{ 'Edit' }}"
-                        ><span><i class="fa fa-edit"></i></span
-                      ></a>
-
-                      <a
-                        *ngIf="
-                          loggedUser &&
-                          loggedUser.permission.indexOf('cities-delete') != -1
-                        "
-                        class="padding-left-10"
-                        (click)="deleteCity(city.id)"
-                        href="javascript:void(0)"
-                        placement="left"
-                        ngbTooltip="{{ 'Delete' }}"
-                        ><span><i class="fa fa-trash"></i></span
-                      ></a>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
+                <span class="material-symbols-outlined">edit_square</span>
+              </a>
+              <a
+                *ngIf="
+                  loggedUser &&
+                  loggedUser.permission.indexOf('cities-delete') != -1
+                "
+                class="jt-action-btn jt-action-btn--delete"
+                (click)="deleteCity(city.id)"
+                href="javascript:void(0)"
+                placement="left"
+                ngbTooltip="{{ 'Delete' }}"
+              >
+                <span class="material-symbols-outlined">delete</span>
+              </a>
             </div>
-          </div>
-        </div>
-      </div>
-    </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
   </div>
-</section>
+</div>

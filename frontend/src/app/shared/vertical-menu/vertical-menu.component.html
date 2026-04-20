@@ -1,48 +1,32 @@
 <!-- Sidebar Header starts -->
-<div class="sidebar-header" *ngIf="config?.layout.menuPosition === 'Side'">
-  <div class="logo clearfix">
-    <a [routerLink]="['/']" class="logo-text float-left">
-      <div class="logo-img" style="width: 50%">
-        <img style="width: 100%" [src]="logoUrl" alt="Apex logo" />
-      </div>
-      <!-- <span class="text align-middle">APEX</span> -->
-    </a>
-    <!-- <a
-      class="nav-toggle d-none d-lg-none d-xl-block"
-      id="sidebarToggle"
-      href="javascript:;"
-      (click)="toggleSidebar()"
-    >
-      <i
-        #toggleIcon
-        [ngClass]="{
-          'ft-toggle-left': config.layout.sidebar.collapsed,
-          'ft-toggle-right': !config.layout.sidebar.collapsed
-        }"
-        class="toggle-icon"
-      ></i>
-    </a> -->
-    <a
-      class="nav-close d-block d-lg-block d-xl-none"
-      id="sidebarClose"
-      href="javascript:;"
-      (click)="CloseSidebar()"
-    >
-      <i class="ft-x"></i>
+<div class="jt-sidebar-header" *ngIf="config?.layout.menuPosition === 'Side'">
+  <div class="jt-logo-wrap">
+    <a [routerLink]="['/']" class="jt-logo-link">
+      <img [src]="logoUrl" alt="Jariwala logo" class="jt-logo-img" />
     </a>
   </div>
+  <a
+    class="nav-close d-block d-lg-block d-xl-none"
+    href="javascript:;"
+    (click)="CloseSidebar()"
+  >
+    <i class="ft-x"></i>
+  </a>
 </div>
 <!-- Sidebar Header Ends -->
 
 <!-- Sidebar Content starts -->
 <div
-  class="side-navbar sidebar-content main-menu-content"
+  class="side-navbar sidebar-content main-menu-content jt-sidebar-body"
   [perfectScrollbar]
   [disabled]="!perfectScrollbarEnable"
   *ngIf="menuItems && menuItems.length"
 >
+  <div class="jt-section-label">Master Management</div>
+
   <div class="nav-container">
-    <ul class="navigation" appSidebarDropdown>
+    <ul class="navigation jt-nav-list" appSidebarDropdown>
+
       <!-- First level menu -->
       <li
         appSidebarlink
@@ -56,67 +40,45 @@
         }"
         [routerLinkActive]="menuItem.submenu.length != 0 ? 'open' : 'active'"
         [routerLinkActiveOptions]="{ exact: false }"
+        class="jt-nav-item"
       >
+        <!-- Link with submenu -->
         <a
           appSidebarAnchorToggle
+          class="jt-nav-link"
           *ngIf="menuItem.submenu.length > 0 && !menuItem.isExternalLink"
         >
-          <i [ngClass]="[menuItem.icon]"></i>
-          <!-- <i *ngIf="menuItem.type == 'icon'" [ngClass]="[menuItem.icon]"></i> -->
-          <!-- <img
-            class="menu-image padding-right-5"
-            *ngIf="menuItem.type == 'image'"
-            src="{{ apiUrl }}public/images/front/{{ menuItem.icon }}"
-          /> -->
-          <span class="menu-title title">{{ menuItem.title | translate }}</span>
-          <span
-            *ngIf="menuItem.badge && menuItem.badge != ''"
-            [ngClass]="[menuItem.badgeClass]"
-            >{{ menuItem.badge }}</span
-          >
+          <i [ngClass]="[menuItem.icon]" class="jt-nav-icon"></i>
+          <span class="jt-nav-label">{{ menuItem.title | translate }}</span>
+          <i class="ft-chevron-down jt-chevron"></i>
         </a>
+
+        <!-- Link without submenu -->
         <a
           appSidebarAnchorToggle
           routerLink="{{ menuItem.path }}"
+          class="jt-nav-link"
           *ngIf="menuItem.submenu.length === 0 && !menuItem.isExternalLink"
         >
-          <i [ngClass]="[menuItem.icon]"></i>
-          <!-- <i *ngIf="menuItem.type == 'icon'" [ngClass]="[menuItem.icon]"></i> -->
-          <!-- <img
-            class="menu-image padding-right-5"
-            *ngIf="menuItem.type == 'image'"
-            src="{{ apiUrl }}public/images/front/{{ menuItem.icon }}"
-          /> -->
-          <span class="menu-title title">{{ menuItem.title | translate }}</span>
-          <span
-            *ngIf="menuItem.badge && menuItem.badge != ''"
-            [ngClass]="[menuItem.badgeClass]"
-            >{{ menuItem.badge }}</span
-          >
+          <i [ngClass]="[menuItem.icon]" class="jt-nav-icon"></i>
+          <span class="jt-nav-label">{{ menuItem.title | translate }}</span>
         </a>
+
+        <!-- External link -->
         <a
           [href]="[menuItem.path]"
           target="_blank"
+          class="jt-nav-link"
           *ngIf="menuItem.isExternalLink"
         >
-          <i [ngClass]="[menuItem.icon]"></i>
-          <!-- <i *ngIf="menuItem.type == 'icon'" [ngClass]="[menuItem.icon]"></i>
-          <img
-            class="menu-image padding-right-5"
-            *ngIf="menuItem.type == 'image'"
-            src="{{ apiUrl }}public/images/front/{{ menuItem.icon }}"
-          /> -->
-          <span class="menu-title title">{{ menuItem.title | translate }}</span>
-          <span
-            *ngIf="menuItem.badge && menuItem.badge != ''"
-            [ngClass]="[menuItem.badgeClass]"
-            >{{ menuItem.badge }}</span
-          >
+          <i [ngClass]="[menuItem.icon]" class="jt-nav-icon"></i>
+          <span class="jt-nav-label">{{ menuItem.title | translate }}</span>
         </a>
+
         <!-- Second level menu -->
         <ul
           appSidebarDropdown
-          class="menu-content"
+          class="menu-content jt-submenu"
           *ngIf="menuItem.submenu.length > 0"
         >
           <li
@@ -132,86 +94,44 @@
             [routerLinkActive]="
               menuSubItem.submenu.length != 0 ? 'open' : 'active'
             "
+            class="jt-nav-subitem"
           >
             <a
               appSidebarAnchorToggle
+              class="jt-subnav-link"
               *ngIf="
                 menuSubItem.submenu.length > 0 && !menuSubItem.isExternalLink
               "
             >
-              <i [ngClass]="[menuSubItem.icon]"></i>
-              <!-- <i
-                *ngIf="menuSubItem.type == 'icon'"
-                [ngClass]="[menuSubItem.icon]"
-              ></i>
-              <img
-                class="menu-image padding-right-5"
-                *ngIf="menuSubItem.type == 'image'"
-                src="{{ apiUrl }}public/images/front/{{ menuSubItem.icon }}"
-              /> -->
-              <span class="menu-title title">{{
-                menuSubItem.title | translate
-              }}</span>
-              <span
-                *ngIf="menuSubItem.badge && menuSubItem.badge != ''"
-                [ngClass]="[menuSubItem.badgeClass]"
-                >{{ menuSubItem.badge }}</span
-              >
+              <i [ngClass]="[menuSubItem.icon]" class="jt-nav-icon"></i>
+              <span class="jt-nav-label">{{ menuSubItem.title | translate }}</span>
+              <i class="ft-chevron-down jt-chevron"></i>
             </a>
             <a
               appSidebarAnchorToggle
               routerLink="{{ menuSubItem.path }}"
+              class="jt-subnav-link"
               *ngIf="
                 menuSubItem.submenu.length === 0 && !menuSubItem.isExternalLink
               "
             >
-              <i [ngClass]="[menuSubItem.icon]"></i>
-              <!-- <i
-                *ngIf="menuSubItem.type == 'icon'"
-                [ngClass]="[menuSubItem.icon]"
-              ></i>
-              <img
-                class="menu-image padding-right-5"
-                *ngIf="menuSubItem.type == 'image'"
-                src="{{ apiUrl }}public/images/front/{{ menuSubItem.icon }}"
-              /> -->
-              <span class="menu-title title">{{
-                menuSubItem.title | translate
-              }}</span>
-              <span
-                *ngIf="menuSubItem.badge && menuSubItem.badge != ''"
-                [ngClass]="[menuSubItem.badgeClass]"
-                >{{ menuSubItem.badge }}</span
-              >
+              <i [ngClass]="[menuSubItem.icon]" class="jt-nav-icon"></i>
+              <span class="jt-nav-label">{{ menuSubItem.title | translate }}</span>
             </a>
             <a
               routerLink="{{ menuSubItem.path }}"
               target="_blank"
+              class="jt-subnav-link"
               *ngIf="menuSubItem.isExternalLink"
             >
-              <i [ngClass]="[menuSubItem.icon]"></i>
-              <!-- <i
-                *ngIf="menuSubItem.type == 'icon'"
-                [ngClass]="[menuSubItem.icon]"
-              ></i>
-              <img
-                class="menu-image padding-right-5"
-                *ngIf="menuSubItem.type == 'image'"
-                src="{{ apiUrl }}public/images/front/{{ menuSubItem.icon }}"
-              /> -->
-              <span class="menu-title title">{{
-                menuSubItem.title | translate
-              }}</span>
-              <span
-                *ngIf="menuSubItem.badge && menuSubItem.badge != ''"
-                [ngClass]="[menuSubItem.badgeClass]"
-                >{{ menuSubItem.badge }}</span
-              >
+              <i [ngClass]="[menuSubItem.icon]" class="jt-nav-icon"></i>
+              <span class="jt-nav-label">{{ menuSubItem.title | translate }}</span>
             </a>
+
             <!-- Third level menu -->
             <ul
               appSidebarDropdown
-              class="menu-content"
+              class="menu-content jt-submenu"
               *ngIf="menuSubItem.submenu.length > 0"
             >
               <li
@@ -228,58 +148,32 @@
                     ? menuSubsubItem.class
                     : ''
                 "
+                class="jt-nav-subitem"
               >
                 <a
                   appSidebarAnchorToggle
                   routerLink="{{ menuSubsubItem.path }}"
+                  class="jt-subnav-link"
                   *ngIf="
                     !menuSubsubItem.isExternalLink;
                     else externalSubSubLinkBlock
                   "
                 >
-                  <i [ngClass]="[menuSubsubItem.icon]"></i>
-                  <!-- <i
-                    *ngIf="menuSubsubItem.type == 'icon'"
-                    [ngClass]="[menuSubsubItem.icon]"
-                  ></i>
-                  <img
-                    class="menu-image padding-right-5"
-                    *ngIf="menuSubsubItem.type == 'image'"
-                    src="{{ apiUrl }}public/images/front/{{
-                      menuSubsubItem.icon
-                    }}"
-                  /> -->
-                  <span class="menu-title title">{{
+                  <i [ngClass]="[menuSubsubItem.icon]" class="jt-nav-icon"></i>
+                  <span class="jt-nav-label">{{
                     menuSubsubItem.title | translate
                   }}</span>
-                  <span
-                    *ngIf="menuSubsubItem.badge && menuSubsubItem.badge != ''"
-                    [ngClass]="[menuSubsubItem.badgeClass]"
-                    >{{ menuSubsubItem.badge }}</span
-                  >
                 </a>
                 <ng-template #externalSubSubLinkBlock>
-                  <a routerLink="{{ menuSubsubItem.path }}" target="_blank">
-                    <i [ngClass]="[menuSubsubItem.icon]"></i>
-                    <!-- <i
-                      *ngIf="menuSubsubItem.type == 'icon'"
-                      [ngClass]="[menuSubsubItem.icon]"
-                    ></i>
-                    <img
-                      class="menu-image padding-right-5"
-                      *ngIf="menuSubsubItem.type == 'image'"
-                      src="{{ apiUrl }}public/images/front/{{
-                        menuSubsubItem.icon
-                      }}"
-                    /> -->
-                    <span class="menu-title title">{{
+                  <a
+                    routerLink="{{ menuSubsubItem.path }}"
+                    target="_blank"
+                    class="jt-subnav-link"
+                  >
+                    <i [ngClass]="[menuSubsubItem.icon]" class="jt-nav-icon"></i>
+                    <span class="jt-nav-label">{{
                       menuSubsubItem.title | translate
                     }}</span>
-                    <span
-                      *ngIf="menuSubsubItem.badge && menuSubsubItem.badge != ''"
-                      [ngClass]="[menuSubsubItem.badgeClass]"
-                      >{{ menuSubsubItem.badge }}</span
-                    >
                   </a>
                 </ng-template>
               </li>
@@ -289,15 +183,5 @@
       </li>
     </ul>
   </div>
-  <!-- <div class="Quick-links">
-    <ul class="d-flex link-ul">
-      <a href="/tour/list"><li>Tour</li></a>
-      <a href="/package/list"><li>Package</li></a>
-      <a href="/tour/outstanding"><li>Outstanding</li> </a>
-      <a href="/package-booking/create"><li>Package Booking</li></a>
-      <a href="/tm-report/tm-report"><li>T M Report</li> </a>
-      <a href="/package/report"><li>Package Report</li></a>
-    </ul>
-  </div> -->
 </div>
 <!-- Sidebar Content Ends -->
